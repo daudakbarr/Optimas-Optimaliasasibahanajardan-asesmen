@@ -255,38 +255,51 @@
 
           <div class="pt-3 border-t border-slate-100 space-y-2.5">
             <p class="text-xs font-bold text-slate-700">Tata Letak Kertas &amp; Font</p>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
               <div>
                 <label for="soalPaper" class="block text-[11px] font-semibold text-slate-500 mb-1">Kertas</label>
-                <select id="soalPaper" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="A4" selected>A4 (Standar)</option>
-                  <option value="F4">F4 (Folio)</option>
+                <select id="soalPaper" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="A4" selected>A4</option>
+                  <option value="F4">F4</option>
                   <option value="Letter">Letter</option>
                 </select>
               </div>
               <div>
-                <label for="soalMargin" class="block text-[11px] font-semibold text-slate-500 mb-1">Margin</label>
-                <select id="soalMargin" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="normal" selected>Normal</option>
-                  <option value="sempit">Sempit</option>
-                  <option value="lebar">Lebar</option>
+                <label for="soalFontFamily" class="block text-[11px] font-semibold text-slate-500 mb-1">Font</label>
+                <select id="soalFontFamily" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="inter" selected>Inter</option>
+                  <option value="times">Times</option>
+                  <option value="arial">Arial</option>
                 </select>
               </div>
               <div>
-                <label for="soalFontFamily" class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Font</label>
-                <select id="soalFontFamily" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="inter" selected>Inter (Modern)</option>
-                  <option value="times">Times New Roman</option>
-                  <option value="arial">Arial / Calibri</option>
+                <label for="soalFontSize" class="block text-[11px] font-semibold text-slate-500 mb-1">Ukuran</label>
+                <select id="soalFontSize" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="small">11 pt</option>
+                  <option value="normal" selected>12 pt</option>
+                  <option value="large">14 pt</option>
                 </select>
               </div>
-              <div>
-                <label for="soalFontSize" class="block text-[11px] font-semibold text-slate-500 mb-1">Ukuran Font</label>
-                <select id="soalFontSize" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="small">11 pt (Padat)</option>
-                  <option value="normal" selected>12 pt (Standar)</option>
-                  <option value="large">14 pt (Besar)</option>
-                </select>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 mb-1">Margin (mm)</p>
+              <div class="grid grid-cols-4 gap-1.5">
+                <div>
+                  <label for="soalMarginTop" class="block text-[10px] text-slate-400">Atas</label>
+                  <input id="soalMarginTop" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="soalMarginBottom" class="block text-[10px] text-slate-400">Bawah</label>
+                  <input id="soalMarginBottom" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="soalMarginLeft" class="block text-[10px] text-slate-400">Kiri</label>
+                  <input id="soalMarginLeft" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="soalMarginRight" class="block text-[10px] text-slate-400">Kanan</label>
+                  <input id="soalMarginRight" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
               </div>
             </div>
           </div>
@@ -391,38 +404,51 @@
 
           <div class="pt-3 border-t border-slate-100 space-y-2.5">
             <p class="text-xs font-bold text-slate-700">Tata Letak Kertas &amp; Font</p>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
               <div>
                 <label for="bahanPaper" class="block text-[11px] font-semibold text-slate-500 mb-1">Kertas</label>
-                <select id="bahanPaper" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="A4" selected>A4 (Standar)</option>
-                  <option value="F4">F4 (Folio)</option>
+                <select id="bahanPaper" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="A4" selected>A4</option>
+                  <option value="F4">F4</option>
                   <option value="Letter">Letter</option>
                 </select>
               </div>
               <div>
-                <label for="bahanMargin" class="block text-[11px] font-semibold text-slate-500 mb-1">Margin</label>
-                <select id="bahanMargin" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="normal" selected>Normal</option>
-                  <option value="sempit">Sempit</option>
-                  <option value="lebar">Lebar</option>
+                <label for="bahanFontFamily" class="block text-[11px] font-semibold text-slate-500 mb-1">Font</label>
+                <select id="bahanFontFamily" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="inter" selected>Inter</option>
+                  <option value="times">Times</option>
+                  <option value="arial">Arial</option>
                 </select>
               </div>
               <div>
-                <label for="bahanFontFamily" class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Font</label>
-                <select id="bahanFontFamily" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="inter" selected>Inter (Modern)</option>
-                  <option value="times">Times New Roman</option>
-                  <option value="arial">Arial / Calibri</option>
+                <label for="bahanFontSize" class="block text-[11px] font-semibold text-slate-500 mb-1">Ukuran</label>
+                <select id="bahanFontSize" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="small">11 pt</option>
+                  <option value="normal" selected>12 pt</option>
+                  <option value="large">14 pt</option>
                 </select>
               </div>
-              <div>
-                <label for="bahanFontSize" class="block text-[11px] font-semibold text-slate-500 mb-1">Ukuran Font</label>
-                <select id="bahanFontSize" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                  <option value="small">11 pt (Padat)</option>
-                  <option value="normal" selected>12 pt (Standar)</option>
-                  <option value="large">14 pt (Besar)</option>
-                </select>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 mb-1">Margin (mm)</p>
+              <div class="grid grid-cols-4 gap-1.5">
+                <div>
+                  <label for="bahanMarginTop" class="block text-[10px] text-slate-400">Atas</label>
+                  <input id="bahanMarginTop" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="bahanMarginBottom" class="block text-[10px] text-slate-400">Bawah</label>
+                  <input id="bahanMarginBottom" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="bahanMarginLeft" class="block text-[10px] text-slate-400">Kiri</label>
+                  <input id="bahanMarginLeft" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="bahanMarginRight" class="block text-[10px] text-slate-400">Kanan</label>
+                  <input id="bahanMarginRight" type="number" min="0" max="60" value="20" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
               </div>
             </div>
           </div>
@@ -520,10 +546,18 @@
 
           <div>
             <label for="geminiModelSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Model AI</label>
-            <select id="geminiModelSelect" class="w-full sm:w-72 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Cepat &amp; Hemat)</option>
-              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Penalaran HOTS Mendalam)</option>
-            </select>
+            <div class="flex flex-wrap gap-2">
+              <select id="geminiModelSelect" class="w-full sm:w-72 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash (Terbaru &amp; Cepat)</option>
+                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ringan &amp; Gratis)</option>
+                <option value="gemini-3.7-flash">Gemini 3.7 Flash</option>
+                <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite</option>
+              </select>
+              <button type="button" id="detectModelsBtn" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 transition-colors">
+                Tes &amp; Muat Model Tersedia
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">Jika terjadi error 404, sistem otomatis mendeteksi model aktif dari API Key Anda.</p>
           </div>
         </div>
 
@@ -783,7 +817,7 @@
       settings: {
         engineMode: 'lokal', // 'lokal' | 'ai'
         apiKey: '',
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         defaultLevel: 'SMA',
         defaultTone: 'santai'
       },
@@ -803,7 +837,7 @@
         loading: false,
         seedOffset: 0,
         pakets: { A: [], B: [], C: [], D: [], E: [] },
-        layout: { paper: 'A4', margin: 'normal', fontFamily: 'inter', fontSize: 'normal' }
+        layout: { paper: 'A4', marginTop: 20, marginBottom: 20, marginLeft: 20, marginRight: 20, fontFamily: 'inter', fontSize: 'normal' }
       },
       bahan: {
         topicText: '',
@@ -827,7 +861,7 @@
         spldvM2: -1,
         spldvC2: 3,
         turunanX0: 1.5,
-        layout: { paper: 'A4', margin: 'normal', fontFamily: 'inter', fontSize: 'normal' }
+        layout: { paper: 'A4', marginTop: 20, marginBottom: 20, marginLeft: 20, marginRight: 20, fontFamily: 'inter', fontSize: 'normal' }
       },
       savedFilter: 'all',
       devProfile: {
@@ -843,6 +877,9 @@
         const sRaw = localStorage.getItem('optimas_settings_v2');
         if (sRaw) {
           Object.assign(state.settings, JSON.parse(sRaw));
+          if (state.settings.model === 'gemini-2.5-flash' || state.settings.model === 'gemini-2.5-pro') {
+            state.settings.model = 'gemini-3.8-flash';
+          }
           state.soal.level = state.settings.defaultLevel || 'SMA';
           state.bahan.tone = state.settings.defaultTone || 'santai';
         }
@@ -886,13 +923,20 @@
     }
 
     // ==========================================
-    // GEMINI AI CLIENT (CORS-enabled HTTPS)
+    // GEMINI AI CLIENT (AUTO-DISCOVERY & 404 FALLBACK)
     // ==========================================
-    async function callGeminiJSON(prompt) {
-      const key = (state.settings.apiKey || '').trim();
-      if (!key) throw new Error('API Key Gemini belum diisi di Pengaturan.');
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.settings.model}:generateContent?key=${encodeURIComponent(key)}`;
-      const res = await fetch(url, {
+    async function fetchAvailableGeminiModels(key) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''));
+    }
+
+    async function requestGeminiWithModel(key, modelId, prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
+      return await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -903,13 +947,43 @@
           }
         })
       });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`Gagal memanggil Gemini API (${res.status}). Periksa API Key Anda.`);
+    }
+
+    async function callGeminiJSON(prompt) {
+      const key = (state.settings.apiKey || '').trim();
+      if (!key) throw new Error('API Key Gemini belum diisi di Pengaturan.');
+
+      let modelId = state.settings.model || 'gemini-3.8-flash';
+      let res = await requestGeminiWithModel(key, modelId, prompt);
+
+      // Auto-fallback if 404 (deprecated or unavailable model)
+      if (res.status === 404) {
+        const available = await fetchAvailableGeminiModels(key);
+        const preferred = available.find(m => m.includes('flash') && !m.includes('image') && !m.includes('tts'))
+          || available.find(m => m.includes('gemini'))
+          || available[0];
+        if (preferred && preferred !== modelId) {
+          modelId = preferred;
+          state.settings.model = preferred;
+          saveSettingsToStorage();
+          updateEngineBadges();
+          res = await requestGeminiWithModel(key, modelId, prompt);
+        }
       }
+
+      if (!res.ok) {
+        let detail = '';
+        try {
+          const errJson = await res.json();
+          detail = errJson?.error?.message ? `: ${errJson.error.message}` : '';
+        } catch (e) {}
+        throw new Error(`API error (${res.status})${detail}`);
+      }
+
       const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      let text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!text) throw new Error('Respons AI kosong.');
+      text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
       return JSON.parse(text);
     }
 
@@ -1931,7 +2005,7 @@ Kembalikan JSON dengan format persis:
 
       document.getElementById('aiConfigFields').classList.toggle('opacity-50', !isAI);
       document.getElementById('geminiApiKeyInput').value = state.settings.apiKey || '';
-      document.getElementById('geminiModelSelect').value = state.settings.model || 'gemini-2.5-flash';
+      document.getElementById('geminiModelSelect').value = state.settings.model || 'gemini-3.8-flash';
       document.getElementById('defaultLevelSelect').value = state.settings.defaultLevel || 'SMA';
       document.getElementById('defaultToneSelect').value = state.settings.defaultTone || 'santai';
       document.getElementById('devNameInput').value = state.devProfile.name || '';
@@ -1949,29 +2023,24 @@ Kembalikan JSON dengan format persis:
         normal: '16px',
         large: '18px'
       };
-      const padMap = {
-        sempit: '1.25rem',
-        normal: '2rem',
-        lebar: '2.75rem'
-      };
       const paperCssMap = {
         A4: 'A4',
         F4: '215mm 330mm',
         Letter: 'letter'
       };
-      const marginCssMap = {
-        sempit: '12mm',
-        normal: '20mm',
-        lebar: '28mm'
-      };
+
+      const mt = Number.isFinite(layout.marginTop) ? layout.marginTop : 20;
+      const mb = Number.isFinite(layout.marginBottom) ? layout.marginBottom : 20;
+      const ml = Number.isFinite(layout.marginLeft) ? layout.marginLeft : 20;
+      const mr = Number.isFinite(layout.marginRight) ? layout.marginRight : 20;
 
       previewEl.style.fontFamily = fontMap[layout.fontFamily] || fontMap.inter;
       previewEl.style.fontSize = sizeMap[layout.fontSize] || sizeMap.normal;
-      previewEl.style.padding = padMap[layout.margin] || padMap.normal;
+      previewEl.style.padding = `${(mt * 0.6).toFixed(1)}mm ${(mr * 0.6).toFixed(1)}mm ${(mb * 0.6).toFixed(1)}mm ${(ml * 0.6).toFixed(1)}mm`;
 
       const printStyle = document.getElementById('dynamicPrintStyle');
       if (printStyle) {
-        printStyle.textContent = `@page { size: ${paperCssMap[layout.paper] || 'A4'}; margin: ${marginCssMap[layout.margin] || '20mm'}; }`;
+        printStyle.textContent = `@page { size: ${paperCssMap[layout.paper] || 'A4'}; margin: ${mt}mm ${mr}mm ${mb}mm ${ml}mm; }`;
       }
     }
 
@@ -2203,12 +2272,23 @@ Kembalikan JSON dengan format persis:
     });
 
     function bindLayoutControls(prefix, targetState, renderFn) {
-      ['Paper', 'Margin', 'FontFamily', 'FontSize'].forEach(key => {
+      ['Paper', 'FontFamily', 'FontSize'].forEach(key => {
         const stateKey = key.charAt(0).toLowerCase() + key.slice(1);
         const el = document.getElementById(prefix + key);
         if (el) {
           el.addEventListener('change', e => {
             targetState.layout[stateKey] = e.target.value;
+            renderFn();
+          });
+        }
+      });
+      ['MarginTop', 'MarginBottom', 'MarginLeft', 'MarginRight'].forEach(key => {
+        const stateKey = key.charAt(0).toLowerCase() + key.slice(1);
+        const el = document.getElementById(prefix + key);
+        if (el) {
+          el.addEventListener('input', e => {
+            const v = parseFloat(e.target.value);
+            targetState.layout[stateKey] = (!isNaN(v) && v >= 0) ? v : 0;
             renderFn();
           });
         }
@@ -2225,6 +2305,37 @@ Kembalikan JSON dengan format persis:
         renderSettings();
       });
     });
+    document.getElementById('detectModelsBtn').addEventListener('click', async () => {
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      if (!key) {
+        showToast('Masukkan Gemini API Key terlebih dahulu');
+        return;
+      }
+      const btn = document.getElementById('detectModelsBtn');
+      btn.textContent = 'Mengecek...';
+      btn.disabled = true;
+      try {
+        const models = await fetchAvailableGeminiModels(key);
+        if (models.length === 0) throw new Error('Tidak ada model aktif atau API Key tidak valid.');
+        const sel = document.getElementById('geminiModelSelect');
+        const textModels = models.filter(m => m.includes('gemini') && !m.includes('embedding') && !m.includes('imagen'));
+        const list = textModels.length > 0 ? textModels : models;
+        sel.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join('');
+        const best = list.find(m => m.includes('3.8-flash')) || list.find(m => m.includes('flash')) || list[0];
+        sel.value = best;
+        state.settings.apiKey = key;
+        state.settings.model = best;
+        saveSettingsToStorage();
+        updateEngineBadges();
+        showToast(`Berhasil! ${list.length} model ditemukan (${best} dipilih).`);
+      } catch (err) {
+        showToast(err.message || 'Gagal mengecek API Key');
+      } finally {
+        btn.textContent = 'Tes & Muat Model Tersedia';
+        btn.disabled = false;
+      }
+    });
+
     document.getElementById('toggleKeyVisBtn').addEventListener('click', () => {
       const inp = document.getElementById('geminiApiKeyInput');
       const btn = document.getElementById('toggleKeyVisBtn');
