@@ -33,6 +33,7 @@
       .editable-active [contenteditable="true"] { outline: none !important; background: transparent !important; }
     }
   </style>
+  <style id="dynamicPrintStyle">@page { size: A4; margin: 20mm; }</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -149,29 +150,6 @@
         </div>
       </div>
 
-      <!-- Permanent Developer Profile Card -->
-      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="relative shrink-0">
-            <img id="homeDevPhoto" src="" alt="Foto Pengembang" class="hidden w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm" />
-            <div id="homeDevAvatarFallback" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
-              OP
-            </div>
-          </div>
-          <div>
-            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 mb-1">Pengembang Permanen</span>
-            <h3 id="homeDevName" class="text-base sm:text-lg font-extrabold text-slate-900">Daud Akbar, M.Pd</h3>
-            <p id="homeDevRole" class="text-xs text-slate-500">Kreator Ekosistem Edukasi Matematika OPTIMAS</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <label for="quickDevPhotoInput" class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-            Upload Foto
-          </label>
-          <input id="quickDevPhotoInput" type="file" accept="image/*" class="hidden" />
-        </div>
-      </div>
     </section>
 
     <!-- VIEW: BUAT SOAL -->
@@ -274,6 +252,45 @@
             </div>
           </div>
 
+
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <p class="text-xs font-bold text-slate-700">Tata Letak Kertas &amp; Font</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="soalPaper" class="block text-[11px] font-semibold text-slate-500 mb-1">Kertas</label>
+                <select id="soalPaper" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="A4" selected>A4 (Standar)</option>
+                  <option value="F4">F4 (Folio)</option>
+                  <option value="Letter">Letter</option>
+                </select>
+              </div>
+              <div>
+                <label for="soalMargin" class="block text-[11px] font-semibold text-slate-500 mb-1">Margin</label>
+                <select id="soalMargin" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="normal" selected>Normal</option>
+                  <option value="sempit">Sempit</option>
+                  <option value="lebar">Lebar</option>
+                </select>
+              </div>
+              <div>
+                <label for="soalFontFamily" class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Font</label>
+                <select id="soalFontFamily" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="inter" selected>Inter (Modern)</option>
+                  <option value="times">Times New Roman</option>
+                  <option value="arial">Arial / Calibri</option>
+                </select>
+              </div>
+              <div>
+                <label for="soalFontSize" class="block text-[11px] font-semibold text-slate-500 mb-1">Ukuran Font</label>
+                <select id="soalFontSize" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="small">11 pt (Padat)</option>
+                  <option value="normal" selected>12 pt (Standar)</option>
+                  <option value="large">14 pt (Besar)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <button type="button" id="generateSoalBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2">
             <span id="generateSoalBtnText">Generate Soal</span>
           </button>
@@ -368,6 +385,45 @@
             <div>
               <label for="bahanExampleDesc" class="block text-[11px] font-semibold text-slate-600 mb-1">Deskripsi Contoh Soal yang Diinginkan</label>
               <textarea id="bahanExampleDesc" rows="2" placeholder="Contoh: 1 soal dasar hitung langsung dan 1 soal cerita sehari-hari..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+          </div>
+
+
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <p class="text-xs font-bold text-slate-700">Tata Letak Kertas &amp; Font</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="bahanPaper" class="block text-[11px] font-semibold text-slate-500 mb-1">Kertas</label>
+                <select id="bahanPaper" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="A4" selected>A4 (Standar)</option>
+                  <option value="F4">F4 (Folio)</option>
+                  <option value="Letter">Letter</option>
+                </select>
+              </div>
+              <div>
+                <label for="bahanMargin" class="block text-[11px] font-semibold text-slate-500 mb-1">Margin</label>
+                <select id="bahanMargin" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="normal" selected>Normal</option>
+                  <option value="sempit">Sempit</option>
+                  <option value="lebar">Lebar</option>
+                </select>
+              </div>
+              <div>
+                <label for="bahanFontFamily" class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Font</label>
+                <select id="bahanFontFamily" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="inter" selected>Inter (Modern)</option>
+                  <option value="times">Times New Roman</option>
+                  <option value="arial">Arial / Calibri</option>
+                </select>
+              </div>
+              <div>
+                <label for="bahanFontSize" class="block text-[11px] font-semibold text-slate-500 mb-1">Ukuran Font</label>
+                <select id="bahanFontSize" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="small">11 pt (Padat)</option>
+                  <option value="normal" selected>12 pt (Standar)</option>
+                  <option value="large">14 pt (Besar)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -746,7 +802,8 @@
         editMode: false,
         loading: false,
         seedOffset: 0,
-        pakets: { A: [], B: [], C: [], D: [], E: [] }
+        pakets: { A: [], B: [], C: [], D: [], E: [] },
+        layout: { paper: 'A4', margin: 'normal', fontFamily: 'inter', fontSize: 'normal' }
       },
       bahan: {
         topicText: '',
@@ -769,7 +826,8 @@
         spldvC1: 1,
         spldvM2: -1,
         spldvC2: 3,
-        turunanX0: 1.5
+        turunanX0: 1.5,
+        layout: { paper: 'A4', margin: 'normal', fontFamily: 'inter', fontSize: 'normal' }
       },
       savedFilter: 'all',
       devProfile: {
@@ -1148,14 +1206,10 @@
       const initials = (name || 'OP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'OP';
 
       document.getElementById('headerDevName').textContent = name;
-      document.getElementById('homeDevName').textContent = name;
-      document.getElementById('homeDevRole').textContent = role;
       document.getElementById('footerDevCredit').textContent = `Dikembangkan secara permanen oleh ${name} • OPTIMATIKA Product Series`;
 
       const headerImg = document.getElementById('headerDevPhoto');
       const headerFallback = document.getElementById('headerDevAvatarFallback');
-      const homeImg = document.getElementById('homeDevPhoto');
-      const homeFallback = document.getElementById('homeDevAvatarFallback');
       const setImg = document.getElementById('settingsDevPhoto');
       const setFallback = document.getElementById('settingsDevAvatarFallback');
 
@@ -1163,9 +1217,6 @@
         headerImg.src = photoDataUrl;
         headerImg.classList.remove('hidden');
         headerFallback.classList.add('hidden');
-        homeImg.src = photoDataUrl;
-        homeImg.classList.remove('hidden');
-        homeFallback.classList.add('hidden');
         setImg.src = photoDataUrl;
         setImg.classList.remove('hidden');
         setFallback.classList.add('hidden');
@@ -1173,9 +1224,6 @@
         headerImg.classList.add('hidden');
         headerFallback.classList.remove('hidden');
         headerFallback.textContent = initials;
-        homeImg.classList.add('hidden');
-        homeFallback.classList.remove('hidden');
-        homeFallback.textContent = initials;
         setImg.classList.add('hidden');
         setFallback.classList.remove('hidden');
         setFallback.textContent = initials;
@@ -1529,6 +1577,7 @@ Kembalikan JSON dengan format persis:
       }).join('');
 
       previewEl.innerHTML = headerHtml + `<div class="space-y-5">${listHtml}</div>`;
+      applyLayoutToPreview(previewEl, state.soal.layout);
     }
 
     function matchLocalBahanKey(topicText) {
@@ -1864,6 +1913,7 @@ Kembalikan JSON dengan format persis:
         ${rumusSection}
         ${exampleSection}
       `;
+      applyLayoutToPreview(previewEl, state.bahan.layout);
     }
 
     function renderSettings() {
@@ -1886,6 +1936,43 @@ Kembalikan JSON dengan format persis:
       document.getElementById('defaultToneSelect').value = state.settings.defaultTone || 'santai';
       document.getElementById('devNameInput').value = state.devProfile.name || '';
       document.getElementById('devRoleInput').value = state.devProfile.role || '';
+    }
+
+    function applyLayoutToPreview(previewEl, layout) {
+      const fontMap = {
+        inter: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+        times: "'Times New Roman', Georgia, serif",
+        arial: "Calibri, Arial, sans-serif"
+      };
+      const sizeMap = {
+        small: '14px',
+        normal: '16px',
+        large: '18px'
+      };
+      const padMap = {
+        sempit: '1.25rem',
+        normal: '2rem',
+        lebar: '2.75rem'
+      };
+      const paperCssMap = {
+        A4: 'A4',
+        F4: '215mm 330mm',
+        Letter: 'letter'
+      };
+      const marginCssMap = {
+        sempit: '12mm',
+        normal: '20mm',
+        lebar: '28mm'
+      };
+
+      previewEl.style.fontFamily = fontMap[layout.fontFamily] || fontMap.inter;
+      previewEl.style.fontSize = sizeMap[layout.fontSize] || sizeMap.normal;
+      previewEl.style.padding = padMap[layout.margin] || padMap.normal;
+
+      const printStyle = document.getElementById('dynamicPrintStyle');
+      if (printStyle) {
+        printStyle.textContent = `@page { size: ${paperCssMap[layout.paper] || 'A4'}; margin: ${marginCssMap[layout.margin] || '20mm'}; }`;
+      }
     }
 
     // ==========================================
@@ -2022,7 +2109,10 @@ Kembalikan JSON dengan format persis:
     document.getElementById('copySoalBtn').addEventListener('click', () => {
       copyTextFallback(document.getElementById('soalPreviewBody').innerText, 'Teks soal disalin!');
     });
-    document.getElementById('printSoalBtn').addEventListener('click', () => window.print());
+    document.getElementById('printSoalBtn').addEventListener('click', () => {
+      applyLayoutToPreview(document.getElementById('soalPreviewBody'), state.soal.layout);
+      window.print();
+    });
 
     // Bahan Ajar Listeners
     document.getElementById('bahanTopicInput').addEventListener('input', e => {
@@ -2107,7 +2197,26 @@ Kembalikan JSON dengan format persis:
     document.getElementById('copyBahanBtn').addEventListener('click', () => {
       copyTextFallback(document.getElementById('bahanPreviewBody').innerText, 'Materi bahan ajar disalin!');
     });
-    document.getElementById('printBahanBtn').addEventListener('click', () => window.print());
+    document.getElementById('printBahanBtn').addEventListener('click', () => {
+      applyLayoutToPreview(document.getElementById('bahanPreviewBody'), state.bahan.layout);
+      window.print();
+    });
+
+    function bindLayoutControls(prefix, targetState, renderFn) {
+      ['Paper', 'Margin', 'FontFamily', 'FontSize'].forEach(key => {
+        const stateKey = key.charAt(0).toLowerCase() + key.slice(1);
+        const el = document.getElementById(prefix + key);
+        if (el) {
+          el.addEventListener('change', e => {
+            targetState.layout[stateKey] = e.target.value;
+            renderFn();
+          });
+        }
+      });
+    }
+    bindLayoutControls('soal', state.soal, renderSoal);
+    bindLayoutControls('bahan', state.bahan, renderBahan);
+
 
     // Settings Listeners
     document.querySelectorAll('input[name="engineMode"]').forEach(r => {
@@ -2163,7 +2272,6 @@ Kembalikan JSON dengan format persis:
       reader.readAsDataURL(file);
     }
 
-    document.getElementById('quickDevPhotoInput').addEventListener('change', e => handlePhotoUpload(e.target));
     document.getElementById('settingsDevPhotoInput').addEventListener('change', e => handlePhotoUpload(e.target));
 
     document.querySelectorAll('.saved-filter-btn').forEach(btn => {
