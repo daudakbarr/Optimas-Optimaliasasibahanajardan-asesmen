@@ -15,10 +15,22 @@
     .math-font {
       font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
     }
+    .editable-active [contenteditable="true"] {
+      outline: 1.5px dashed #6366f1;
+      outline-offset: 3px;
+      border-radius: 6px;
+      background-color: rgba(238, 242, 255, 0.35);
+      cursor: text;
+    }
+    .editable-active [contenteditable="true"]:focus {
+      outline: 2px solid #4f46e5;
+      background-color: #ffffff;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff; }
       .print-full { width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+      .editable-active [contenteditable="true"] { outline: none !important; background: transparent !important; }
     }
   </style>
 </head>
@@ -26,7 +38,7 @@
 
   <!-- Top Navigation -->
   <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <button type="button" id="navLogoBtn" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
           O
@@ -34,21 +46,25 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-lg tracking-tight text-slate-900">OPTIMAS</span>
-            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">OPTIMATIKA Series</span>
+            <span id="headerEngineBadge" class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Mode Lokal</span>
           </div>
           <p class="hidden md:block text-[11px] text-slate-500 -mt-0.5">Optimalisasi Materi Ajar dan Asesmen</p>
         </div>
       </button>
 
-      <nav class="flex items-center gap-1 sm:gap-2">
-        <button type="button" data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">
+      <nav class="flex items-center gap-1 sm:gap-1.5">
+        <button type="button" data-nav="home" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors">
           Beranda
         </button>
-        <button type="button" data-nav="soal" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">
+        <button type="button" data-nav="soal" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors">
           Buat Soal
         </button>
-        <button type="button" data-nav="bahan" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">
+        <button type="button" data-nav="bahan" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors">
           Buat Bahan Ajar
+        </button>
+        <button type="button" data-nav="settings" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="hidden sm:inline">Pengaturan</span>
         </button>
       </nav>
     </div>
@@ -59,11 +75,10 @@
 
     <!-- VIEW: HOME -->
     <section id="viewHome" class="space-y-10">
-      <!-- Hero -->
       <div class="text-center max-w-2xl mx-auto pt-2 sm:pt-4">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 mb-4">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-          Ekosistem Edukasi Matematika
+          OPTIMATIKA Education Series
         </span>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
           Siapkan Materi &amp; Asesmen Matematika Lebih Cepat
@@ -85,12 +100,12 @@
             </div>
             <h2 class="text-xl font-bold text-slate-900">Buat Soal</h2>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-              Susun latihan, kuis, dan ulangan matematika sesuai jenjang dan tingkat kesulitan. Dilengkapi variasi paket A/B anti-nyontek serta pembahasan langkah demi langkah.
+              Susun latihan, kuis, dan ulangan untuk SD, SMP, atau SMA—termasuk topik kustom, soal bergambar grafik, paket A/B anti-nyontek, dan pembahasan lengkap.
             </p>
             <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Pilihan Ganda, Isian, dan Campuran</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Acak angka otomatis untuk Paket A &amp; B</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Pisahkan Lembar Siswa &amp; Kunci Guru</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Acak angka Paket A &amp; B + edit langsung</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Mode AI Unlimited atau Lokal tanpa API Key</li>
             </ul>
           </div>
           <button type="button" id="homeGoSoal" class="mt-6 w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
@@ -113,8 +128,8 @@
             </p>
             <ul class="mt-4 space-y-1.5 text-xs text-slate-500">
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Struktur Definisi, Kegunaan &amp; Penerapan</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Grafik interaktif Kuadrat, SPLDV &amp; Turunan</li>
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Mode Tampilan Guru &amp; Mode Siswa</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Simulasi grafik interaktif &amp; contoh soal</li>
             </ul>
           </div>
           <button type="button" id="homeGoBahan" class="mt-6 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
@@ -139,9 +154,13 @@
       <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h1 class="text-2xl font-extrabold text-slate-900">Generator Soal Matematika</h1>
-          <p class="text-sm text-slate-500">Atur parameter asesmen di kiri, lalu pratinjau lembar siswa atau kunci jawaban di kanan.</p>
+          <p class="text-sm text-slate-500">Atur parameter asesmen di kiri, aktifkan edit teks bila perlu, lalu cetak atau salin.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="toggleEditSoalBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+            <span id="toggleEditSoalLabel">Edit Teks</span>
+          </button>
           <button type="button" id="saveSoalDraftBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors">
             Simpan Draf
           </button>
@@ -160,17 +179,26 @@
           <div>
             <label for="soalTopic" class="block text-xs font-semibold text-slate-700 mb-1.5">Topik Materi</label>
             <select id="soalTopic" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="fungsi_kuadrat">Fungsi Kuadrat</option>
+              <option value="pecahan_sd">Pecahan &amp; Operasi Hitung (SD)</option>
+              <option value="bangun_datar_sd">Bangun Datar &amp; Keliling (SD)</option>
+              <option value="fungsi_kuadrat" selected>Fungsi Kuadrat</option>
               <option value="turunan">Turunan Fungsi Aljabar</option>
               <option value="spldv">Sistem Persamaan Linear (SPLDV)</option>
               <option value="peluang">Peluang &amp; Kombinatorika</option>
+              <option value="kustom">Topik Kustom (Ketik Bebas...)</option>
             </select>
+          </div>
+
+          <div id="soalCustomTopicBox" class="hidden">
+            <label for="soalCustomTopicInput" class="block text-xs font-semibold text-indigo-700 mb-1.5">Ketik Topik Matematika Bebas</label>
+            <input id="soalCustomTopicInput" type="text" placeholder="Contoh: Integral Tentu, Matriks Invers..." class="w-full rounded-xl border border-indigo-200 bg-indigo-50/40 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="soalLevel" class="block text-xs font-semibold text-slate-700 mb-1.5">Jenjang</label>
               <select id="soalLevel" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="SD">SD</option>
                 <option value="SMP">SMP</option>
                 <option value="SMA" selected>SMA</option>
               </select>
@@ -212,14 +240,14 @@
             </label>
           </div>
 
-          <button type="button" id="generateSoalBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-sm">
-            Acak &amp; Perbarui Soal
+          <button type="button" id="generateSoalBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2">
+            <span id="generateSoalBtnText">Generate Soal</span>
           </button>
+          <p id="soalEngineHint" class="text-[11px] text-slate-400 text-center">Menggunakan mesin rumus lokal. Aktifkan AI Unlimited di Pengaturan untuk topik bebas.</p>
         </aside>
 
         <!-- Preview Area -->
         <div class="lg:col-span-8 print-full bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <!-- Preview Controls -->
           <div class="no-print px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div class="inline-flex rounded-xl bg-slate-200/70 p-1">
               <button type="button" data-soal-mode="siswa" class="soal-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
@@ -236,7 +264,6 @@
             </div>
           </div>
 
-          <!-- Printable Sheet -->
           <div id="soalPreviewBody" class="p-6 sm:p-8 space-y-6"></div>
         </div>
       </div>
@@ -247,9 +274,13 @@
       <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h1 class="text-2xl font-extrabold text-slate-900">Penyusun Bahan Ajar Konseptual</h1>
-          <p class="text-sm text-slate-500">Fokus pemahaman materi lengkap: definisi, kegunaan, penerapan nyata, rumus, dan contoh soal.</p>
+          <p class="text-sm text-slate-500">Fokus pemahaman materi: definisi, kegunaan, penerapan nyata, rumus, grafik, dan contoh soal.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="toggleEditBahanBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+            <span id="toggleEditBahanLabel">Edit Teks</span>
+          </button>
           <button type="button" id="saveBahanDraftBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors">
             Simpan Draf
           </button>
@@ -268,11 +299,19 @@
           <div>
             <label for="bahanTopic" class="block text-xs font-semibold text-slate-700 mb-1.5">Topik Bahan Ajar</label>
             <select id="bahanTopic" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <option value="fungsi_kuadrat">Fungsi Kuadrat</option>
+              <option value="pecahan_sd">Pecahan &amp; Operasi Hitung (SD)</option>
+              <option value="bangun_datar_sd">Bangun Datar &amp; Keliling (SD)</option>
+              <option value="fungsi_kuadrat" selected>Fungsi Kuadrat</option>
               <option value="turunan">Turunan Fungsi Aljabar</option>
               <option value="spldv">Sistem Persamaan Linear (SPLDV)</option>
               <option value="peluang">Peluang &amp; Kombinatorika</option>
+              <option value="kustom">Topik Kustom (Ketik Bebas...)</option>
             </select>
+          </div>
+
+          <div id="bahanCustomTopicBox" class="hidden">
+            <label for="bahanCustomTopicInput" class="block text-xs font-semibold text-emerald-700 mb-1.5">Ketik Topik Bahan Ajar Bebas</label>
+            <input id="bahanCustomTopicInput" type="text" placeholder="Contoh: Teorema Pythagoras, Logaritma..." class="w-full rounded-xl border border-emerald-200 bg-emerald-50/40 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -292,6 +331,10 @@
             </div>
           </div>
 
+          <button type="button" id="generateBahanBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm">
+            Susun Bahan Ajar
+          </button>
+
           <div class="pt-2 border-t border-slate-100 space-y-2">
             <p class="text-xs font-semibold text-slate-700">Komponen Bahan Ajar</p>
             <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
@@ -308,31 +351,8 @@
             </label>
           </div>
 
-          <!-- Interactive Graph Controls (shown for Fungsi Kuadrat) -->
-          <div id="graphControlsBox" class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-900">Simulasi Parameter Grafik</span>
-              <button type="button" id="resetGraphBtn" class="text-[11px] font-semibold text-emerald-700 hover:underline">Reset</button>
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-emerald-800 mb-0.5">
-                <span>Koefisien a</span><span id="valA" class="font-bold">1</span>
-              </div>
-              <input id="paramA" type="range" min="-2" max="2" step="0.5" value="1" class="w-full accent-emerald-600" />
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-emerald-800 mb-0.5">
-                <span>Koefisien b</span><span id="valB" class="font-bold">-2</span>
-              </div>
-              <input id="paramB" type="range" min="-4" max="4" step="1" value="-2" class="w-full accent-emerald-600" />
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-emerald-800 mb-0.5">
-                <span>Konstanta c</span><span id="valC" class="font-bold">-3</span>
-              </div>
-              <input id="paramC" type="range" min="-4" max="4" step="1" value="-3" class="w-full accent-emerald-600" />
-            </div>
-          </div>
+          <!-- Dynamic Graph Sliders Box -->
+          <div id="graphControlsBox" class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-2.5"></div>
 
           <!-- Bridge CTA to Buat Soal -->
           <div class="pt-2 border-t border-slate-100">
@@ -344,7 +364,82 @@
         </aside>
 
         <!-- Bahan Ajar Preview Area -->
-        <div class="lg:col-span-8 print-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6" id="bahanPreviewBody">
+        <div class="lg:col-span-8 print-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6" id="bahanPreviewBody"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: PENGATURAN -->
+    <section id="viewSettings" class="hidden max-w-3xl mx-auto space-y-6">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Pengaturan OPTIMAS</h1>
+        <p class="text-sm text-slate-500">Atur mesin AI generator, API Key, serta preferensi bawaan aplikasi.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">1. Sumber Mesin Generator</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Pilih antara mesin rumus lokal (tanpa API Key) atau AI Unlimited (Gemini API) untuk topik bebas tanpa batas.</p>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="p-4 rounded-xl border cursor-pointer flex items-start gap-3 transition-all" id="cardModeLokal">
+              <input type="radio" name="engineMode" value="lokal" class="mt-1 text-indigo-600 focus:ring-indigo-500" />
+              <div>
+                <span class="block text-sm font-bold text-slate-900">Mode Lokal (Gratis)</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Menggunakan template &amp; generator angka lokal di browser. Tidak butuh internet atau API Key.</span>
+              </div>
+            </label>
+            <label class="p-4 rounded-xl border cursor-pointer flex items-start gap-3 transition-all" id="cardModeAI">
+              <input type="radio" name="engineMode" value="ai" class="mt-1 text-indigo-600 focus:ring-indigo-500" />
+              <div>
+                <span class="block text-sm font-bold text-slate-900">Mode AI Unlimited (Gemini)</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Menghasilkan soal &amp; bahan ajar dinamis untuk topik matematika apa pun menggunakan Gemini API.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="aiConfigFields" class="pt-4 border-t border-slate-100 space-y-4">
+          <div>
+            <label for="geminiApiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Gemini API Key</label>
+            <div class="flex gap-2">
+              <input id="geminiApiKeyInput" type="password" placeholder="Tempel API Key Gemini Anda di sini (AIza...)" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="button" id="toggleKeyVisBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600">
+                Lihat
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">Disimpan hanya di penyimpanan lokal browser Anda untuk uji coba. Untuk aplikasi publik, simpan API Key di server backend.</p>
+          </div>
+
+          <div>
+            <label for="geminiModelSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Model AI</label>
+            <select id="geminiModelSelect" class="w-full sm:w-72 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Cepat &amp; Hemat)</option>
+              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Penalaran HOTS Mendalam)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="defaultLevelSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Jenjang Bawaan</label>
+            <select id="defaultLevelSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMA">SMA</option>
+            </select>
+          </div>
+          <div>
+            <label for="defaultToneSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Gaya Bahasa Bawaan</label>
+            <select id="defaultToneSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="santai">Komunikatif</option>
+              <option value="formal">Formal Sekolah</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button type="button" id="saveSettingsBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-sm">
+            Simpan Pengaturan
+          </button>
         </div>
       </div>
     </section>
@@ -357,7 +452,12 @@
   </div>
 
   <script>
+    // ==========================================
+    // METADATA & LOCAL KNOWLEDGE BASE
+    // ==========================================
     const TOPIC_META = {
+      pecahan_sd: { title: 'Pecahan & Operasi Hitung', bab: 'Bilangan (SD)' },
+      bangun_datar_sd: { title: 'Bangun Datar & Keliling', bab: 'Geometri Dasar (SD)' },
       fungsi_kuadrat: { title: 'Fungsi Kuadrat', bab: 'Aljabar & Fungsi' },
       turunan: { title: 'Turunan Fungsi Aljabar', bab: 'Kalkulus Dasar' },
       spldv: { title: 'Sistem Persamaan Linear Dua Variabel', bab: 'Aljabar Linear' },
@@ -365,6 +465,59 @@
     };
 
     const BAHAN_AJAR_DATA = {
+      pecahan_sd: {
+        definisi: {
+          santai: 'Bayangkan satu loyang martabak dipotong menjadi 8 bagian sama besar. Jika kamu makan 3 potong, bagian yang kamu makan ditulis sebagai pecahan 3/8—artinya 3 bagian dari 8 keseluruhan.',
+          formal: 'Pecahan adalah bilangan yang menyatakan bagian dari keseluruhan yang utuh, ditulis dalam bentuk a/b dengan a sebagai pembilang, b sebagai penyebut, dan b ≠ 0.'
+        },
+        kegunaan: 'Pecahan membantu kita membagi benda, waktu, atau takaran secara adil ketika jumlahnya tidak berupa bilangan bulat utuh.',
+        penerapan: [
+          { bidang: 'Memasak & Resep', contoh: 'Mengukur takaran 1/2 sendok teh garam atau 3/4 gelas air.' },
+          { bidang: 'Waktu & Jam', contoh: 'Menyebut durasi 1/4 jam (15 menit) atau 1/2 jam (30 menit).' },
+          { bidang: 'Belanja & Diskon', contoh: 'Memahami potongan harga setengah harga (1/2) atau seperempat bagian.' }
+        ],
+        rumus: [
+          { nama: 'Penjumlahan Penyebut Sama', ekspresi: 'a/c + b/c = (a + b) / c', ket: 'Penyebut tetap, cukup jumlahkan pembilangnya saja.' },
+          { nama: 'Penjumlahan Penyebut Beda', ekspresi: 'Samakan penyebut (KPK)', ket: 'Ubah penyebut menjadi KPK kedua bilangan sebelum menjumlahkan pembilang.' },
+          { nama: 'Perkalian Pecahan', ekspresi: '(a/b) × (c/d) = (a×c) / (b×d)', ket: 'Langsung kalikan pembilang dengan pembilang, penyebut dengan penyebut.' }
+        ],
+        contoh: {
+          soal: 'Hitunglah hasil dari 1/2 + 1/4.',
+          langkah: [
+            'Penyebutnya berbeda (2 dan 4), cari KPK dari 2 dan 4 yaitu 4.',
+            'Ubah 1/2 menjadi pecahan berpenyebut 4: 1/2 = 2/4.',
+            'Jumlahkan pembilangnya: 2/4 + 1/4 = 3/4.'
+          ],
+          jebakan: 'Jangan menjumlahkan pembilang dengan pembilang dan penyebut dengan penyebut (1/2 + 1/4 BUKAN 2/6!).'
+        },
+        guruNote: 'Gunakan lipatan kertas atau gambar potongan pizza di papan tulis agar siswa SD melihat langsung mengapa 1/2 sama nilainya dengan 2/4.'
+      },
+      bangun_datar_sd: {
+        definisi: {
+          santai: 'Bangun datar adalah bentuk dua dimensi yang rata seperti permukaan kertas, ubin lantai, atau layar buku—punya panjang dan lebar, tapi tidak punya ketebalan.',
+          formal: 'Bangun datar merupakan objek geometri dua dimensi yang dibatasi oleh garis lurus atau garis lengkung serta memiliki besaran keliling dan luas.'
+        },
+        kegunaan: 'Konsep keliling dan luas bangun datar dipakai untuk mengukur panjang pagar, luas lantai, hingga kebutuhan cat dinding.',
+        penerapan: [
+          { bidang: 'Rumah & Konstruksi', contoh: 'Menghitung jumlah ubin keramik yang dibutuhkan untuk menutupi lantai kamar.' },
+          { bidang: 'Pertanian & Taman', contoh: 'Mengukur panjang kawat pagar untuk mengelilingi kebun berbentuk persegi panjang.' },
+          { bidang: 'Kerajinan Tangan', contoh: 'Menghitung luas kertas kado untuk membungkus kotak atau membuat layang-layang.' }
+        ],
+        rumus: [
+          { nama: 'Persegi', ekspresi: 'K = 4 × s   |   L = s × s', ket: 's adalah panjang sisi persegi yang keempat sisinya sama panjang.' },
+          { nama: 'Persegi Panjang', ekspresi: 'K = 2 × (p + l)   |   L = p × l', ket: 'p adalah panjang dan l adalah lebar.' },
+          { nama: 'Segitiga', ekspresi: 'L = 1/2 × alas × tinggi', ket: 'Alas dan tinggi harus saling tegak lurus.' }
+        ],
+        contoh: {
+          soal: 'Sebuah taman berbentuk persegi panjang berukuran panjang 12 m dan lebar 8 m. Berapakah keliling dan luasnya?',
+          langkah: [
+            'Keliling = 2 × (p + l) = 2 × (12 + 8) = 2 × 20 = 40 m.',
+            'Luas = p × l = 12 × 8 = 96 m².'
+          ],
+          jebakan: 'Siswa sering tertukar satuan: keliling menggunakan satuan panjang (m atau cm), sedangkan luas memakai persegi (m² atau cm²).'
+        },
+        guruNote: 'Minta siswa mengukur meja atau buku tulis mereka dengan penggaris untuk membedakan konsep "mengelilingi tepi" (keliling) dan "menutupi permukaan" (luas).'
+      },
       fungsi_kuadrat: {
         definisi: {
           santai: 'Bayangkan lintasan bola basket saat dilempar ke ring—jalurnya melengkung membentuk huruf U terbalik. Bentuk lengkungan simetris inilah yang dalam matematika disebut parabola, dan persamaannya dinamakan Fungsi Kuadrat.',
@@ -391,7 +544,7 @@
           ],
           jebakan: 'Siswa sering lupa tanda negatif pada rumus xp = -b/(2a). Jika b = -4, maka -b menjadi +4, bukan -4.'
         },
-        guruNote: 'Mulailah kelas dengan meminta siswa menyebutkan benda melengkung di sekitar mereka (pancuran air, jembatan, lemparan bola) sebelum menuliskan rumus ax² + bx + c di papan tulis.'
+        guruNote: 'Mulailah kelas dengan meminta siswa menyebutkan benda melengkung di sekitar mereka sebelum menuliskan rumus ax² + bx + c di papan tulis.'
       },
       turunan: {
         definisi: {
@@ -418,7 +571,7 @@
           ],
           jebakan: 'Jangan langsung memasukkan angka x = 2 sebelum fungsi diturunkan! Turunkan dulu f(x) menjadi f\'(x), baru substitusi x = 2.'
         },
-        guruNote: 'Tekankan perbedaan antara nilai fungsi f(x) (posisi) dan turunannya f\'(x) (kecepatan/kemiringan).'
+        guruNote: 'Gunakan simulasi garis singgung di bawah untuk menunjukkan bahwa nilai f\'(x) adalah kemiringan garis pada titik tersebut.'
       },
       spldv: {
         definisi: {
@@ -446,7 +599,7 @@
           ],
           jebakan: 'Saat melakukan eliminasi dengan pengurangan, siswa sering lupa mengalikan tanda minus ke seluruh suku di ruas kanan dan kiri.'
         },
-        guruNote: 'Gunakan metode gabungan (Eliminasi dulu, lalu Substitusi) karena paling cepat dipahami siswa sebelum masuk ke soal cerita.'
+        guruNote: 'Gunakan grafik perpotongan dua garis di bawah untuk memperlihatkan secara visual bahwa penyelesaian (x, y) adalah titik temu kedua garis.'
       },
       peluang: {
         definisi: {
@@ -477,10 +630,21 @@
       }
     };
 
+    // ==========================================
+    // STATE
+    // ==========================================
     const state = {
       view: 'home',
+      settings: {
+        engineMode: 'lokal', // 'lokal' | 'ai'
+        apiKey: '',
+        model: 'gemini-2.5-flash',
+        defaultLevel: 'SMA',
+        defaultTone: 'santai'
+      },
       soal: {
         topic: 'fungsi_kuadrat',
+        customTopic: '',
         level: 'SMA',
         difficulty: 'Sedang',
         type: 'campuran',
@@ -488,47 +652,162 @@
         antiNyontek: true,
         mode: 'siswa',
         paket: 'A',
+        editMode: false,
+        loading: false,
         seedOffset: 0,
         itemsA: [],
         itemsB: []
       },
       bahan: {
         topic: 'fungsi_kuadrat',
+        customTopic: '',
         audience: 'guru',
         tone: 'santai',
+        editMode: false,
+        loading: false,
         showApp: true,
         showGraph: true,
         showExample: true,
+        customContent: null,
+        // Graph params
         paramA: 1,
         paramB: -2,
-        paramC: -3
+        paramC: -3,
+        spldvM1: 1,
+        spldvC1: 1,
+        spldvM2: -1,
+        spldvC2: 3,
+        turunanX0: 1.5
       },
       drafts: []
     };
 
-    function loadDrafts() {
+    function loadStorage() {
       try {
-        const raw = localStorage.getItem('optimas_drafts_v1');
-        if (raw) {
-          state.drafts = JSON.parse(raw);
+        const sRaw = localStorage.getItem('optimas_settings_v2');
+        if (sRaw) {
+          Object.assign(state.settings, JSON.parse(sRaw));
+          state.soal.level = state.settings.defaultLevel || 'SMA';
+          state.bahan.tone = state.settings.defaultTone || 'santai';
+        }
+      } catch (e) {}
+
+      try {
+        const dRaw = localStorage.getItem('optimas_drafts_v2');
+        if (dRaw) {
+          state.drafts = JSON.parse(dRaw);
           return;
         }
       } catch (e) {}
       state.drafts = [
-        { id: 'd1', kind: 'bahan', topic: 'fungsi_kuadrat', title: 'Bahan Ajar: Fungsi Kuadrat', meta: 'Mode Guru • Komunikatif', updatedAt: 'Hari ini' },
-        { id: 'd2', kind: 'soal', topic: 'turunan', title: 'Asesmen: Turunan Fungsi Aljabar', meta: 'SMA • 4 Soal • Paket A/B', updatedAt: 'Kemarin' }
+        { id: 'd1', kind: 'bahan', topic: 'fungsi_kuadrat', customTopic: '', title: 'Bahan Ajar: Fungsi Kuadrat', meta: 'Mode Guru • Komunikatif', updatedAt: 'Hari ini' },
+        { id: 'd2', kind: 'soal', topic: 'turunan', customTopic: '', title: 'Asesmen: Turunan Fungsi Aljabar', meta: 'SMA • 4 Soal • Paket A/B', updatedAt: 'Kemarin' }
       ];
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem('optimas_settings_v2', JSON.stringify(state.settings));
+      } catch (e) {}
     }
 
     function saveDraftsToStorage() {
       try {
-        localStorage.setItem('optimas_drafts_v1', JSON.stringify(state.drafts));
+        localStorage.setItem('optimas_drafts_v2', JSON.stringify(state.drafts));
       } catch (e) {}
     }
 
-    function buildQuestionSet(topic, count, type, difficulty, paketShift) {
+    // ==========================================
+    // GEMINI AI CLIENT (CORS-enabled HTTPS)
+    // ==========================================
+    async function callGeminiJSON(prompt) {
+      const key = (state.settings.apiKey || '').trim();
+      if (!key) throw new Error('API Key Gemini belum diisi di Pengaturan.');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.settings.model}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.7
+          }
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Gagal memanggil Gemini API (${res.status}). Periksa API Key Anda.`);
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Respons AI kosong.');
+      return JSON.parse(text);
+    }
+
+    // ==========================================
+    // LOCAL QUESTION GENERATOR
+    // ==========================================
+    function buildQuestionSet(topic, count, type, difficulty, paketShift, customTitle) {
       const s = paketShift + state.soal.seedOffset;
       const templates = {
+        pecahan_sd: [
+          () => {
+            const p = 1 + (s % 3);
+            const ans = `${p + 2}/6`;
+            return {
+              kind: 'pg',
+              q: `Ibu memotong kue menjadi 6 bagian sama besar. Adik makan ${p} potong dan Kakak makan 2 potong. Total bagian kue yang dimakan adalah...`,
+              options: [ans, `${p + 1}/6`, `${p + 2}/12`, `1/6`],
+              ans,
+              steps: [`Karena penyebutnya sudah sama (6), cukup jumlahkan pembilang: ${p}/6 + 2/6 = ${ans}.`]
+            };
+          },
+          () => {
+            const a = 2 + (s % 3);
+            const ans = `${a * 3 + 1}/4`;
+            return {
+              kind: 'isian',
+              q: `Hitunglah hasil dari ${a}/4 + 1/2 dalam bentuk pecahan berpenyebut 4!`,
+              ans: `${a + 2}/4`,
+              steps: [`Ubah 1/2 menjadi 2/4.`, `Jumlahkan: ${a}/4 + 2/4 = ${a + 2}/4.`]
+            };
+          },
+          () => {
+            const n = 20 + (s % 3) * 10;
+            const ans = `${n / 2}`;
+            return {
+              kind: 'pg',
+              q: `Di kelas terdapat ${n} siswa. Jika 1/2 bagian suka matematika, berapa banyak siswa yang suka matematika?`,
+              options: [ans, `${n / 4}`, `${n - 5}`, `${n / 5}`],
+              ans,
+              steps: [`1/2 × ${n} = ${n / 2} siswa.`]
+            };
+          }
+        ],
+        bangun_datar_sd: [
+          () => {
+            const sisi = 5 + (s % 5);
+            const ans = `${4 * sisi} cm`;
+            return {
+              kind: 'pg',
+              q: `Sebuah kertas origami berbentuk persegi memiliki panjang sisi ${sisi} cm. Berapakah kelilingnya?`,
+              options: [ans, `${sisi * sisi} cm`, `${2 * sisi} cm`, `${4 * sisi + 4} cm`],
+              ans,
+              steps: [`Keliling persegi = 4 × sisi = 4 × ${sisi} = ${4 * sisi} cm.`]
+            };
+          },
+          () => {
+            const p = 8 + (s % 4);
+            const l = 4 + (s % 3);
+            return {
+              kind: 'isian',
+              q: `Panjang sebuah meja adalah ${p} cm dan lebarnya ${l} cm. Hitunglah luas permukaan meja tersebut!`,
+              ans: `${p * l} cm²`,
+              steps: [`Luas persegi panjang = p × l = ${p} × ${l} = ${p * l} cm².`]
+            };
+          }
+        ],
         fungsi_kuadrat: [
           () => {
             const p = 2 + (s % 3);
@@ -538,14 +817,14 @@
             const ans = `(${p}, ${yp})`;
             return {
               kind: 'pg',
-              q: `Tentukan koordinat titik puncak dari fungsi kuadrat f(x) = x² ${b < 0 ? '- ' + Math.abs(b) : '+ ' + b}x + ${c}.`,
+              graph: { kind: 'kuadrat', a: 1, b, c },
+              q: `Perhatikan grafik fungsi kuadrat f(x) = x² ${b < 0 ? '- ' + Math.abs(b) : '+ ' + b}x + ${c} di bawah. Koordinat titik puncaknya adalah...`,
               options: [ans, `(${-p}, ${yp})`, `(${p}, ${yp + 2})`, `(${p + 1}, ${yp - 1})`],
               ans,
               steps: [
-                `Diketahui a = 1, b = ${b}, c = ${c}.`,
                 `Sumbu simetri xp = -b / (2a) = ${-b} / 2 = ${p}.`,
                 `Nilai puncak yp = (${p})² ${b < 0 ? '- ' + Math.abs(b) : '+ ' + b}(${p}) + ${c} = ${yp}.`,
-                `Jadi titik puncaknya adalah ${ans}.`
+                `Titik puncaknya adalah ${ans}.`
               ]
             };
           },
@@ -560,58 +839,25 @@
               q: `Titik potong grafik fungsi f(x) = x² - ${Math.abs(b)}x + ${c} terhadap sumbu-X berada pada...`,
               options: [ans, `x = ${-r1} atau x = ${-r2}`, `x = ${r1} atau x = ${r2 + 1}`, `x = ${r1 + 1} atau x = ${r2}`],
               ans,
-              steps: [
-                `Titik potong sumbu-X terjadi saat f(x) = 0.`,
-                `Faktorkan: x² - ${Math.abs(b)}x + ${c} = (x - ${r1})(x - ${r2}) = 0.`,
-                `Diperoleh ${ans}.`
-              ]
+              steps: [`Faktorkan: (x - ${r1})(x - ${r2}) = 0 → ${ans}.`]
             };
           },
           () => {
-            const a = 1 + (s % 2);
             const k = 3 + (s % 4);
-            const ans = `${k}`;
             return {
               kind: 'isian',
-              q: `Jika grafik f(x) = ${a === 1 ? '' : a}x² - 2x + ${k} memotong sumbu-Y di titik (0, c), berapakah nilai c?`,
-              ans,
-              steps: [
-                `Memotong sumbu-Y berarti nilai x = 0.`,
-                `Substitusi x = 0: f(0) = ${a}(0)² - 2(0) + ${k} = ${k}.`
-              ]
+              q: `Jika grafik f(x) = x² - 2x + ${k} memotong sumbu-Y di titik (0, c), berapakah nilai c?`,
+              ans: `${k}`,
+              steps: [`Substitusi x = 0: f(0) = ${k}.`]
             };
           },
           () => {
             const c = 4 + (s % 3);
             return {
               kind: 'isian',
-              q: `Sebuah bola dilempar ke atas dengan tinggi h(t) = -t² + ${2 * c}t (dalam meter). Tentukan waktu t (detik) saat bola mencapai tinggi maksimum.`,
+              q: `Sebuah bola dilempar ke atas dengan tinggi h(t) = -t² + ${2 * c}t meter. Tentukan waktu t saat bola mencapai tinggi maksimum.`,
               ans: `${c} detik`,
-              steps: [
-                `Tinggi maksimum terjadi pada t = -b / (2a).`,
-                `Dengan a = -1 dan b = ${2 * c}, maka t = -${2 * c} / (2 · -1) = ${c} detik.`
-              ]
-            };
-          },
-          () => {
-            const b = (s % 2 === 0) ? 5 : 4;
-            const c = (s % 2 === 0) ? 2 : 4;
-            const dVal = b * b - 4 * 1 * c;
-            const ans = dVal > 0 ? 'Memotong sumbu-X di dua titik' : 'Menyinggung sumbu-X di satu titik';
-            return {
-              kind: 'pg',
-              q: `Tanpa menggambar grafik, bagaimana posisi parabola f(x) = x² + ${b}x + ${c} terhadap sumbu-X?`,
-              options: [
-                'Memotong sumbu-X di dua titik',
-                'Menyinggung sumbu-X di satu titik',
-                'Tidak memotong sumbu-X (definit positif)',
-                'Simetris di titik asal (0,0)'
-              ],
-              ans,
-              steps: [
-                `Hitung diskriminan D = b² - 4ac = ${b}² - 4(1)(${c}) = ${dVal}.`,
-                `Karena D ${dVal > 0 ? '> 0' : '= 0'}, maka grafik ${ans.toLowerCase()}.`
-              ]
+              steps: [`t = -b / (2a) = -${2 * c} / (-2) = ${c} detik.`]
             };
           }
         ],
@@ -625,10 +871,7 @@
               q: `Turunan pertama dari fungsi f(x) = ${a}x³ + ${b}x² - 7 adalah...`,
               options: [ans, `${3 * a}x² + ${b}x`, `${a}x² + ${2 * b}x`, `${3 * a}x³ + ${2 * b}x`],
               ans,
-              steps: [
-                `Gunakan aturan pangkat d/dx (axⁿ) = a·n·xⁿ⁻¹.`,
-                `f'(x) = ${a}(3)x² + ${b}(2)x¹ - 0 = ${ans}.`
-              ]
+              steps: [`f'(x) = ${a}(3)x² + ${b}(2)x - 0 = ${ans}.`]
             };
           },
           () => {
@@ -641,10 +884,7 @@
               q: `Diketahui f(x) = ${k}x³ - 4x + 9. Nilai dari f'(${x0}) adalah...`,
               options: [ans, `${val + 4}`, `${val - 2}`, `${3 * k * x0}`],
               ans,
-              steps: [
-                `Turunkan fungsi: f'(x) = ${3 * k}x² - 4.`,
-                `Substitusi x = ${x0}: f'(${x0}) = ${3 * k}(${x0})² - 4 = ${val}.`
-              ]
+              steps: [`f'(x) = ${3 * k}x² - 4, maka f'(${x0}) = ${val}.`]
             };
           },
           () => {
@@ -652,57 +892,26 @@
             const b = 2 * p;
             return {
               kind: 'isian',
-              q: `Tentukan nilai x pembuat stasioner (gradien garis singgung = 0) dari kurva f(x) = x² - ${b}x + 10.`,
+              q: `Tentukan nilai x pembuat stasioner (f'(x) = 0) dari kurva f(x) = x² - ${b}x + 10.`,
               ans: `x = ${p}`,
-              steps: [
-                `Syarat stasioner adalah f'(x) = 0.`,
-                `f'(x) = 2x - ${b} = 0 → 2x = ${b} → x = ${p}.`
-              ]
-            };
-          },
-          () => {
-            const c = 12 + (s % 3) * 2;
-            const ans = `${c / 2} cm`;
-            return {
-              kind: 'isian',
-              q: `Jumlah dua bilangan positif adalah ${c}. Tentukan salah satu bilangan agar hasil kali keduanya maksimum.`,
-              ans,
-              steps: [
-                `Misalkan bilangan tersebut x dan (${c} - x). Hasil kali P(x) = x(${c} - x) = ${c}x - x².`,
-                `Agar maksimum, P'(x) = ${c} - 2x = 0 → x = ${c / 2}.`
-              ]
-            };
-          },
-          () => {
-            const a = 3 + (s % 3);
-            return {
-              kind: 'pg',
-              q: `Gradien garis singgung kurva y = ${a}x² - 2x di titik dengan absis x = 1 adalah...`,
-              options: [`${2 * a - 2}`, `${2 * a}`, `${a - 2}`, `${2 * a + 2}`],
-              ans: `${2 * a - 2}`,
-              steps: [
-                `Gradien m = y' = ${2 * a}x - 2.`,
-                `Untuk x = 1, m = ${2 * a}(1) - 2 = ${2 * a - 2}.`
-              ]
+              steps: [`f'(x) = 2x - ${b} = 0 → x = ${p}.`]
             };
           }
         ],
         spldv: [
           () => {
-            const x = 2 + (s % 3);
-            const y = 3 + (s % 4);
-            const c1 = x + y;
-            const c2 = 2 * x - y;
+            const x = 1 + (s % 2);
+            const y = 2 + (s % 2);
+            const c1 = y - x;
+            const c2 = x + y;
             const ans = `(${x}, ${y})`;
             return {
               kind: 'pg',
-              q: `Himpunan penyelesaian dari sistem persamaan x + y = ${c1} dan 2x - y = ${c2} adalah...`,
-              options: [ans, `(${y}, ${x})`, `(${x + 1}, ${y - 1})`, `(${x - 1}, ${y + 1})`],
+              graph: { kind: 'spldv', m1: 1, c1, m2: -1, c2 },
+              q: `Berdasarkan grafik perpotongan garis y = x + ${c1} dan y = -x + ${c2} di bawah, himpunan penyelesaiannya adalah...`,
+              options: [ans, `(${y}, ${x})`, `(${x + 1}, ${y})`, `(${x}, ${y + 1})`],
               ans,
-              steps: [
-                `Jumlahkan kedua persamaan: 3x = ${c1 + c2} → x = ${x}.`,
-                `Substitusi ke x + y = ${c1}: ${x} + y = ${c1} → y = ${y}.`
-              ]
+              steps: [`Titik potong kedua garis berada tepat pada koordinat ${ans}.`]
             };
           },
           () => {
@@ -713,13 +922,10 @@
             const ans = `Rp${buku.toLocaleString('id-ID')}`;
             return {
               kind: 'pg',
-              q: `Harga 2 buku dan 1 pena adalah Rp${t1.toLocaleString('id-ID')}. Harga 1 buku dan 2 pena adalah Rp${t2.toLocaleString('id-ID')}. Harga 1 buku adalah...`,
+              q: `Harga 2 buku dan 1 pena Rp${t1.toLocaleString('id-ID')}. Harga 1 buku dan 2 pena Rp${t2.toLocaleString('id-ID')}. Harga 1 buku adalah...`,
               options: [ans, `Rp${pena.toLocaleString('id-ID')}`, `Rp${(buku + 1000).toLocaleString('id-ID')}`, `Rp${(buku - 1000).toLocaleString('id-ID')}`],
               ans,
-              steps: [
-                `Misalkan buku = x, pena = y. Maka 2x + y = ${t1} dan x + 2y = ${t2}.`,
-                `Eliminasi y: (4x + 2y) - (x + 2y) = ${2 * t1} - ${t2} → 3x = ${2 * t1 - t2} → x = ${buku}.`
-              ]
+              steps: [`Eliminasi y menghasilkan 3x = ${2 * t1 - t2} → x = ${buku}.`]
             };
           },
           () => {
@@ -729,37 +935,7 @@
               kind: 'isian',
               q: `Jika x - y = ${x - y} dan x + y = ${x + y}, tentukan nilai dari 2x + y.`,
               ans: `${2 * x + y}`,
-              steps: [
-                `Jumlahkan kedua persamaan: 2x = ${2 * x} → x = ${x}, sehingga y = ${y}.`,
-                `Maka 2x + y = 2(${x}) + ${y} = ${2 * x + y}.`
-              ]
-            };
-          },
-          () => {
-            const k = 5 + (s % 4);
-            return {
-              kind: 'isian',
-              q: `Dua bilangan memiliki jumlah ${2 * k + 4} dan selisih 4. Tentukan bilangan yang lebih besar.`,
-              ans: `${k + 4}`,
-              steps: [
-                `a + b = ${2 * k + 4} dan a - b = 4.`,
-                `Jumlahkan: 2a = ${2 * k + 8} → a = ${k + 4}.`
-              ]
-            };
-          },
-          () => {
-            const x = 3 + (s % 2);
-            const y = 5 + (s % 3);
-            const ans = `(${x}, ${y})`;
-            return {
-              kind: 'pg',
-              q: `Titik potong garis y = x + ${y - x} dan x + y = ${x + y} berada pada koordinat...`,
-              options: [ans, `(${y}, ${x})`, `(${x}, ${y + 2})`, `(${x + 1}, ${y})`],
-              ans,
-              steps: [
-                `Substitusi y = x + ${y - x} ke x + y = ${x + y}: 2x + ${y - x} = ${x + y} → 2x = ${2 * x} → x = ${x}.`,
-                `Diperoleh y = ${y}, jadi titik potongnya ${ans}.`
-              ]
+              steps: [`Diperoleh x = ${x}, y = ${y}, maka 2x + y = ${2 * x + y}.`]
             };
           }
         ],
@@ -771,13 +947,10 @@
             const ans = `${merah}/${total}`;
             return {
               kind: 'pg',
-              q: `Dalam sebuah kotak terdapat ${merah} bola merah dan ${biru} bola biru. Jika diambil 1 bola secara acak, peluang terambilnya bola merah adalah...`,
+              q: `Dalam kotak terdapat ${merah} bola merah dan ${biru} bola biru. Peluang terambil 1 bola merah secara acak adalah...`,
               options: [ans, `${biru}/${total}`, `1/${total}`, `${merah}/${biru}`],
               ans,
-              steps: [
-                `Total bola n(S) = ${merah} + ${biru} = ${total}.`,
-                `Jumlah bola merah n(A) = ${merah}. Maka P(A) = ${ans}.`
-              ]
+              steps: [`n(S) = ${total}, n(A) = ${merah}, sehingga P(A) = ${ans}.`]
             };
           },
           () => {
@@ -786,13 +959,10 @@
             const ans = `${fh} kali`;
             return {
               kind: 'pg',
-              q: `Sebuah dadu dilempar sebanyak ${n} kali. Frekuensi harapan munculnya mata dadu bilangan genap adalah...`,
+              q: `Sebuah dadu dilempar ${n} kali. Frekuensi harapan muncul mata dadu bilangan genap adalah...`,
               options: [ans, `${n / 3} kali`, `${n / 6} kali`, `${n} kali`],
               ans,
-              steps: [
-                `Mata dadu genap = {2, 4, 6}, sehingga P(genap) = 3/6 = 1/2.`,
-                `Frekuensi harapan Fh = P × N = (1/2) × ${n} = ${fh} kali.`
-              ]
+              steps: [`Fh = (3/6) × ${n} = ${fh} kali.`]
             };
           },
           () => {
@@ -802,47 +972,43 @@
               kind: 'isian',
               q: `Peluang turun hujan hari ini adalah ${p}. Berapakah peluang tidak turun hujan?`,
               ans: `${comp}`,
-              steps: [
-                `Gunakan peluang komplemen: P(tidak hujan) = 1 - P(hujan).`,
-                `1 - ${p} = ${comp}.`
-              ]
-            };
-          },
-          () => {
-            const baju = 3 + (s % 2);
-            const celana = 4 + (s % 3);
-            return {
-              kind: 'isian',
-              q: `Rafi memiliki ${baju} kemeja berbeda dan ${celana} celana berbeda. Berapa banyak pasangan pakaian yang bisa ia kenakan?`,
-              ans: `${baju * celana} pasang`,
-              steps: [
-                `Gunakan aturan perkalian: ${baju} × ${celana} = ${baju * celana} pasang.`
-              ]
-            };
-          },
-          () => {
-            const ans = '1/4';
-            return {
-              kind: 'pg',
-              q: `Dua buah koin dilempar bersamaan satu kali. Peluang munculnya keduanya Angka (AA) adalah...`,
-              options: ['1/4', '1/2', '3/4', '1/8'],
-              ans,
-              steps: [
-                `Ruang sampel S = {AA, AG, GA, GG} sehingga n(S) = 4.`,
-                `Kejadian keduanya Angka hanya {AA}, jadi P = 1/4.`
-              ]
+              steps: [`1 - ${p} = ${comp}.`]
             };
           }
         ]
       };
 
-      const pool = templates[topic] || templates.fungsi_kuadrat;
+      let pool = templates[topic];
+      if (!pool) {
+        const label = customTitle || 'Matematika Umum';
+        pool = [
+          () => ({
+            kind: 'pg',
+            q: `Manakah pernyataan konsep dasar yang paling tepat mengenai ${label}?`,
+            options: [
+              `Melibatkan hubungan terukur antar variabel pada ${label}`,
+              'Hanya berlaku untuk bilangan negatif saja',
+              'Tidak memiliki penerapan dalam masalah sehari-hari',
+              'Nilainya selalu sama dengan nol'
+            ],
+            ans: `Melibatkan hubungan terukur antar variabel pada ${label}`,
+            steps: [`Aktifkan Mode AI Unlimited di Pengaturan dan masukkan Gemini API Key untuk menghasilkan soal spesifik "${label}" secara otomatis.`]
+          }),
+          () => ({
+            kind: 'isian',
+            q: `Tuliskan satu contoh penerapan nyata dari materi ${label} yang sering ditemui sehari-hari!`,
+            ans: `Bervariasi sesuai konteks ${label}.`,
+            steps: [`Contoh penerapan membantu siswa memahami kegunaan konsep ${label} sebelum berlatih rumus.`]
+          })
+        ];
+      }
+
       const result = [];
       for (let i = 0; i < count; i++) {
         const raw = pool[i % pool.length]();
         if (type === 'pg' && raw.kind !== 'pg') {
           raw.kind = 'pg';
-          raw.options = [raw.ans, 'Tidak ada jawaban', `${parseInt(raw.ans, 10) + 2 || '0'}`, `${parseInt(raw.ans, 10) - 1 || '1'}`];
+          raw.options = [raw.ans, 'Tidak ada jawaban', '2 kali lipat', 'Setengahnya'];
         } else if (type === 'isian') {
           raw.kind = 'isian';
         }
@@ -852,11 +1018,11 @@
       return result;
     }
 
-    function renderQuadraticSVG(a, b, c) {
-      const w = 360, h = 240;
-      const scale = 24;
+    // ==========================================
+    // SVG GRAPH RENDERERS
+    // ==========================================
+    function renderGridBase(w, h, scale) {
       const cx = w / 2, cy = h / 2;
-
       let grid = '';
       for (let x = -7; x <= 7; x++) {
         const px = cx + x * scale;
@@ -866,36 +1032,36 @@
         const py = cy - y * scale;
         grid += `<line x1="0" y1="${py}" x2="${w}" y2="${py}" stroke="${y === 0 ? '#64748b' : '#e2e8f0'}" stroke-width="${y === 0 ? 1.5 : 1}" />`;
       }
+      return grid;
+    }
 
+    function renderQuadraticSVG(a, b, c, compact = false) {
+      const w = 360, h = 220, scale = 22, cx = w / 2, cy = h / 2;
+      const grid = renderGridBase(w, h, scale);
       let pts = [];
       for (let px = 0; px <= w; px += 3) {
         const x = (px - cx) / scale;
         const y = a * x * x + b * x + c;
         const py = cy - y * scale;
-        if (py >= -40 && py <= h + 40) {
-          pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-        }
+        if (py >= -40 && py <= h + 40) pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
       }
-
       let vertexMarkup = '';
       if (a !== 0) {
         const xp = -b / (2 * a);
         const yp = a * xp * xp + b * xp + c;
-        const vpx = cx + xp * scale;
-        const vpy = cy - yp * scale;
+        const vpx = cx + xp * scale, vpy = cy - yp * scale;
         if (vpx >= 0 && vpx <= w && vpy >= 0 && vpy <= h) {
           vertexMarkup = `
             <circle cx="${vpx.toFixed(1)}" cy="${vpy.toFixed(1)}" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
-            <text x="${(vpx + 8).toFixed(1)}" y="${(vpy - 6).toFixed(1)}" font-size="11" font-weight="600" fill="#065f46">Puncak (${xp.toFixed(1)}, ${yp.toFixed(1)})</text>
+            ${compact ? '' : `<text x="${(vpx + 8).toFixed(1)}" y="${(vpy - 6).toFixed(1)}" font-size="11" font-weight="600" fill="#065f46">Puncak (${xp.toFixed(1)}, ${yp.toFixed(1)})</text>`}
           `;
         }
       }
-
       const eqText = `f(x) = ${a}x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x ${c >= 0 ? '+ ' + c : '- ' + Math.abs(c)}`;
       return `
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col items-center">
           <div class="w-full flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-600">Visualisasi Kurva Parabola</span>
+            <span class="text-xs font-semibold text-slate-600">Grafik Parabola</span>
             <span class="text-xs font-bold text-emerald-700 math-font bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">${eqText}</span>
           </div>
           <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md h-auto bg-white rounded-lg border border-slate-200">
@@ -907,22 +1073,122 @@
       `;
     }
 
+    function renderSpldvSVG(m1, c1, m2, c2, compact = false) {
+      const w = 360, h = 220, scale = 22, cx = w / 2, cy = h / 2;
+      const grid = renderGridBase(w, h, scale);
+      const lineCoords = (m, c) => {
+        const x1 = -8, x2 = 8;
+        const y1 = m * x1 + c, y2 = m * x2 + c;
+        return { x1: cx + x1 * scale, y1: cy - y1 * scale, x2: cx + x2 * scale, y2: cy - y2 * scale };
+      };
+      const l1 = lineCoords(m1, c1);
+      const l2 = lineCoords(m2, c2);
+      let interMarkup = '';
+      let badgeText = 'Sejajar (tidak berpotongan)';
+      if (m1 !== m2) {
+        const ix = (c2 - c1) / (m1 - m2);
+        const iy = m1 * ix + c1;
+        badgeText = `Titik Potong (${ix.toFixed(1)}, ${iy.toFixed(1)})`;
+        const px = cx + ix * scale, py = cy - iy * scale;
+        if (px >= 0 && px <= w && py >= 0 && py <= h) {
+          interMarkup = `
+            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5" />
+            ${compact ? '' : `<text x="${(px + 8).toFixed(1)}" y="${(py - 6).toFixed(1)}" font-size="11" font-weight="700" fill="#312e81">(${ix.toFixed(1)}, ${iy.toFixed(1)})</text>`}
+          `;
+        }
+      }
+      return `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col items-center">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-600">Titik Potong SPLDV</span>
+            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">${badgeText}</span>
+          </div>
+          <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md h-auto bg-white rounded-lg border border-slate-200">
+            ${grid}
+            <line x1="${l1.x1}" y1="${l1.y1}" x2="${l1.x2}" y2="${l1.y2}" stroke="#10b981" stroke-width="2.5" />
+            <line x1="${l2.x1}" y1="${l2.y1}" x2="${l2.x2}" y2="${l2.y2}" stroke="#f59e0b" stroke-width="2.5" />
+            ${interMarkup}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderTurunanSVG(x0) {
+      const w = 360, h = 220, scale = 22, cx = w / 2, cy = h / 2 + 25;
+      const a = 0.4;
+      let grid = '';
+      for (let x = -7; x <= 7; x++) {
+        const px = cx + x * scale;
+        grid += `<line x1="${px}" y1="0" x2="${px}" y2="${h}" stroke="${x === 0 ? '#64748b' : '#e2e8f0'}" stroke-width="${x === 0 ? 1.5 : 1}" />`;
+      }
+      for (let y = -2; y <= 6; y++) {
+        const py = cy - y * scale;
+        grid += `<line x1="0" y1="${py}" x2="${w}" y2="${py}" stroke="${y === 0 ? '#64748b' : '#e2e8f0'}" stroke-width="${y === 0 ? 1.5 : 1}" />`;
+      }
+      let pts = [];
+      for (let px = 0; px <= w; px += 3) {
+        const x = (px - cx) / scale;
+        const y = a * x * x;
+        const py = cy - y * scale;
+        if (py >= -30 && py <= h + 30) pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      const y0 = a * x0 * x0;
+      const m = 2 * a * x0; // derivative
+      const tx1 = x0 - 3, tx2 = x0 + 3;
+      const ty1 = y0 + m * (tx1 - x0);
+      const ty2 = y0 + m * (tx2 - x0);
+      const px0 = cx + x0 * scale, py0 = cy - y0 * scale;
+
+      return `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col items-center">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-600">Garis Singgung Turunan f(x) = 0,4x²</span>
+            <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">Gradien f'(${x0}) = ${m.toFixed(2)}</span>
+          </div>
+          <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-md h-auto bg-white rounded-lg border border-slate-200">
+            ${grid}
+            <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${pts.join(' ')}" />
+            <line x1="${cx + tx1 * scale}" y1="${cy - ty1 * scale}" x2="${cx + tx2 * scale}" y2="${cy - ty2 * scale}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3" />
+            <circle cx="${px0.toFixed(1)}" cy="${py0.toFixed(1)}" r="5" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // VIEW SWITCHING & RENDERING
+    // ==========================================
+    function updateEngineBadges() {
+      const isAI = state.settings.engineMode === 'ai' && (state.settings.apiKey || '').trim().length > 0;
+      const badge = document.getElementById('headerEngineBadge');
+      badge.textContent = isAI ? 'AI Unlimited' : 'Mode Lokal';
+      badge.className = isAI
+        ? 'hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200'
+        : 'hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200';
+
+      document.getElementById('soalEngineHint').textContent = isAI
+        ? `Terhubung ke ${state.settings.model} (Topik bebas aktif).`
+        : 'Mode Lokal aktif. Atur AI Unlimited di Pengaturan untuk topik bebas.';
+    }
+
     function showView(viewName) {
       state.view = viewName;
       document.getElementById('viewHome').classList.toggle('hidden', viewName !== 'home');
       document.getElementById('viewSoal').classList.toggle('hidden', viewName !== 'soal');
       document.getElementById('viewBahan').classList.toggle('hidden', viewName !== 'bahan');
+      document.getElementById('viewSettings').classList.toggle('hidden', viewName !== 'settings');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === viewName;
         btn.className = active
-          ? 'nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700'
-          : 'nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100';
+          ? 'nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 flex items-center gap-1'
+          : 'nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1';
       });
 
       if (viewName === 'home') renderDrafts();
       if (viewName === 'soal') renderSoal();
       if (viewName === 'bahan') renderBahan();
+      if (viewName === 'settings') renderSettings();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -934,8 +1200,8 @@
         return;
       }
       container.innerHTML = state.drafts.map(d => `
-        <button type="button" data-open-draft="${d.id}" class="draft-card text-left bg-white hover:border-indigo-300 border border-slate-200 rounded-xl p-4 shadow-sm transition-all flex items-center justify-between gap-3">
-          <div>
+        <div class="bg-white hover:border-indigo-300 border border-slate-200 rounded-xl p-4 shadow-sm transition-all flex items-center justify-between gap-3">
+          <button type="button" data-open-draft="${d.id}" class="draft-open-btn text-left flex-1">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${d.kind === 'soal' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-emerald-700'}">
                 ${d.kind === 'soal' ? 'Soal' : 'Bahan Ajar'}
@@ -944,33 +1210,98 @@
             </div>
             <p class="mt-1.5 text-sm font-bold text-slate-800">${d.title}</p>
             <p class="text-xs text-slate-500">${d.meta}</p>
-          </div>
-          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-        </button>
+          </button>
+          <button type="button" data-delete-draft="${d.id}" title="Hapus draf" class="draft-del-btn p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+          </button>
+        </div>
       `).join('');
 
-      container.querySelectorAll('.draft-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const d = state.drafts.find(x => x.id === card.dataset.openDraft);
+      container.querySelectorAll('.draft-open-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = state.drafts.find(x => x.id === btn.dataset.openDraft);
           if (!d) return;
           if (d.kind === 'soal') {
             state.soal.topic = d.topic;
+            state.soal.customTopic = d.customTopic || '';
             document.getElementById('soalTopic').value = d.topic;
-            regenerateSoalData();
+            document.getElementById('soalCustomTopicInput').value = state.soal.customTopic;
+            document.getElementById('soalCustomTopicBox').classList.toggle('hidden', d.topic !== 'kustom');
+            regenerateSoalLocal();
             showView('soal');
           } else {
             state.bahan.topic = d.topic;
+            state.bahan.customTopic = d.customTopic || '';
+            state.bahan.customContent = null;
             document.getElementById('bahanTopic').value = d.topic;
+            document.getElementById('bahanCustomTopicInput').value = state.bahan.customTopic;
+            document.getElementById('bahanCustomTopicBox').classList.toggle('hidden', d.topic !== 'kustom');
             showView('bahan');
           }
         });
       });
+
+      container.querySelectorAll('.draft-del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drafts = state.drafts.filter(x => x.id !== btn.dataset.deleteDraft);
+          saveDraftsToStorage();
+          renderDrafts();
+          showToast('Draf dihapus');
+        });
+      });
     }
 
-    function regenerateSoalData() {
-      const { topic, count, type, difficulty } = state.soal;
-      state.soal.itemsA = buildQuestionSet(topic, count, type, difficulty, 0);
-      state.soal.itemsB = buildQuestionSet(topic, count, type, difficulty, 2);
+    function getActiveTopicTitle(topicKey, customText) {
+      if (topicKey === 'kustom') return (customText || '').trim() || 'Topik Kustom Matematika';
+      return TOPIC_META[topicKey]?.title || 'Matematika';
+    }
+
+    function regenerateSoalLocal() {
+      const { topic, customTopic, count, type, difficulty } = state.soal;
+      state.soal.itemsA = buildQuestionSet(topic, count, type, difficulty, 0, customTopic);
+      state.soal.itemsB = buildQuestionSet(topic, count, type, difficulty, 2, customTopic);
+    }
+
+    async function handleGenerateSoal() {
+      const useAI = state.settings.engineMode === 'ai' && (state.settings.apiKey || '').trim().length > 0;
+      if (!useAI) {
+        state.soal.seedOffset += 1;
+        regenerateSoalLocal();
+        renderSoal();
+        showToast('Soal diperbarui (Mode Lokal)');
+        return;
+      }
+
+      const topicTitle = getActiveTopicTitle(state.soal.topic, state.soal.customTopic);
+      state.soal.loading = true;
+      document.getElementById('generateSoalBtnText').textContent = 'AI sedang menyusun...';
+      document.getElementById('generateSoalBtn').disabled = true;
+
+      try {
+        const prompt = `Buat ${state.soal.count} soal matematika bahasa Indonesia tentang "${topicTitle}" untuk jenjang ${state.soal.level}, tingkat kesulitan ${state.soal.difficulty}, tipe "${state.soal.type}".
+Jika anti-nyontek aktif (${state.soal.antiNyontek}), buat dua variasi paket (itemsA dan itemsB) dengan angka berbeda tetapi kesulitan setara.
+Kembalikan JSON dengan format persis:
+{
+  "itemsA": [{"kind": "pg" atau "isian", "q": "teks soal", "options": ["opsi A", "opsi B", "opsi C", "opsi D"], "ans": "jawaban benar persis sama dengan salah satu options jika pg", "steps": ["langkah 1", "langkah 2"], "tag": "Konsep/Penalaran/HOTS"}],
+  "itemsB": [...]
+}`;
+        const aiData = await callGeminiJSON(prompt);
+        if (Array.isArray(aiData.itemsA) && aiData.itemsA.length > 0) {
+          state.soal.itemsA = aiData.itemsA;
+          state.soal.itemsB = Array.isArray(aiData.itemsB) && aiData.itemsB.length > 0 ? aiData.itemsB : aiData.itemsA;
+          showToast(`Soal AI untuk "${topicTitle}" berhasil dibuat!`);
+        } else {
+          throw new Error('Format soal AI tidak sesuai.');
+        }
+      } catch (err) {
+        showToast(err.message + ' Beralih ke Mode Lokal.');
+        regenerateSoalLocal();
+      } finally {
+        state.soal.loading = false;
+        document.getElementById('generateSoalBtnText').textContent = 'Generate Soal';
+        document.getElementById('generateSoalBtn').disabled = false;
+        renderSoal();
+      }
     }
 
     function renderSoal() {
@@ -990,16 +1321,27 @@
           : 'paket-btn px-3 py-1 rounded-lg text-xs font-semibold text-indigo-700 hover:bg-indigo-100';
       });
 
+      const editBtn = document.getElementById('toggleEditSoalBtn');
+      const editLabel = document.getElementById('toggleEditSoalLabel');
+      editLabel.textContent = state.soal.editMode ? 'Selesai Edit' : 'Edit Teks';
+      editBtn.className = state.soal.editMode
+        ? 'px-3.5 py-2 rounded-xl border border-indigo-300 bg-indigo-50 text-indigo-700 text-sm font-semibold transition-colors flex items-center gap-1.5'
+        : 'px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors flex items-center gap-1.5';
+
+      const previewEl = document.getElementById('soalPreviewBody');
+      previewEl.classList.toggle('editable-active', state.soal.editMode);
+      const ce = state.soal.editMode ? 'contenteditable="true"' : '';
+
       const activePaket = state.soal.antiNyontek ? state.soal.paket : 'A';
       const items = activePaket === 'A' ? state.soal.itemsA : state.soal.itemsB;
-      const topicInfo = TOPIC_META[state.soal.topic];
+      const topicTitle = getActiveTopicTitle(state.soal.topic, state.soal.customTopic);
 
       const headerHtml = `
         <div class="border-b-2 border-slate-800 pb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">OPTIMAS • Asesmen Matematika</p>
-            <h2 class="text-xl font-extrabold text-slate-900">${topicInfo.title}</h2>
-            <p class="text-xs text-slate-500">Jenjang ${state.soal.level} • Kesulitan: ${state.soal.difficulty} • ${state.soal.mode === 'siswa' ? 'Lembar Soal Siswa' : 'Kunci Jawaban & Pembahasan'}</p>
+            <h2 class="text-xl font-extrabold text-slate-900" ${ce}>${topicTitle}</h2>
+            <p class="text-xs text-slate-500" ${ce}>Jenjang ${state.soal.level} • Kesulitan: ${state.soal.difficulty} • ${state.soal.mode === 'siswa' ? 'Lembar Soal Siswa' : 'Kunci Jawaban & Pembahasan'}</p>
           </div>
           ${state.soal.antiNyontek ? `<span class="px-3 py-1 rounded-lg border-2 border-slate-800 text-sm font-extrabold text-slate-900">PAKET ${activePaket}</span>` : ''}
         </div>
@@ -1007,22 +1349,29 @@
 
       const listHtml = items.map((item, idx) => {
         const letters = ['A', 'B', 'C', 'D'];
+        let graphMarkup = '';
+        if (item.graph && item.graph.kind === 'kuadrat') {
+          graphMarkup = `<div class="mt-3">${renderQuadraticSVG(item.graph.a, item.graph.b, item.graph.c, true)}</div>`;
+        } else if (item.graph && item.graph.kind === 'spldv') {
+          graphMarkup = `<div class="mt-3">${renderSpldvSVG(item.graph.m1, item.graph.c1, item.graph.m2, item.graph.c2, true)}</div>`;
+        }
+
         const optionsHtml = item.kind === 'pg'
           ? `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${item.options.map((opt, oi) => `
+              ${(item.options || []).map((opt, oi) => `
                 <div class="px-3 py-2 rounded-lg border text-sm ${state.soal.mode === 'guru' && opt === item.ans ? 'bg-emerald-50 border-emerald-300 font-semibold text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
-                  <span class="font-bold mr-1.5">${letters[oi]}.</span><span class="math-font">${opt}</span>
+                  <span class="font-bold mr-1.5">${letters[oi] || '-'}.</span><span class="math-font" ${ce}>${opt}</span>
                 </div>
               `).join('')}
             </div>`
           : `<div class="mt-3 p-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500">
-              ${state.soal.mode === 'guru' ? `<span class="font-bold text-emerald-700">Jawaban: ${item.ans}</span>` : 'Ruang jawaban singkat...'}
+              ${state.soal.mode === 'guru' ? `<span class="font-bold text-emerald-700" ${ce}>Jawaban: ${item.ans}</span>` : 'Ruang jawaban singkat...'}
             </div>`;
 
         const pembHtml = state.soal.mode === 'guru'
           ? `<div class="mt-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700 space-y-1">
               <p class="font-bold text-amber-900">Pembahasan Langkah-demi-Langkah:</p>
-              ${item.steps.map(st => `<p>• ${st}</p>`).join('')}
+              ${(item.steps || []).map(st => `<p ${ce}>• ${st}</p>`).join('')}
             </div>`
           : '';
 
@@ -1033,9 +1382,10 @@
               <div class="flex-1">
                 <div class="flex items-center gap-2 mb-1">
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${item.kind === 'pg' ? 'Pilihan Ganda' : 'Isian'}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${item.tag}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${item.tag || 'Konsep'}</span>
                 </div>
-                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${item.q}</p>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed" ${ce}>${item.q}</p>
+                ${graphMarkup}
                 ${optionsHtml}
                 ${pembHtml}
               </div>
@@ -1044,21 +1394,175 @@
         `;
       }).join('');
 
-      document.getElementById('soalPreviewBody').innerHTML = headerHtml + `<div class="space-y-5">${listHtml}</div>`;
+      previewEl.innerHTML = headerHtml + `<div class="space-y-5">${listHtml}</div>`;
+    }
+
+    async function handleGenerateBahan() {
+      const useAI = state.settings.engineMode === 'ai' && (state.settings.apiKey || '').trim().length > 0;
+      if (!useAI) {
+        state.bahan.customContent = null;
+        renderBahan();
+        showToast('Bahan ajar diperbarui (Mode Lokal)');
+        return;
+      }
+
+      const topicTitle = getActiveTopicTitle(state.bahan.topic, state.bahan.customTopic);
+      const btn = document.getElementById('generateBahanBtn');
+      btn.textContent = 'AI sedang menyusun...';
+      btn.disabled = true;
+
+      try {
+        const prompt = `Susun bahan ajar matematika bahasa Indonesia tentang "${topicTitle}" dengan gaya bahasa "${state.bahan.tone === 'santai' ? 'komunikatif dan mudah dipahami' : 'formal akademis sekolah'}".
+Kembalikan JSON dengan format persis:
+{
+  "definisi": "penjelasan definisi dan intuisi konsep",
+  "kegunaan": "penjelasan mengapa materi ini berguna",
+  "penerapan": [{"bidang": "nama bidang", "contoh": "contoh penerapan nyata"}, {"bidang": "...", "contoh": "..."}, {"bidang": "...", "contoh": "..."}],
+  "rumus": [{"nama": "nama rumus", "ekspresi": "rumus matematika", "ket": "keterangan variabel/syarat"}],
+  "contoh": {"soal": "contoh soal", "langkah": ["langkah 1", "langkah 2"], "jebakan": "kesalahan umum siswa"},
+  "guruNote": "tips mengajar singkat untuk guru"
+}`;
+        const aiData = await callGeminiJSON(prompt);
+        if (aiData && aiData.definisi && Array.isArray(aiData.rumus)) {
+          state.bahan.customContent = aiData;
+          showToast(`Bahan ajar AI "${topicTitle}" siap!`);
+        } else {
+          throw new Error('Format bahan ajar AI tidak lengkap.');
+        }
+      } catch (err) {
+        showToast(err.message + ' Beralih ke Mode Lokal.');
+        state.bahan.customContent = null;
+      } finally {
+        btn.textContent = 'Susun Bahan Ajar';
+        btn.disabled = false;
+        renderBahan();
+      }
+    }
+
+    function renderGraphControls() {
+      const { topic, showGraph, paramA, paramB, paramC, spldvM1, spldvC1, spldvM2, spldvC2, turunanX0 } = state.bahan;
+      const box = document.getElementById('graphControlsBox');
+
+      if (!showGraph || (topic !== 'fungsi_kuadrat' && topic !== 'spldv' && topic !== 'turunan')) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      if (topic === 'fungsi_kuadrat') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-900">Simulasi Parabola</span>
+            <button type="button" id="resetGraphBtn" class="text-[11px] font-semibold text-emerald-700 hover:underline">Reset</button>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Koefisien a</span><span class="font-bold">${paramA}</span></div>
+            <input data-graph-param="paramA" type="range" min="-2" max="2" step="0.5" value="${paramA}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Koefisien b</span><span class="font-bold">${paramB}</span></div>
+            <input data-graph-param="paramB" type="range" min="-4" max="4" step="1" value="${paramB}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Konstanta c</span><span class="font-bold">${paramC}</span></div>
+            <input data-graph-param="paramC" type="range" min="-4" max="4" step="1" value="${paramC}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+        `;
+      } else if (topic === 'spldv') {
+        box.innerHTML = `
+          <span class="block text-xs font-bold text-emerald-900">Simulasi 2 Garis SPLDV</span>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Gradien Garis 1 (m₁)</span><span class="font-bold">${spldvM1}</span></div>
+            <input data-graph-param="spldvM1" type="range" min="-2" max="2" step="0.5" value="${spldvM1}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Konstanta Garis 1 (c₁)</span><span class="font-bold">${spldvC1}</span></div>
+            <input data-graph-param="spldvC1" type="range" min="-3" max="3" step="1" value="${spldvC1}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Gradien Garis 2 (m₂)</span><span class="font-bold">${spldvM2}</span></div>
+            <input data-graph-param="spldvM2" type="range" min="-2" max="2" step="0.5" value="${spldvM2}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Konstanta Garis 2 (c₂)</span><span class="font-bold">${spldvC2}</span></div>
+            <input data-graph-param="spldvC2" type="range" min="-3" max="3" step="1" value="${spldvC2}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+        `;
+      } else if (topic === 'turunan') {
+        box.innerHTML = `
+          <span class="block text-xs font-bold text-emerald-900">Simulasi Garis Singgung</span>
+          <div>
+            <div class="flex justify-between text-[11px] text-emerald-800"><span>Titik Singgung (x₀)</span><span class="font-bold">${turunanX0}</span></div>
+            <input data-graph-param="turunanX0" type="range" min="-3" max="3" step="0.5" value="${turunanX0}" class="graph-slider w-full accent-emerald-600" />
+          </div>
+        `;
+      }
+
+      const resetBtn = document.getElementById('resetGraphBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.bahan.paramA = 1; state.bahan.paramB = -2; state.bahan.paramC = -3;
+          renderBahan();
+        });
+      }
+      box.querySelectorAll('.graph-slider').forEach(inp => {
+        inp.addEventListener('input', e => {
+          state.bahan[inp.dataset.graphParam] = parseFloat(e.target.value);
+          renderBahan();
+        });
+      });
     }
 
     function renderBahan() {
-      const { topic, audience, tone, showApp, showGraph, showExample, paramA, paramB, paramC } = state.bahan;
-      const meta = TOPIC_META[topic];
-      const data = BAHAN_AJAR_DATA[topic];
+      const { topic, customTopic, audience, tone, editMode, showApp, showGraph, showExample, customContent } = state.bahan;
+      const topicTitle = getActiveTopicTitle(topic, customTopic);
+      const babLabel = TOPIC_META[topic]?.bab || 'Materi Kustom';
 
-      const graphCtrl = document.getElementById('graphControlsBox');
-      graphCtrl.classList.toggle('hidden', !(topic === 'fungsi_kuadrat' && showGraph));
+      const editBtn = document.getElementById('toggleEditBahanBtn');
+      document.getElementById('toggleEditBahanLabel').textContent = editMode ? 'Selesai Edit' : 'Edit Teks';
+      editBtn.className = editMode
+        ? 'px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-700 text-sm font-semibold transition-colors flex items-center gap-1.5'
+        : 'px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors flex items-center gap-1.5';
+
+      const previewEl = document.getElementById('bahanPreviewBody');
+      previewEl.classList.toggle('editable-active', editMode);
+      const ce = editMode ? 'contenteditable="true"' : '';
+
+      renderGraphControls();
+
+      let data = customContent;
+      if (!data) {
+        if (BAHAN_AJAR_DATA[topic]) {
+          const base = BAHAN_AJAR_DATA[topic];
+          data = {
+            definisi: base.definisi[tone],
+            kegunaan: base.kegunaan,
+            penerapan: base.penerapan,
+            rumus: base.rumus,
+            contoh: base.contoh,
+            guruNote: base.guruNote
+          };
+        } else {
+          data = {
+            definisi: `${topicTitle} adalah salah satu konsep penting dalam matematika. (Aktifkan AI Unlimited di Pengaturan untuk mengisi penjelasan lengkap materi kustom ini secara otomatis, atau klik "Edit Teks" untuk menulis manual.)`,
+            kegunaan: `Memahami ${topicTitle} melatih penalaran logis dan pemecahan masalah terstruktur.`,
+            penerapan: [
+              { bidang: 'Kehidupan Sehari-hari', contoh: `Penerapan konsep ${topicTitle} dalam perhitungan praktis.` },
+              { bidang: 'Sains & Teknologi', contoh: `Pemodelan masalah teknik dan analisis data.` },
+              { bidang: 'Ekonomi', contoh: `Perhitungan optimasi dan perencanaan.` }
+            ],
+            rumus: [{ nama: 'Rumus Inti', ekspresi: 'Klik Edit Teks untuk mengisi rumus', ket: 'Sesuaikan dengan sub-materi yang diajarkan.' }],
+            contoh: { soal: `Contoh soal dasar mengenai ${topicTitle}.`, langkah: ['Identifikasi data yang diketahui.', 'Terapkan konsep/rumus utama.'], jebakan: 'Perhatikan ketelitian tanda dan satuan.' },
+            guruNote: `Berikan pengantar visual atau analogi nyata sebelum memperkenalkan rumus ${topicTitle}.`
+          };
+        }
+      }
 
       const guruCallout = audience === 'guru'
         ? `<div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 flex items-start gap-3">
             <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold uppercase shrink-0 mt-0.5">Catatan Guru</span>
-            <p class="text-xs sm:text-sm text-indigo-950 leading-relaxed">${data.guruNote}</p>
+            <p class="text-xs sm:text-sm text-indigo-950 leading-relaxed" ${ce}>${data.guruNote}</p>
           </div>`
         : '';
 
@@ -1067,21 +1571,24 @@
             <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>2. Kegunaan &amp; Penerapan Nyata
             </h3>
-            <p class="text-sm text-slate-700 leading-relaxed">${data.kegunaan}</p>
+            <p class="text-sm text-slate-700 leading-relaxed" ${ce}>${data.kegunaan}</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              ${data.penerapan.map(p => `
+              ${(data.penerapan || []).map(p => `
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <p class="text-xs font-bold text-slate-900">${p.bidang}</p>
-                  <p class="mt-1 text-xs text-slate-600 leading-relaxed">${p.contoh}</p>
+                  <p class="text-xs font-bold text-slate-900" ${ce}>${p.bidang}</p>
+                  <p class="mt-1 text-xs text-slate-600 leading-relaxed" ${ce}>${p.contoh}</p>
                 </div>
               `).join('')}
             </div>
           </div>`
         : '';
 
-      const graphHtml = (showGraph && topic === 'fungsi_kuadrat')
-        ? renderQuadraticSVG(paramA, paramB, paramC)
-        : '';
+      let graphHtml = '';
+      if (showGraph) {
+        if (topic === 'fungsi_kuadrat') graphHtml = renderQuadraticSVG(state.bahan.paramA, state.bahan.paramB, state.bahan.paramC);
+        else if (topic === 'spldv') graphHtml = renderSpldvSVG(state.bahan.spldvM1, state.bahan.spldvC1, state.bahan.spldvM2, state.bahan.spldvC2);
+        else if (topic === 'turunan') graphHtml = renderTurunanSVG(state.bahan.turunanX0);
+      }
 
       const rumusSection = `
         <div class="space-y-3">
@@ -1089,13 +1596,13 @@
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>${showApp ? '3' : '2'}. Rumus &amp; Sifat Penting
           </h3>
           <div class="space-y-2.5">
-            ${data.rumus.map(r => `
+            ${(data.rumus || []).map(r => `
               <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span class="text-xs font-bold text-emerald-900">${r.nama}</span>
-                  <p class="text-xs text-slate-600 mt-0.5">${r.ket}</p>
+                  <span class="text-xs font-bold text-emerald-900" ${ce}>${r.nama}</span>
+                  <p class="text-xs text-slate-600 mt-0.5" ${ce}>${r.ket}</p>
                 </div>
-                <div class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 math-font text-sm font-bold text-slate-900 shrink-0">
+                <div class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 math-font text-sm font-bold text-slate-900 shrink-0" ${ce}>
                   ${r.ekspresi}
                 </div>
               </div>
@@ -1106,29 +1613,29 @@
       `;
 
       const exampleNum = showApp ? 4 : 3;
-      const exampleSection = showExample
+      const exampleSection = showExample && data.contoh
         ? `<div class="space-y-3">
             <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>${exampleNum}. Contoh Soal &amp; Pembahasan
             </h3>
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
-              <p class="text-sm font-semibold text-slate-900">${data.contoh.soal}</p>
+              <p class="text-sm font-semibold text-slate-900" ${ce}>${data.contoh.soal}</p>
               <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 pl-2 border-l-2 border-emerald-400">
-                ${data.contoh.langkah.map((l, i) => `<p><span class="font-semibold text-emerald-800">Langkah ${i + 1}:</span> ${l}</p>`).join('')}
+                ${(data.contoh.langkah || []).map((l, i) => `<p ${ce}><span class="font-semibold text-emerald-800">Langkah ${i + 1}:</span> ${l}</p>`).join('')}
               </div>
-              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900" ${ce}>
                 <span class="font-bold">Jebakan Umum:</span> ${data.contoh.jebakan}
               </div>
             </div>
           </div>`
         : '';
 
-      document.getElementById('bahanPreviewBody').innerHTML = `
+      previewEl.innerHTML = `
         <div class="border-b-2 border-emerald-600 pb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">OPTIMAS • Bahan Ajar (${audience === 'guru' ? 'Pegangan Guru' : 'Panduan Siswa'})</p>
-            <h2 class="text-2xl font-extrabold text-slate-900">${meta.title}</h2>
-            <p class="text-xs text-slate-500">Bab: ${meta.bab} • Gaya Bahasa: ${tone === 'santai' ? 'Komunikatif' : 'Formal Sekolah'}</p>
+            <h2 class="text-2xl font-extrabold text-slate-900" ${ce}>${topicTitle}</h2>
+            <p class="text-xs text-slate-500">Bab: ${babLabel} • Gaya Bahasa: ${tone === 'santai' ? 'Komunikatif' : 'Formal Sekolah'}</p>
           </div>
         </div>
 
@@ -1138,8 +1645,8 @@
           <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>1. Definisi &amp; Konsep Inti
           </h3>
-          <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
-            ${data.definisi[tone]}
+          <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200" ${ce}>
+            ${data.definisi}
           </p>
         </div>
 
@@ -1149,6 +1656,29 @@
       `;
     }
 
+    function renderSettings() {
+      const radios = document.querySelectorAll('input[name="engineMode"]');
+      radios.forEach(r => {
+        r.checked = r.value === state.settings.engineMode;
+      });
+      const isAI = state.settings.engineMode === 'ai';
+      document.getElementById('cardModeLokal').className = !isAI
+        ? 'p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50/40 cursor-pointer flex items-start gap-3 transition-all'
+        : 'p-4 rounded-xl border border-slate-200 cursor-pointer flex items-start gap-3 transition-all';
+      document.getElementById('cardModeAI').className = isAI
+        ? 'p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50/40 cursor-pointer flex items-start gap-3 transition-all'
+        : 'p-4 rounded-xl border border-slate-200 cursor-pointer flex items-start gap-3 transition-all';
+
+      document.getElementById('aiConfigFields').classList.toggle('opacity-50', !isAI);
+      document.getElementById('geminiApiKeyInput').value = state.settings.apiKey || '';
+      document.getElementById('geminiModelSelect').value = state.settings.model || 'gemini-2.5-flash';
+      document.getElementById('defaultLevelSelect').value = state.settings.defaultLevel || 'SMA';
+      document.getElementById('defaultToneSelect').value = state.settings.defaultTone || 'santai';
+    }
+
+    // ==========================================
+    // UTILITIES
+    // ==========================================
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1159,7 +1689,7 @@
       toastTimer = setTimeout(() => {
         el.classList.add('hidden');
         el.classList.remove('flex');
-      }, 2400);
+      }, 2800);
     }
 
     function copyTextFallback(text, successMsg) {
@@ -1184,6 +1714,9 @@
       document.body.removeChild(ta);
     }
 
+    // ==========================================
+    // EVENT LISTENERS
+    // ==========================================
     document.getElementById('navLogoBtn').addEventListener('click', () => showView('home'));
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => showView(btn.dataset.nav));
@@ -1191,9 +1724,19 @@
     document.getElementById('homeGoSoal').addEventListener('click', () => showView('soal'));
     document.getElementById('homeGoBahan').addEventListener('click', () => showView('bahan'));
 
+    // Soal Listeners
     document.getElementById('soalTopic').addEventListener('change', e => {
       state.soal.topic = e.target.value;
-      regenerateSoalData();
+      document.getElementById('soalCustomTopicBox').classList.toggle('hidden', state.soal.topic !== 'kustom');
+      if (state.soal.topic === 'pecahan_sd' || state.soal.topic === 'bangun_datar_sd') {
+        state.soal.level = 'SD';
+        document.getElementById('soalLevel').value = 'SD';
+      }
+      regenerateSoalLocal();
+      renderSoal();
+    });
+    document.getElementById('soalCustomTopicInput').addEventListener('input', e => {
+      state.soal.customTopic = e.target.value;
       renderSoal();
     });
     document.getElementById('soalLevel').addEventListener('change', e => {
@@ -1202,29 +1745,30 @@
     });
     document.getElementById('soalDifficulty').addEventListener('change', e => {
       state.soal.difficulty = e.target.value;
-      regenerateSoalData();
+      regenerateSoalLocal();
       renderSoal();
     });
     document.getElementById('soalType').addEventListener('change', e => {
       state.soal.type = e.target.value;
-      regenerateSoalData();
+      regenerateSoalLocal();
       renderSoal();
     });
     document.getElementById('soalCount').addEventListener('input', e => {
       state.soal.count = parseInt(e.target.value, 10);
       document.getElementById('soalCountLabel').textContent = `${state.soal.count} soal`;
-      regenerateSoalData();
+      regenerateSoalLocal();
       renderSoal();
     });
     document.getElementById('soalAntiNyontek').addEventListener('change', e => {
       state.soal.antiNyontek = e.target.checked;
       renderSoal();
     });
-    document.getElementById('generateSoalBtn').addEventListener('click', () => {
-      state.soal.seedOffset += 1;
-      regenerateSoalData();
+    document.getElementById('generateSoalBtn').addEventListener('click', handleGenerateSoal);
+
+    document.getElementById('toggleEditSoalBtn').addEventListener('click', () => {
+      state.soal.editMode = !state.soal.editMode;
       renderSoal();
-      showToast('Angka soal berhasil diacak ulang!');
+      if (state.soal.editMode) showToast('Mode Edit aktif: klik teks mana saja untuk mengubah');
     });
 
     document.querySelectorAll('.soal-mode-btn').forEach(btn => {
@@ -1241,12 +1785,13 @@
     });
 
     document.getElementById('saveSoalDraftBtn').addEventListener('click', () => {
-      const meta = TOPIC_META[state.soal.topic];
+      const title = getActiveTopicTitle(state.soal.topic, state.soal.customTopic);
       state.drafts.unshift({
         id: 'd_' + Date.now(),
         kind: 'soal',
         topic: state.soal.topic,
-        title: `Asesmen: ${meta.title}`,
+        customTopic: state.soal.customTopic,
+        title: `Asesmen: ${title}`,
         meta: `${state.soal.level} • ${state.soal.count} Soal${state.soal.antiNyontek ? ' • Paket A/B' : ''}`,
         updatedAt: 'Baru saja'
       });
@@ -1258,8 +1803,15 @@
     });
     document.getElementById('printSoalBtn').addEventListener('click', () => window.print());
 
+    // Bahan Ajar Listeners
     document.getElementById('bahanTopic').addEventListener('change', e => {
       state.bahan.topic = e.target.value;
+      state.bahan.customContent = null;
+      document.getElementById('bahanCustomTopicBox').classList.toggle('hidden', state.bahan.topic !== 'kustom');
+      renderBahan();
+    });
+    document.getElementById('bahanCustomTopicInput').addEventListener('input', e => {
+      state.bahan.customTopic = e.target.value;
       renderBahan();
     });
     document.getElementById('bahanAudience').addEventListener('change', e => {
@@ -1270,6 +1822,7 @@
       state.bahan.tone = e.target.value;
       renderBahan();
     });
+    document.getElementById('generateBahanBtn').addEventListener('click', handleGenerateBahan);
     document.getElementById('showAppSection').addEventListener('change', e => {
       state.bahan.showApp = e.target.checked;
       renderBahan();
@@ -1283,38 +1836,30 @@
       renderBahan();
     });
 
-    ['paramA', 'paramB', 'paramC'].forEach(id => {
-      document.getElementById(id).addEventListener('input', e => {
-        const val = parseFloat(e.target.value);
-        state.bahan[id] = val;
-        const labelId = 'val' + id.slice(-1);
-        document.getElementById(labelId).textContent = val;
-        renderBahan();
-      });
-    });
-    document.getElementById('resetGraphBtn').addEventListener('click', () => {
-      state.bahan.paramA = 1; state.bahan.paramB = -2; state.bahan.paramC = -3;
-      document.getElementById('paramA').value = 1; document.getElementById('valA').textContent = '1';
-      document.getElementById('paramB').value = -2; document.getElementById('valB').textContent = '-2';
-      document.getElementById('paramC').value = -3; document.getElementById('valC').textContent = '-3';
+    document.getElementById('toggleEditBahanBtn').addEventListener('click', () => {
+      state.bahan.editMode = !state.bahan.editMode;
       renderBahan();
+      if (state.bahan.editMode) showToast('Mode Edit aktif: klik teks mana saja untuk mengubah');
     });
 
     document.getElementById('bridgeToSoalBtn').addEventListener('click', () => {
       state.soal.topic = state.bahan.topic;
+      state.soal.customTopic = state.bahan.customTopic;
       document.getElementById('soalTopic').value = state.bahan.topic;
-      regenerateSoalData();
+      document.getElementById('soalCustomTopicInput').value = state.bahan.customTopic;
+      document.getElementById('soalCustomTopicBox').classList.toggle('hidden', state.bahan.topic !== 'kustom');
       showView('soal');
-      showToast(`Soal latihan untuk "${TOPIC_META[state.bahan.topic].title}" siap!`);
+      handleGenerateSoal();
     });
 
     document.getElementById('saveBahanDraftBtn').addEventListener('click', () => {
-      const meta = TOPIC_META[state.bahan.topic];
+      const title = getActiveTopicTitle(state.bahan.topic, state.bahan.customTopic);
       state.drafts.unshift({
         id: 'd_' + Date.now(),
         kind: 'bahan',
         topic: state.bahan.topic,
-        title: `Bahan Ajar: ${meta.title}`,
+        customTopic: state.bahan.customTopic,
+        title: `Bahan Ajar: ${title}`,
         meta: `Mode ${state.bahan.audience === 'guru' ? 'Guru' : 'Siswa'} • ${state.bahan.tone === 'santai' ? 'Komunikatif' : 'Formal'}`,
         updatedAt: 'Baru saja'
       });
@@ -1326,8 +1871,46 @@
     });
     document.getElementById('printBahanBtn').addEventListener('click', () => window.print());
 
-    loadDrafts();
-    regenerateSoalData();
+    // Settings Listeners
+    document.querySelectorAll('input[name="engineMode"]').forEach(r => {
+      r.addEventListener('change', e => {
+        state.settings.engineMode = e.target.value;
+        renderSettings();
+      });
+    });
+    document.getElementById('toggleKeyVisBtn').addEventListener('click', () => {
+      const inp = document.getElementById('geminiApiKeyInput');
+      const btn = document.getElementById('toggleKeyVisBtn');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Sembunyi';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Lihat';
+      }
+    });
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      state.settings.apiKey = document.getElementById('geminiApiKeyInput').value.trim();
+      state.settings.model = document.getElementById('geminiModelSelect').value;
+      state.settings.defaultLevel = document.getElementById('defaultLevelSelect').value;
+      state.settings.defaultTone = document.getElementById('defaultToneSelect').value;
+
+      state.soal.level = state.settings.defaultLevel;
+      document.getElementById('soalLevel').value = state.soal.level;
+      state.bahan.tone = state.settings.defaultTone;
+      document.getElementById('bahanTone').value = state.bahan.tone;
+
+      saveSettingsToStorage();
+      updateEngineBadges();
+      showToast('Pengaturan berhasil disimpan!');
+    });
+
+    // Init
+    loadStorage();
+    document.getElementById('soalLevel').value = state.soal.level;
+    document.getElementById('bahanTone').value = state.bahan.tone;
+    updateEngineBadges();
+    regenerateSoalLocal();
     showView('home');
   </script>
 </body>
