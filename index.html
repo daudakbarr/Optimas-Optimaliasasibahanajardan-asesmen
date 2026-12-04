@@ -12,6 +12,11 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
 .ed [contenteditable=true]:focus{outline:2px solid #4f46e5;background:#fff}
 @media print{.np{display:none!important}body{background:#fff}.pf{border:0!important;box-shadow:none!important}
 .pv{padding:0!important}.ed [contenteditable=true]{outline:none!important}.brk{break-inside:avoid}}
+.doc-view{line-height:1.5;color:#1e293b}
+.doc-view .doc-title{font-size:1.45em;font-weight:800;line-height:1.25;color:#0f172a}
+.doc-view .doc-h{font-size:1.15em;font-weight:700;line-height:1.35;color:#0f172a}
+.doc-view .doc-txt,.doc-view p,.doc-view td,.doc-view th,.doc-view div{font-size:1em}
+.doc-view .doc-meta{font-size:.85em}
 </style>
 <style id="ps">@page{size:A4;margin:20mm}</style>
 </head>
@@ -69,7 +74,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
      <button data-sm="guru" class="sm px-3 py-1.5 rounded-lg text-xs font-semibold">Kunci &amp; Pembahasan</button>
      <button data-sm="kisi" class="sm px-3 py-1.5 rounded-lg text-xs font-semibold">Kisi-Kisi</button></div>
     <div id="pTabs" class="inline-flex gap-1"></div></div>
-   <div id="sPrev" class="pv p-6 sm:p-8 space-y-5"></div></div>
+   <div id="sPrev" class="pv doc-view"></div></div>
  </div>
 </section>
 
@@ -87,7 +92,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
    <div id="gBox" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-100 space-y-2"></div>
    <button id="bridge" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-xs">Buat Soal Latihan dari Materi Ini →</button>
   </aside>
-  <div id="bPrev" class="lg:col-span-8 xl:col-span-9 pf pv bg-white rounded-2xl border shadow-sm p-6 sm:p-8 space-y-6"></div>
+  <div id="bPrev" class="lg:col-span-8 xl:col-span-9 pf pv doc-view bg-white rounded-2xl border shadow-sm"></div>
  </div>
 </section>
 
@@ -277,7 +282,7 @@ const BM=[['bTopic','topicText'],['bSubj','subject'],['bKelas','kelas'],['bDur',
 
 function applyLayout(el,l){
  const fm={inter:"'Inter',system-ui,sans-serif",times:"'Times New Roman',Georgia,serif",arial:'Calibri,Arial,sans-serif'};
- const sz={small:'14px',normal:'16px',large:'18px'};
+ const sz={small:'13.5px',normal:'15px',large:'17px'};
  const pp={A4:'A4',F4:'215mm 330mm',Letter:'letter'};
  el.style.fontFamily=fm[l.fontFamily]||fm.inter;
  el.style.fontSize=sz[l.fontSize]||sz.normal;
@@ -290,24 +295,24 @@ function kopHTML(o,subtitle,ce){
  const teacher=o.teacher||state.profile.teacher;
  const year=o.year||state.profile.year;
  const logo=o.logo||state.profile.logo;
- return`<div class="pb-5 border-b-2 border-slate-800 space-y-4">
-  <div class="flex items-center justify-between gap-4">
-   <div class="flex items-center gap-4">
-    ${logo?`<img src="${logo}" class="w-14 h-14 object-contain shrink-0 rounded-lg border border-slate-200 p-1 bg-white" alt="">`:''}
+ return`<div class="pb-3 border-b-2 border-slate-800 space-y-2.5">
+  <div class="flex items-center justify-between gap-3">
+   <div class="flex items-center gap-3">
+    ${logo?`<img src="${logo}" class="w-12 h-12 object-contain shrink-0 rounded border border-slate-200 p-0.5 bg-white" alt="">`:''}
     <div>
-     <p class="text-xs font-bold uppercase tracking-widest text-sky-700">${esc(school||'OPTIMAS • OPTIMATIKA Series')}</p>
-     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5" ${ce}>${esc(o.topicText||'Matematika')}</h2>
-     <p class="text-xs sm:text-sm text-slate-500 mt-1">${esc(subtitle)}</p>
+     <p class="doc-meta font-bold uppercase tracking-wider text-sky-700">${esc(school||'OPTIMAS • OPTIMATIKA Series')}</p>
+     <h2 class="doc-title mt-0.5" ${ce}>${esc(o.topicText||'Matematika')}</h2>
+     <p class="doc-meta text-slate-500">${esc(subtitle)}</p>
     </div>
    </div>
-   ${o.paketCount>1&&o.mode!=='kisi'?`<div class="px-3.5 py-1.5 rounded-xl border-2 border-slate-800 text-sm font-extrabold text-slate-900 shrink-0">PAKET ${esc(o.paket)}</div>`:''}
+   ${o.paketCount>1&&o.mode!=='kisi'?`<div class="px-3 py-1 rounded-lg border-2 border-slate-800 font-extrabold text-slate-900 shrink-0">PAKET ${esc(o.paket)}</div>`:''}
   </div>
-  <div class="overflow-hidden rounded-xl border border-slate-200">
-   <table class="w-full text-xs sm:text-sm border-collapse">
+  <div class="overflow-hidden rounded-lg border border-slate-200">
+   <table class="w-full border-collapse">
     <tbody>
-     <tr class="border-b border-slate-200"><td class="bg-sky-50/70 font-semibold text-slate-700 px-3.5 py-2 w-1/3">Mata Pelajaran / Kelas</td><td class="px-3.5 py-2 text-slate-800" ${ce}>${esc(o.subject)} — Kelas ${esc(o.kelas)} (Fase ${faseOf(o.kelas)})</td></tr>
-     <tr class="border-b border-slate-200"><td class="bg-sky-50/70 font-semibold text-slate-700 px-3.5 py-2">Alokasi Waktu${o.date?' / Tanggal':''}</td><td class="px-3.5 py-2 text-slate-800" ${ce}>${esc(o.duration)}${o.date?` • ${esc(o.date)}`:''}</td></tr>
-     ${(school||teacher)?`<tr><td class="bg-sky-50/70 font-semibold text-slate-700 px-3.5 py-2">Penyusun / Tahun Ajaran</td><td class="px-3.5 py-2 text-slate-800" ${ce}>${esc(teacher||'-')} ${year?`• TA ${esc(year)}`:''}</td></tr>`:''}
+     <tr class="border-b border-slate-200"><td class="bg-sky-50/70 font-semibold text-slate-700 px-3 py-1.5 w-1/3">Mapel / Kelas</td><td class="px-3 py-1.5 text-slate-800" ${ce}>${esc(o.subject)} — Kelas ${esc(o.kelas)} (Fase ${faseOf(o.kelas)})</td></tr>
+     <tr class="border-b border-slate-200"><td class="bg-sky-50/70 font-semibold text-slate-700 px-3 py-1.5">Alokasi Waktu${o.date?' / Tanggal':''}</td><td class="px-3 py-1.5 text-slate-800" ${ce}>${esc(o.duration)}${o.date?` • ${esc(o.date)}`:''}</td></tr>
+     ${(school||teacher)?`<tr><td class="bg-sky-50/70 font-semibold text-slate-700 px-3 py-1.5">Penyusun / TA</td><td class="px-3 py-1.5 text-slate-800" ${ce}>${esc(teacher||'-')} ${year?`• TA ${esc(year)}`:''}</td></tr>`:''}
     </tbody>
    </table>
   </div>
@@ -348,33 +353,33 @@ function renderSoal(){
  pt.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{s.paket=b.dataset.pk;renderSoal()}));
 
  const items=s.pakets[s.paket]||[];
- if(!items.length){pt.classList.add('hidden');pv.innerHTML=`<div class="py-16 text-center space-y-2"><p class="font-bold text-slate-700">Belum Ada Soal</p><p class="text-xs text-slate-500">Isi <b>Topik Materi</b> di kiri lalu klik <b>Generate Soal</b>.</p></div>`;applyLayout(pv,s.layout);return}
+ if(!items.length){pt.classList.add('hidden');pv.innerHTML=`<div class="py-12 text-center space-y-1.5"><p class="font-bold text-slate-700">Belum Ada Soal</p><p class="doc-meta text-slate-500">Isi <b>Topik Materi</b> di kiri lalu klik <b>Generate Soal</b>.</p></div>`;applyLayout(pv,s.layout);return}
 
  if(s.mode==='kisi'){
   if(!s.kisi)buildKisi();
-  pv.innerHTML=kopHTML(s,`Kisi-Kisi ${s.assess}`,ce)+`<div class="mt-6 overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-xs sm:text-sm border-collapse">
-   <thead class="bg-sky-50 text-slate-800"><tr><th class="border-b border-r border-slate-200 p-3">No</th><th class="border-b border-r border-slate-200 p-3 text-left">Tujuan Pembelajaran</th><th class="border-b border-r border-slate-200 p-3 text-left">Materi</th><th class="border-b border-r border-slate-200 p-3 text-left">Indikator Soal</th><th class="border-b border-r border-slate-200 p-3">Level</th><th class="border-b border-r border-slate-200 p-3">Bentuk</th><th class="border-b border-slate-200 p-3">Bobot</th></tr></thead>
-   <tbody>${s.kisi.map(r=>`<tr class="border-b last:border-b-0 border-slate-200"><td class="border-r border-slate-200 p-3 text-center font-semibold">${esc(r.nomor)}</td><td class="border-r border-slate-200 p-3" ${ce}>${esc(r.tp)}</td><td class="border-r border-slate-200 p-3" ${ce}>${esc(r.materi)}</td><td class="border-r border-slate-200 p-3" ${ce}>${esc(r.indikator)}</td><td class="border-r border-slate-200 p-3 text-center font-semibold">${esc(r.level)}</td><td class="border-r border-slate-200 p-3">${esc(r.bentuk)}</td><td class="p-3 text-center">${esc(r.bobot)}%</td></tr>`).join('')}</tbody></table></div>`;
+  pv.innerHTML=kopHTML(s,`Kisi-Kisi ${s.assess}`,ce)+`<div class="mt-3 overflow-x-auto rounded-lg border border-slate-200"><table class="w-full border-collapse">
+   <thead class="bg-sky-50 text-slate-800"><tr><th class="border-b border-r border-slate-200 px-2.5 py-2">No</th><th class="border-b border-r border-slate-200 px-2.5 py-2 text-left">Tujuan Pembelajaran</th><th class="border-b border-r border-slate-200 px-2.5 py-2 text-left">Materi</th><th class="border-b border-r border-slate-200 px-2.5 py-2 text-left">Indikator Soal</th><th class="border-b border-r border-slate-200 px-2.5 py-2">Level</th><th class="border-b border-r border-slate-200 px-2.5 py-2">Bentuk</th><th class="border-b border-slate-200 px-2.5 py-2">Bobot</th></tr></thead>
+   <tbody>${s.kisi.map(r=>`<tr class="border-b last:border-b-0 border-slate-200"><td class="border-r border-slate-200 px-2.5 py-1.5 text-center font-semibold">${esc(r.nomor)}</td><td class="border-r border-slate-200 px-2.5 py-1.5" ${ce}>${esc(r.tp)}</td><td class="border-r border-slate-200 px-2.5 py-1.5" ${ce}>${esc(r.materi)}</td><td class="border-r border-slate-200 px-2.5 py-1.5" ${ce}>${esc(r.indikator)}</td><td class="border-r border-slate-200 px-2.5 py-1.5 text-center font-semibold">${esc(r.level)}</td><td class="border-r border-slate-200 px-2.5 py-1.5">${esc(r.bentuk)}</td><td class="px-2.5 py-1.5 text-center">${esc(r.bobot)}%</td></tr>`).join('')}</tbody></table></div>`;
   applyLayout(pv,s.layout);return;
  }
 
  const head=kopHTML(s,`${s.assess} • Semester ${s.semester} • ${s.mode==='siswa'?'Lembar Soal Siswa':'Kunci Jawaban & Pembahasan'} • Kesulitan: ${s.difficulty}`,ce)
- +(s.learningObjectives?`<div class="mt-5 p-4 rounded-xl bg-sky-50/60 border border-sky-200 text-xs sm:text-sm text-slate-800"><b>Tujuan Pembelajaran:</b> <span ${ce}>${esc(s.learningObjectives)}</span></div>`:'');
+ +(s.learningObjectives?`<div class="mt-3 px-3.5 py-2 rounded-lg bg-sky-50/70 border border-sky-200 text-slate-800"><b>Tujuan Pembelajaran:</b> <span ${ce}>${esc(s.learningObjectives)}</span></div>`:'');
 
  const body=items.map((it,i)=>{
-  let gr='';if(it.graph)gr=`<div class="mt-4">${graphSVG(it.graph.kind,it.graph)}</div>`;
+  let gr='';if(it.graph)gr=`<div class="mt-2">${graphSVG(it.graph.kind,it.graph)}</div>`;
   let ans='';
-  if(it.kind==='pg')ans=`<div class="mt-4 grid sm:grid-cols-2 gap-2.5">${(it.options||[]).map((o,oi)=>`<div class="px-3.5 py-2.5 rounded-xl border text-sm leading-relaxed ${s.mode==='guru'&&o===it.ans?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/70 border-slate-200 text-slate-800'}"><b class="mr-1.5">${LT[oi]}.</b><span class="mf" ${ce}>${esc(o)}</span></div>`).join('')}</div>`;
-  else if(it.kind==='pg_kompleks')ans=`<div class="mt-4 space-y-2">${(it.options||[]).map(o=>{const ok=s.mode==='guru'&&(it.ansList||[]).includes(o);return`<div class="px-3.5 py-2.5 rounded-xl border text-sm flex gap-3 items-center ${ok?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/70 border-slate-200 text-slate-800'}"><span class="w-4 h-4 border border-slate-400 rounded inline-flex items-center justify-center text-[10px] shrink-0">${ok?'✓':''}</span><span ${ce}>${esc(o)}</span></div>`}).join('')}</div>`;
-  else if(it.kind==='benar_salah')ans=`<div class="mt-4 p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3"><p class="text-sm leading-relaxed" ${ce}>"${esc(it.statement)}"</p><div class="flex gap-2.5 text-xs"><span class="px-3.5 py-1.5 border rounded-lg ${s.mode==='guru'&&it.ans==='Benar'?'bg-emerald-100 border-emerald-400 font-bold text-emerald-950':'bg-white border-slate-200'}">Benar</span><span class="px-3.5 py-1.5 border rounded-lg ${s.mode==='guru'&&it.ans==='Salah'?'bg-emerald-100 border-emerald-400 font-bold text-emerald-950':'bg-white border-slate-200'}">Salah</span></div></div>`;
-  else if(it.kind==='menjodohkan'){const ps=it.pairs||[],ord=s.mode==='guru'?ps.map((_,k)=>k):(it.order||ps.map((_,k)=>k));ans=`<div class="mt-4 grid grid-cols-2 gap-4 text-xs sm:text-sm"><div class="space-y-2">${ps.map((p,pi)=>`<div class="p-3 border border-slate-200 rounded-xl bg-slate-50/70" ${ce}>${pi+1}. ${esc(p.left)}</div>`).join('')}</div><div class="space-y-2">${ord.map((idx,ri)=>`<div class="p-3 border rounded-xl ${s.mode==='guru'?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/70 border-slate-200'}" ${ce}>${LT[ri]}. ${esc(ps[idx]?.right)}</div>`).join('')}</div></div>`}
-  else ans=`<div class="mt-4 p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 text-xs sm:text-sm text-slate-500 min-h-[60px]">${s.mode==='guru'?`<b class="text-emerald-800" ${ce}>Jawaban: ${esc(it.ans)}</b>`:'Ruang jawaban...'}</div>`;
+  if(it.kind==='pg')ans=`<div class="mt-2 grid sm:grid-cols-2 gap-1.5">${(it.options||[]).map((o,oi)=>`<div class="px-3 py-1.5 rounded-lg border ${s.mode==='guru'&&o===it.ans?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/60 border-slate-200 text-slate-800'}"><b class="mr-1.5">${LT[oi]}.</b><span class="mf" ${ce}>${esc(o)}</span></div>`).join('')}</div>`;
+  else if(it.kind==='pg_kompleks')ans=`<div class="mt-2 space-y-1.5">${(it.options||[]).map(o=>{const ok=s.mode==='guru'&&(it.ansList||[]).includes(o);return`<div class="px-3 py-1.5 rounded-lg border flex gap-2.5 items-center ${ok?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/60 border-slate-200 text-slate-800'}"><span class="w-4 h-4 border border-slate-400 rounded inline-flex items-center justify-center doc-meta shrink-0">${ok?'✓':''}</span><span ${ce}>${esc(o)}</span></div>`}).join('')}</div>`;
+  else if(it.kind==='benar_salah')ans=`<div class="mt-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50/60 space-y-2"><p ${ce}>"${esc(it.statement)}"</p><div class="flex gap-2"><span class="px-3 py-1 border rounded-md doc-meta ${s.mode==='guru'&&it.ans==='Benar'?'bg-emerald-100 border-emerald-400 font-bold text-emerald-950':'bg-white border-slate-200'}">Benar</span><span class="px-3 py-1 border rounded-md doc-meta ${s.mode==='guru'&&it.ans==='Salah'?'bg-emerald-100 border-emerald-400 font-bold text-emerald-950':'bg-white border-slate-200'}">Salah</span></div></div>`;
+  else if(it.kind==='menjodohkan'){const ps=it.pairs||[],ord=s.mode==='guru'?ps.map((_,k)=>k):(it.order||ps.map((_,k)=>k));ans=`<div class="mt-2 grid grid-cols-2 gap-3"><div class="space-y-1.5">${ps.map((p,pi)=>`<div class="px-3 py-1.5 border border-slate-200 rounded-lg bg-slate-50/60" ${ce}>${pi+1}. ${esc(p.left)}</div>`).join('')}</div><div class="space-y-1.5">${ord.map((idx,ri)=>`<div class="px-3 py-1.5 border rounded-lg ${s.mode==='guru'?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/60 border-slate-200'}" ${ce}>${LT[ri]}. ${esc(ps[idx]?.right)}</div>`).join('')}</div></div>`}
+  else ans=`<div class="mt-2 px-3 py-2 rounded-lg border border-dashed border-slate-300 bg-slate-50/50 text-slate-500 min-h-[42px]">${s.mode==='guru'?`<b class="text-emerald-800" ${ce}>Jawaban: ${esc(it.ans)}</b>`:'Ruang jawaban...'}</div>`;
 
-  const steps=s.mode==='guru'?`<div class="mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed"><p class="font-bold text-amber-950">Pembahasan Langkah-demi-Langkah:</p>${(it.steps||[]).map(st=>`<p ${ce}>• ${esc(st)}</p>`).join('')}</div>`:'';
-  return`<div class="py-6 border-b border-slate-200 last:border-b-0 brk"><div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i+1}</span><div class="flex-1"><div class="flex items-center gap-2 mb-2 text-[11px] font-semibold"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${BENTUK[it.kind]||'Soal'}</span><span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${esc(it.tag||'Konsep')}</span></div><p class="text-sm sm:text-base text-slate-900 leading-relaxed" ${ce}>${esc(it.q)}</p>${gr}${ans}${steps}</div></div></div>`;
+  const steps=s.mode==='guru'?`<div class="mt-2 px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-200/80 text-slate-800 space-y-0.5"><p class="font-bold text-amber-950">Pembahasan:</p>${(it.steps||[]).map(st=>`<p ${ce}>• ${esc(st)}</p>`).join('')}</div>`:'';
+  return`<div class="py-3 border-b border-slate-200 last:border-b-0 brk"><div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-md bg-slate-900 text-white doc-meta font-bold flex items-center justify-center shrink-0 mt-0.5">${i+1}</span><div class="flex-1"><div class="flex items-center gap-1.5 mb-1"><span class="doc-meta font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${BENTUK[it.kind]||'Soal'}</span><span class="doc-meta font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${esc(it.tag||'Konsep')}</span></div><p class="text-slate-900" ${ce}>${esc(it.q)}</p>${gr}${ans}${steps}</div></div></div>`;
  }).join('');
 
- pv.innerHTML=head+`<div class="mt-2 divide-y divide-slate-200">${body}</div>`;
+ pv.innerHTML=head+`<div class="mt-1">${body}</div>`;
  applyLayout(pv,s.layout);
 }
 
@@ -393,76 +398,75 @@ function renderBahan(){
  const b=state.bahan,pv=$('bPrev'),ce=b.editMode?'contenteditable="true"':'';
  $('bEdit').textContent=b.editMode?'Selesai Edit':'Edit Teks';pv.classList.toggle('ed',b.editMode);
  renderGraphControls();
- if(!b.hasGenerated){pv.innerHTML=`<div class="py-16 text-center space-y-2"><p class="font-bold text-slate-700">Belum Ada Bahan Ajar</p><p class="text-xs text-slate-500">Isi <b>Topik Bahan Ajar</b> dan <b>Tujuan Pembelajaran</b> di kiri, lalu klik <b>Susun Bahan Ajar</b>.</p></div>`;applyLayout(pv,b.layout);return}
+ if(!b.hasGenerated){pv.innerHTML=`<div class="py-12 text-center space-y-1.5"><p class="font-bold text-slate-700">Belum Ada Bahan Ajar</p><p class="doc-meta text-slate-500">Isi <b>Topik Bahan Ajar</b> dan <b>Tujuan Pembelajaran</b> di kiri, lalu klik <b>Susun Bahan Ajar</b>.</p></div>`;applyLayout(pv,b.layout);return}
  const d=b.data,k=match(b.topicText);
 
  let secNo=1;
- const guru=b.audience==='guru'?`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
-  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Catatan Guru</h3>
-  <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2 text-sm text-slate-800 leading-relaxed">
-   <p class="font-bold text-slate-900">Catatan penting</p>
-   <p ${ce}>${esc(d.guruNote)}</p>
+ const guru=b.audience==='guru'?`<section class="pt-3 mt-3 border-t border-slate-200 space-y-1.5 brk">
+  <h3 class="doc-h">${secNo++}. Catatan Guru</h3>
+  <div class="px-3.5 py-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80 text-slate-800">
+   <p ${ce}><b>Catatan penting:</b> ${esc(d.guruNote)}</p>
   </div>
  </section>`:'';
 
  const tujuanLines=String(d.tujuan||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean);
- const tujuan=`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
-  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Tujuan Pembelajaran</h3>
-  <div class="space-y-2.5 text-sm text-slate-800 leading-relaxed">
-   ${tujuanLines.map((tp,idx)=>`<div class="flex items-start gap-2.5"><span class="mt-1 w-4 h-4 rounded border-2 border-slate-400 shrink-0 inline-block"></span><p ${ce}><b>Tujuan ${idx+1}</b> — ${esc(tp)}</p></div>`).join('')}
+ const tujuan=`<section class="pt-3 mt-3 border-t border-slate-200 space-y-1.5 brk">
+  <h3 class="doc-h">${secNo++}. Tujuan Pembelajaran</h3>
+  <div class="space-y-1 text-slate-800">
+   ${tujuanLines.map((tp,idx)=>`<div class="flex items-start gap-2"><span class="mt-1 w-3.5 h-3.5 rounded border border-slate-400 shrink-0 inline-block"></span><p ${ce}><b>Tujuan ${idx+1}</b> — ${esc(tp)}</p></div>`).join('')}
   </div>
  </section>`;
 
- const definisi=`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
-  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Definisi &amp; Konsep Utama</h3>
-  <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed" ${ce}>
+ const definisi=`<section class="pt-3 mt-3 border-t border-slate-200 space-y-1.5 brk">
+  <h3 class="doc-h">${secNo++}. Definisi &amp; Konsep Utama</h3>
+  <div class="px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800" ${ce}>
    ${esc(d.definisi)}
   </div>
  </section>`;
 
- const app=b.showApp?`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
-  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Kegunaan atau Penerapan</h3>
-  <p class="text-sm text-slate-600 leading-relaxed" ${ce}>${esc(d.kegunaan)}</p>
-  <div class="overflow-hidden rounded-xl border border-slate-200">
-   <table class="w-full text-xs sm:text-sm border-collapse">
-    <thead class="bg-sky-50 text-slate-800"><tr><th class="border-b border-r border-slate-200 px-4 py-3 text-left w-1/3">Konteks</th><th class="border-b border-slate-200 px-4 py-3 text-left">Manfaat atau Penerapan</th></tr></thead>
+ const app=b.showApp?`<section class="pt-3 mt-3 border-t border-slate-200 space-y-2 brk">
+  <h3 class="doc-h">${secNo++}. Kegunaan atau Penerapan</h3>
+  <p class="text-slate-700" ${ce}>${esc(d.kegunaan)}</p>
+  <div class="overflow-hidden rounded-lg border border-slate-200">
+   <table class="w-full border-collapse">
+    <thead class="bg-sky-50 text-slate-800"><tr><th class="border-b border-r border-slate-200 px-3 py-1.5 text-left w-1/3">Konteks</th><th class="border-b border-slate-200 px-3 py-1.5 text-left">Manfaat atau Penerapan</th></tr></thead>
     <tbody>
-     ${(d.penerapan||[]).map(p=>`<tr class="border-b last:border-b-0 border-slate-200"><td class="border-r border-slate-200 px-4 py-3 font-semibold text-slate-800" ${ce}>${esc(p.bidang)}</td><td class="px-4 py-3 text-slate-700 leading-relaxed" ${ce}>${esc(p.contoh)}</td></tr>`).join('')}
+     ${(d.penerapan||[]).map(p=>`<tr class="border-b last:border-b-0 border-slate-200"><td class="border-r border-slate-200 px-3 py-1.5 font-semibold text-slate-800" ${ce}>${esc(p.bidang)}</td><td class="px-3 py-1.5 text-slate-700" ${ce}>${esc(p.contoh)}</td></tr>`).join('')}
     </tbody>
    </table>
   </div>
  </section>`:'';
 
- const gr=(b.showGraph&&k)?`<div class="mt-4">${graphSVG(k,b.gp)}</div>`:'';
- const rumus=`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
-  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Rumus atau Konsep Inti</h3>
-  <div class="space-y-3">
-   ${(d.rumus||[]).map(r=>`<div class="p-5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+ const gr=(b.showGraph&&k)?`<div class="mt-2">${graphSVG(k,b.gp)}</div>`:'';
+ const rumus=`<section class="pt-3 mt-3 border-t border-slate-200 space-y-2 brk">
+  <h3 class="doc-h">${secNo++}. Rumus atau Konsep Inti</h3>
+  <div class="space-y-2">
+   ${(d.rumus||[]).map(r=>`<div class="px-3.5 py-2.5 rounded-lg bg-emerald-50/60 border border-emerald-200 space-y-1">
     <div class="flex flex-wrap items-center justify-between gap-2">
-     <span class="text-xs font-bold uppercase tracking-wider text-emerald-900" ${ce}>${esc(r.nama)}</span>
-     <span class="px-3.5 py-1.5 rounded-lg bg-white border border-emerald-200 mf text-sm sm:text-base font-bold text-slate-900" ${ce}>${esc(r.ekspresi)}</span>
+     <span class="font-bold text-emerald-950" ${ce}>${esc(r.nama)}</span>
+     <span class="px-2.5 py-0.5 rounded bg-white border border-emerald-200 mf font-bold text-slate-900" ${ce}>${esc(r.ekspresi)}</span>
     </div>
-    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" ${ce}><b>Keterangan:</b> ${esc(r.ket)}</p>
+    <p class="text-slate-700" ${ce}><b>Keterangan:</b> ${esc(r.ket)}</p>
    </div>`).join('')}
   </div>
   ${gr}
  </section>`;
 
- const ex=`<section class="pt-6 border-t border-slate-200 space-y-4">
-  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Contoh Soal dan Pembahasan</h3>
-  <div class="space-y-5">
-   ${(d.examples||[]).map((e,i)=>`<div class="p-5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-3.5 brk">
-    <p class="text-sm sm:text-base font-bold text-slate-900">Contoh ${i+1}</p>
-    <p class="text-sm sm:text-base text-slate-800 leading-relaxed" ${ce}><b>Soal:</b> ${esc(e.soal)}</p>
-    <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed pl-3.5 border-l-2 border-sky-400">
+ const ex=`<section class="pt-3 mt-3 border-t border-slate-200 space-y-2.5">
+  <h3 class="doc-h">${secNo++}. Contoh Soal dan Pembahasan</h3>
+  <div class="space-y-3">
+   ${(d.examples||[]).map((e,i)=>`<div class="px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white space-y-1.5 brk">
+    <p class="font-bold text-slate-900">Contoh ${i+1}</p>
+    <p class="text-slate-800" ${ce}><b>Soal:</b> ${esc(e.soal)}</p>
+    <div class="space-y-0.5 text-slate-700 pl-3 border-l-2 border-sky-400">
      ${(e.langkah||[]).map((l,j)=>`<p ${ce}><b>Langkah ${j+1}:</b> ${esc(l)}</p>`).join('')}
     </div>
-    ${e.jebakan?`<div class="px-4 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-emerald-950" ${ce}><b>Catatan / Jebakan Umum:</b> ${esc(e.jebakan)}</div>`:''}
+    ${e.jebakan?`<div class="px-3 py-1.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-emerald-950" ${ce}><b>Catatan / Jebakan Umum:</b> ${esc(e.jebakan)}</div>`:''}
    </div>`).join('')}
   </div>
  </section>`;
 
- pv.innerHTML=kopHTML(b,`Bahan Ajar (${b.audience==='guru'?'Mode Guru':'Mode Siswa'})`,ce)+`<div class="space-y-6 mt-4">${guru}${tujuan}${definisi}${app}${rumus}${ex}</div>`;
+ pv.innerHTML=kopHTML(b,`Bahan Ajar (${b.audience==='guru'?'Mode Guru':'Mode Siswa'})`,ce)+guru+tujuan+definisi+app+rumus+ex;
  applyLayout(pv,b.layout);
 }
 
