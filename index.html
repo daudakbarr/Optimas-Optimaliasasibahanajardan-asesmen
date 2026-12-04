@@ -223,16 +223,38 @@ function ensurePakets(){if(!(state.soal.pakets.A||[]).length)return;const base=M
 
 // ---------- Gemini ----------
 let cacheModels=null,lastKey='';
-async function listModels(key){if(cacheModels?.length)return cacheModels;const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);if(!r.ok)return[];
+async function fetchTO(url,opts,ms){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+ try{return await fetch(url,{...opts,signal:ac.signal})}
+ catch(e){if(e.name==='AbortError')throw new Error('Koneksi AI terlalu lama (timeout)');throw e}
+ finally{clearTimeout(t)}
+}
+async function listModels(key){if(cacheModels?.length)return cacheModels;
+ const r=await fetchTO(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`,{},6000);if(!r.ok)return[];
  const d=await r.json();cacheModels=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,'')).filter(n=>/gemini/.test(n)&&!/embedding|imagen|tts|image/.test(n));return cacheModels}
-const askModel=(key,m,prompt)=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:.7}})});
-async function gemini(prompt){const key=(state.settings.apiKey||'').trim();if(!key)throw new Error('API Key Gemini belum diisi.');if(key!==lastKey){cacheModels=null;lastKey=key}
- const primary=state.settings.model;let res=await askModel(key,primary,prompt);
- if(!res.ok&&[404,429,500,503].includes(res.status)){const first=res.status,av=await listModels(key);
-  for(const alt of [...av.filter(m=>m!==primary&&m.includes('flash')),...av.filter(m=>m!==primary&&!m.includes('flash'))].slice(0,4)){res=await askModel(key,alt,prompt);if(res.ok){if(first===404){state.settings.model=alt;store.set('optimas_settings_v3',state.settings)}break}}}
+const askModel=(key,m,prompt,ms=15000)=>fetchTO(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:.7}})},ms);
+async function gemini(prompt,statusBtn){
+ const key=(state.settings.apiKey||'').trim();if(!key)throw new Error('API Key Gemini belum diisi.');if(key!==lastKey){cacheModels=null;lastKey=key}
+ const primary=state.settings.model;let res=null,lastErr=null;
+ try{res=await askModel(key,primary,prompt,15000)}catch(e){lastErr=e}
+ if((!res||(!res.ok&&[404,429,500,503].includes(res.status)))){
+  const firstStatus=res?res.status:408;
+  let av=[];try{av=await listModels(key)}catch(e){av=DEFAULT_MODELS}
+  const fastAlt=av.find(m=>m!==primary&&m.includes('flash-lite'))||av.find(m=>m!==primary&&m.includes('flash'))||DEFAULT_MODELS.find(m=>m!==primary);
+  if(fastAlt){
+   if(statusBtn)statusBtn.textContent=`Coba ${fastAlt}...`;
+   try{
+    const altRes=await askModel(key,fastAlt,prompt,15000);
+    if(altRes.ok){res=altRes;if(firstStatus===404){state.settings.model=fastAlt;store.set('optimas_settings_v3',state.settings)}}
+    else res=altRes;
+   }catch(e){lastErr=e}
+  }
+ }
+ if(!res)throw lastErr||new Error('Gagal terhubung ke server AI.');
  if(!res.ok){let d='';try{d=(await res.json())?.error?.message||''}catch(e){}throw new Error(`API error (${res.status})${d?': '+d:''}`)}
  let t=(await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text;if(!t)throw new Error('Respons AI kosong.');
- return JSON.parse(t.replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim())}
+ return JSON.parse(t.replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim())
+}
 const aiOn=()=>state.settings.engine==='ai'&&state.settings.apiKey.trim();
 
 // ---------- layout / forms ----------
@@ -483,7 +505,7 @@ async function genSoal(){
 Tujuan Pembelajaran: "${s.learningObjectives||'Sesuai kompetensi dasar'}". Deskripsi/Kisi-kisi: "${s.description||'Standar kurikulum'}".
 Untuk pg/pg_kompleks beri ${s.optionCount} opsi. Buat ${s.paketCount} paket (${lets.join(', ')}) dengan angka berbeda.
 Kembalikan JSON: {"pakets":{"A":[{"kind":"pg|pg_kompleks|benar_salah|menjodohkan|isian|uraian","tag":"Konsep|Penalaran|HOTS","q":"...","options":["..."],"ans":"...","ansList":["..."],"statement":"...","pairs":[{"left":"...","right":"..."}],"steps":["..."]}]}}`;
-  const d=await gemini(prompt);
+  const d=await gemini(prompt,btn);
   if(d?.pakets?.A?.length){lets.forEach(l=>{s.pakets[l]=Array.isArray(d.pakets[l])?d.pakets[l]:d.pakets.A});buildKisi();toast(`Soal AI "${t}" berhasil dibuat!`)}
   else throw new Error('Format AI tidak sesuai.');
  }catch(e){toast(e.message+' Beralih ke Mode Lokal.');genLocal()}
@@ -510,7 +532,7 @@ async function genBahan(){
 Cakupan: "${b.description||'Konsep inti'}". Tujuan Pembelajaran: "${b.learningObjectives||'Memahami konsep dan penerapan'}".
 Sertakan ${b.exampleCount} contoh soal & pembahasan dengan kriteria: "${b.exampleDesc||'Dari dasar ke penerapan'}".
 Kembalikan JSON: {"definisi":"...","tujuan":"...","kegunaan":"...","penerapan":[{"bidang":"...","contoh":"..."}],"rumus":[{"nama":"...","ekspresi":"...","ket":"..."}],"examples":[{"soal":"...","langkah":["..."],"jebakan":"..."}],"guruNote":"..."}`;
-  const d=await gemini(prompt);
+  const d=await gemini(prompt,btn);
   if(d?.definisi&&Array.isArray(d.examples)){b.data=d;toast(`Bahan ajar AI "${t}" siap!`)}
   else throw new Error('Format AI tidak sesuai.');
  }catch(e){toast(e.message+' Beralih ke Mode Lokal.');buildLocalBahan()}
