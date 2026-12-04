@@ -20,7 +20,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
  <div class="max-w-screen-2xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
   <button id="logo" class="flex items-center gap-3 text-left">
    <img id="hImg" class="hidden w-11 h-11 rounded-2xl object-cover border-2 border-indigo-200" alt="">
-   <div id="hFb" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white font-extrabold">OP</div>
+   <div id="hFb" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white font-extrabold">DA</div>
    <div><div class="flex items-center gap-2"><span class="font-extrabold text-xl">OPTIMAS</span>
     <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">OPTIMATIKA Series</span>
     <span id="hBadge" class="hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200">Mode Lokal</span></div>
@@ -43,7 +43,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
  <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
   <div class="bg-white rounded-2xl border p-7 shadow-sm flex flex-col justify-between"><div>
    <h2 class="text-xl font-bold">Buat Soal</h2>
-   <p class="mt-2 text-sm text-slate-600">Latihan, kuis, dan ulangan SD/SMP/SMA: paket A–E acak, grafik, pembahasan, dan edit langsung.</p></div>
+   <p class="mt-2 text-sm text-slate-600">Latihan, kuis, dan ulangan SD/SMP/SMA: paket A–E acak, grafik, pembahasan, kisi-kisi, dan edit langsung.</p></div>
    <button data-nav="soal" class="mt-6 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">Mulai Buat Soal →</button></div>
   <div class="bg-white rounded-2xl border p-7 shadow-sm flex flex-col justify-between"><div>
    <h2 class="text-xl font-bold">Buat Bahan Ajar</h2>
@@ -101,7 +101,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
 </section>
 
 <section id="v-settings" class="hidden max-w-3xl mx-auto space-y-5">
- <div><h1 class="text-2xl font-extrabold">Pengaturan OPTIMAS</h1><p class="text-sm text-slate-500">Mesin generator, API Key, dan profil pengembang.</p></div>
+ <div><h1 class="text-2xl font-extrabold">Pengaturan OPTIMAS</h1><p class="text-sm text-slate-500">Mesin generator, API Key, profil pengembang, dan profil sekolah.</p></div>
  <div class="bg-white rounded-2xl border p-6 shadow-sm space-y-5">
   <div><h2 class="font-bold">1. Mesin Generator</h2>
    <div class="mt-3 grid sm:grid-cols-2 gap-3">
@@ -123,7 +123,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
    <div class="grid sm:grid-cols-2 gap-4">
     <input id="dName" placeholder="Nama pengembang" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm">
     <input id="dRole" placeholder="Jabatan" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"></div></div>
-  <div class="pt-4 border-t space-y-3"><h2 class="font-bold">3. Profil Sekolah &amp; Guru (otomatis masuk kop)</h2><div class="grid sm:grid-cols-2 gap-3"><input id="pSchool" placeholder="Nama sekolah" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"><input id="pTeacher" placeholder="Nama guru" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"><input id="pYear" placeholder="Tahun ajaran, mis. 2026/2027" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"><input id="pSubj" placeholder="Mata pelajaran bawaan" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"></div><div class="flex items-center gap-3"><img id="pLogoImg" class="hidden w-12 h-12 object-contain border rounded" alt=""><label class="cursor-pointer px-3.5 py-2 rounded-xl border bg-slate-50 text-xs font-semibold">Upload Logo Sekolah<input id="pLogo" type="file" accept="image/*" class="hidden"></label><button id="pLogoDel" class="text-xs text-rose-600">Hapus logo</button></div></div>
+  <div class="pt-4 border-t space-y-3"><h2 class="font-bold">3. Profil Sekolah &amp; Guru (otomatis masuk kop)</h2><div class="grid sm:grid-cols-2 gap-3"><input id="pSchool" placeholder="Nama sekolah" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"><input id="pTeacher" placeholder="Nama guru" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"><input id="pYear" placeholder="Tahun ajaran, mis. 2026/2027" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"><input id="pSubj" placeholder="Mata pelajaran bawaan" class="rounded-xl border bg-slate-50 px-3 py-2 text-sm"></div><div class="flex items-center gap-3"><img id="pLogoImg" class="hidden w-12 h-12 object-contain border rounded" alt=""><label class="cursor-pointer px-3.5 py-2 rounded-xl border bg-slate-50 text-xs font-semibold">Upload Logo Sekolah<input id="pLogo" type="file" accept="image/*" class="hidden"></label><button id="pLogoDel" type="button" class="text-xs text-rose-600">Hapus logo</button></div></div>
   <div class="flex justify-end"><button id="saveSet" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm">Simpan Pengaturan</button></div>
  </div>
 </section>
@@ -137,10 +137,11 @@ body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const LT=['A','B','C','D','E'];
+const DEFAULT_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.7-flash','gemini-2.5-flash-lite'];
 const lay=()=>({paper:'A4',fontFamily:'inter',fontSize:'normal',mt:20,mb:20,ml:20,mr:20});
 const state={view:'home',savedFilter:'all',
  settings:{engine:'lokal',apiKey:'',model:'gemini-3.8-flash',defLevel:'SMA',defTone:'santai'},
- dev:{name:'Daud Akbar, M.Pd',role:'',photo:''},profile:{school:'',teacher:'',year:'2026/2027',subject:'Matematika',logo:''},drafts:[],
+ dev:{name:'Daud Akbar, M.Pd',role:'Kreator OPTIMATIKA Series',photo:''},profile:{school:'',teacher:'',year:'2026/2027',subject:'Matematika',logo:''},drafts:[],
  soal:{topicText:'',description:'',learningObjectives:'',kelas:'10',subject:'Matematika',semester:'Ganjil',assess:'Ulangan Harian',kisi:null,duration:'90 menit',date:'',school:'',teacher:'',year:'',logo:'',level:'SMA',difficulty:'Sedang',type:'pg',optionCount:5,count:5,paketCount:2,mode:'siswa',paket:'A',editMode:false,pakets:{A:[],B:[],C:[],D:[],E:[]},layout:lay()},
  bahan:{topicText:'',description:'',learningObjectives:'',kelas:'10',subject:'Matematika',duration:'2 x 45 menit',school:'',teacher:'',year:'',logo:'',exampleCount:2,exampleDesc:'',audience:'guru',tone:'santai',editMode:false,hasGenerated:false,showApp:true,showGraph:true,data:null,gp:{a:1,b:-2,c:-3,m1:1,c1:1,m2:-1,c2:3,x0:1.5},layout:lay()}};
 
@@ -164,8 +165,6 @@ const sg=n=>n<0?`- ${-n}`:`+ ${n}`;
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const frac=(n,d)=>{const g=gcd(n,d)||1;return d/g===1?`${n/g}`:`${n/g}/${d/g}`};
 const nowS=()=>new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
-function setPath(o,p,v){const k=p.split('.');for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
-function getPath(o,p){return p.split('.').reduce((a,k)=>a?.[k],o)}
 function copyText(t,m){(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast(m)).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(m)}catch(e){toast('Gagal menyalin')}a.remove()})}
 const match=t=>{t=(t||'').toLowerCase();if(/turunan|diferensial/.test(t))return'turunan';if(/kuadrat|parabola/.test(t))return'kuadrat';if(/spldv|dua variabel/.test(t))return'spldv';return null};
 
@@ -219,7 +218,8 @@ function buildKisi(){const s=state.soal,items=s.pakets.A||[],t=s.topicText||'Mat
  lv={Dasar:['C1','C2'],Sedang:['C3','C4'],HOTS:['C5','C6']}[s.difficulty]||['C3','C4'],w=items.length?+(100/items.length).toFixed(1):0;
  s.kisi=items.map((it,i)=>({tp:s.learningObjectives||`Peserta didik mampu menyelesaikan masalah ${t}.`,materi:t,
   indikator:k?IND[k]:`Menyelesaikan soal ${t}: ${String(it.q||'').replace(/\s+/g,' ').slice(0,70)}`,level:lv[i%2],bentuk:BENTUK[it.kind]||'Soal',nomor:String(i+1),bobot:String(w)}))}
-function genLocal(){const base=Math.floor(Math.random()*1e6);LT.forEach((l,i)=>{state.soal.pakets[l]=i<state.soal.paketCount?buildSet(i,base):[]})}
+function genLocal(){const base=Math.floor(Math.random()*1e6);LT.forEach((l,i)=>{state.soal.pakets[l]=i<state.soal.paketCount?buildSet(i,base):[]});buildKisi()}
+function ensurePakets(){if(!(state.soal.pakets.A||[]).length)return;const base=Math.floor(Math.random()*1e6);LT.forEach((l,i)=>{if(i<state.soal.paketCount&&!(state.soal.pakets[l]||[]).length)state.soal.pakets[l]=buildSet(i,base)})}
 
 // ---------- Gemini ----------
 let cacheModels=null,lastKey='';
@@ -253,6 +253,270 @@ const KLS=Array.from({length:12},(_,i)=>[String(i+1),`Kelas ${i+1} (${levelOf(i+
 const SM=[['sTopic','topicText'],['sDesc','description'],['sObj','learningObjectives'],['sSubj','subject'],['sKelas','kelas'],['sSem','semester'],['sAssess','assess'],['sDur','duration'],['sDate','date'],['sDiff','difficulty'],['sType','type'],['sOpt','optionCount',1],['sCount','count',1],['sPaket','paketCount',1]];
 const BM=[['bTopic','topicText'],['bSubj','subject'],['bKelas','kelas'],['bDur','duration'],['bDesc','description'],['bObj','learningObjectives'],['bAud','audience'],['bTone','tone'],['bExN','exampleCount',1],['bExD','exampleDesc']];
 
+function applyLayout(el,l){
+ const fm={inter:"'Inter',system-ui,sans-serif",times:"'Times New Roman',Georgia,serif",arial:'Calibri,Arial,sans-serif'};
+ const sz={small:'14px',normal:'16px',large:'18px'};
+ const pp={A4:'A4',F4:'215mm 330mm',Letter:'letter'};
+ el.style.fontFamily=fm[l.fontFamily]||fm.inter;
+ el.style.fontSize=sz[l.fontSize]||sz.normal;
+ el.style.padding=`${(l.mt*0.6).toFixed(1)}mm ${(l.mr*0.6).toFixed(1)}mm ${(l.mb*0.6).toFixed(1)}mm ${(l.ml*0.6).toFixed(1)}mm`;
+ $('ps').textContent=`@page{size:${pp[l.paper]||'A4'};margin:${l.mt}mm ${l.mr}mm ${l.mb}mm ${l.ml}mm}`;
+}
+
+function kopHTML(o,subtitle,ce){
+ const school=o.school||state.profile.school;
+ const teacher=o.teacher||state.profile.teacher;
+ const year=o.year||state.profile.year;
+ const logo=o.logo||state.profile.logo;
+ return`<div class="pb-5 border-b-2 border-slate-800 space-y-4">
+  <div class="flex items-center justify-between gap-4">
+   <div class="flex items-center gap-4">
+    ${logo?`<img src="${logo}" class="w-14 h-14 object-contain shrink-0 rounded-lg border border-slate-200 p-1 bg-white" alt="">`:''}
+    <div>
+     <p class="text-xs font-bold uppercase tracking-widest text-sky-700">${esc(school||'OPTIMAS • OPTIMATIKA Series')}</p>
+     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5" ${ce}>${esc(o.topicText||'Matematika')}</h2>
+     <p class="text-xs sm:text-sm text-slate-500 mt-1">${esc(subtitle)}</p>
+    </div>
+   </div>
+   ${o.paketCount>1&&o.mode!=='kisi'?`<div class="px-3.5 py-1.5 rounded-xl border-2 border-slate-800 text-sm font-extrabold text-slate-900 shrink-0">PAKET ${esc(o.paket)}</div>`:''}
+  </div>
+  <div class="overflow-hidden rounded-xl border border-slate-200">
+   <table class="w-full text-xs sm:text-sm border-collapse">
+    <tbody>
+     <tr class="border-b border-slate-200"><td class="bg-sky-50/70 font-semibold text-slate-700 px-3.5 py-2 w-1/3">Mata Pelajaran / Kelas</td><td class="px-3.5 py-2 text-slate-800" ${ce}>${esc(o.subject)} — Kelas ${esc(o.kelas)} (Fase ${faseOf(o.kelas)})</td></tr>
+     <tr class="border-b border-slate-200"><td class="bg-sky-50/70 font-semibold text-slate-700 px-3.5 py-2">Alokasi Waktu${o.date?' / Tanggal':''}</td><td class="px-3.5 py-2 text-slate-800" ${ce}>${esc(o.duration)}${o.date?` • ${esc(o.date)}`:''}</td></tr>
+     ${(school||teacher)?`<tr><td class="bg-sky-50/70 font-semibold text-slate-700 px-3.5 py-2">Penyusun / Tahun Ajaran</td><td class="px-3.5 py-2 text-slate-800" ${ce}>${esc(teacher||'-')} ${year?`• TA ${esc(year)}`:''}</td></tr>`:''}
+    </tbody>
+   </table>
+  </div>
+ </div>`;
+}
+
+// ---------- renderers ----------
+function renderHeader(){
+ const{name,photo}=state.dev;const ini=(name||'DA').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+ $('hName').textContent=name;$('fCred').textContent=`Dikembangkan oleh ${name} • OPTIMATIKA Series`;
+ $('badge').textContent=state.drafts.length;
+ const ai=aiOn();$('hBadge').textContent=ai?`AI: ${state.settings.model}`:'Mode Lokal';
+ $('hBadge').className=ai?'hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200':'hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200';
+ if($('sHint'))$('sHint').textContent=ai?`Terhubung ke ${state.settings.model}`:'Mode Lokal aktif. Atur AI di Pengaturan untuk topik bebas.';
+ if(photo){$('hImg').src=photo;$('hImg').classList.remove('hidden');$('hFb').classList.add('hidden');$('sImg').src=photo;$('sImg').classList.remove('hidden');$('sFb').classList.add('hidden')}
+ else{$('hImg').classList.add('hidden');$('hFb').classList.remove('hidden');$('hFb').textContent=ini;$('sImg').classList.add('hidden');$('sFb').classList.remove('hidden');$('sFb').textContent=ini}
+}
+
+function showView(v){
+ state.view=v;
+ ['home','soal','bahan','saved','settings'].forEach(k=>$('v-'+k).classList.toggle('hidden',k!==v));
+ document.querySelectorAll('.nb').forEach(b=>{const a=b.dataset.nav===v;b.className=a?'nb px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700':'nb px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100'});
+ renderHeader();
+ if(v==='soal')renderSoal();if(v==='bahan')renderBahan();if(v==='saved')renderSaved();if(v==='settings')renderSettings();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderSoal(){
+ const s=state.soal,pv=$('sPrev'),ce=s.editMode?'contenteditable="true"':'';
+ $('sOptBox').classList.toggle('hidden',!['pg','pg_kompleks','campuran'].includes(s.type));
+ document.querySelectorAll('.sm').forEach(b=>{const a=b.dataset.sm===s.mode;b.className=a?'sm px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm':'sm px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600'});
+ $('sEdit').textContent=s.editMode?'Selesai Edit':'Edit Teks';
+ pv.classList.toggle('ed',s.editMode);
+
+ const lets=LT.slice(0,s.paketCount);if(!lets.includes(s.paket))s.paket='A';
+ const pt=$('pTabs');pt.classList.toggle('hidden',s.paketCount<=1||s.mode==='kisi');
+ pt.innerHTML=lets.map(l=>`<button data-pk="${l}" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${s.paket===l?'bg-indigo-600 text-white':'bg-indigo-50 text-indigo-700'}">Paket ${l}</button>`).join('');
+ pt.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{s.paket=b.dataset.pk;renderSoal()}));
+
+ const items=s.pakets[s.paket]||[];
+ if(!items.length){pt.classList.add('hidden');pv.innerHTML=`<div class="py-16 text-center space-y-2"><p class="font-bold text-slate-700">Belum Ada Soal</p><p class="text-xs text-slate-500">Isi <b>Topik Materi</b> di kiri lalu klik <b>Generate Soal</b>.</p></div>`;applyLayout(pv,s.layout);return}
+
+ if(s.mode==='kisi'){
+  if(!s.kisi)buildKisi();
+  pv.innerHTML=kopHTML(s,`Kisi-Kisi ${s.assess}`,ce)+`<div class="mt-6 overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-xs sm:text-sm border-collapse">
+   <thead class="bg-sky-50 text-slate-800"><tr><th class="border-b border-r border-slate-200 p-3">No</th><th class="border-b border-r border-slate-200 p-3 text-left">Tujuan Pembelajaran</th><th class="border-b border-r border-slate-200 p-3 text-left">Materi</th><th class="border-b border-r border-slate-200 p-3 text-left">Indikator Soal</th><th class="border-b border-r border-slate-200 p-3">Level</th><th class="border-b border-r border-slate-200 p-3">Bentuk</th><th class="border-b border-slate-200 p-3">Bobot</th></tr></thead>
+   <tbody>${s.kisi.map(r=>`<tr class="border-b last:border-b-0 border-slate-200"><td class="border-r border-slate-200 p-3 text-center font-semibold">${esc(r.nomor)}</td><td class="border-r border-slate-200 p-3" ${ce}>${esc(r.tp)}</td><td class="border-r border-slate-200 p-3" ${ce}>${esc(r.materi)}</td><td class="border-r border-slate-200 p-3" ${ce}>${esc(r.indikator)}</td><td class="border-r border-slate-200 p-3 text-center font-semibold">${esc(r.level)}</td><td class="border-r border-slate-200 p-3">${esc(r.bentuk)}</td><td class="p-3 text-center">${esc(r.bobot)}%</td></tr>`).join('')}</tbody></table></div>`;
+  applyLayout(pv,s.layout);return;
+ }
+
+ const head=kopHTML(s,`${s.assess} • Semester ${s.semester} • ${s.mode==='siswa'?'Lembar Soal Siswa':'Kunci Jawaban & Pembahasan'} • Kesulitan: ${s.difficulty}`,ce)
+ +(s.learningObjectives?`<div class="mt-5 p-4 rounded-xl bg-sky-50/60 border border-sky-200 text-xs sm:text-sm text-slate-800"><b>Tujuan Pembelajaran:</b> <span ${ce}>${esc(s.learningObjectives)}</span></div>`:'');
+
+ const body=items.map((it,i)=>{
+  let gr='';if(it.graph)gr=`<div class="mt-4">${graphSVG(it.graph.kind,it.graph)}</div>`;
+  let ans='';
+  if(it.kind==='pg')ans=`<div class="mt-4 grid sm:grid-cols-2 gap-2.5">${(it.options||[]).map((o,oi)=>`<div class="px-3.5 py-2.5 rounded-xl border text-sm leading-relaxed ${s.mode==='guru'&&o===it.ans?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/70 border-slate-200 text-slate-800'}"><b class="mr-1.5">${LT[oi]}.</b><span class="mf" ${ce}>${esc(o)}</span></div>`).join('')}</div>`;
+  else if(it.kind==='pg_kompleks')ans=`<div class="mt-4 space-y-2">${(it.options||[]).map(o=>{const ok=s.mode==='guru'&&(it.ansList||[]).includes(o);return`<div class="px-3.5 py-2.5 rounded-xl border text-sm flex gap-3 items-center ${ok?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/70 border-slate-200 text-slate-800'}"><span class="w-4 h-4 border border-slate-400 rounded inline-flex items-center justify-center text-[10px] shrink-0">${ok?'✓':''}</span><span ${ce}>${esc(o)}</span></div>`}).join('')}</div>`;
+  else if(it.kind==='benar_salah')ans=`<div class="mt-4 p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3"><p class="text-sm leading-relaxed" ${ce}>"${esc(it.statement)}"</p><div class="flex gap-2.5 text-xs"><span class="px-3.5 py-1.5 border rounded-lg ${s.mode==='guru'&&it.ans==='Benar'?'bg-emerald-100 border-emerald-400 font-bold text-emerald-950':'bg-white border-slate-200'}">Benar</span><span class="px-3.5 py-1.5 border rounded-lg ${s.mode==='guru'&&it.ans==='Salah'?'bg-emerald-100 border-emerald-400 font-bold text-emerald-950':'bg-white border-slate-200'}">Salah</span></div></div>`;
+  else if(it.kind==='menjodohkan'){const ps=it.pairs||[],ord=s.mode==='guru'?ps.map((_,k)=>k):(it.order||ps.map((_,k)=>k));ans=`<div class="mt-4 grid grid-cols-2 gap-4 text-xs sm:text-sm"><div class="space-y-2">${ps.map((p,pi)=>`<div class="p-3 border border-slate-200 rounded-xl bg-slate-50/70" ${ce}>${pi+1}. ${esc(p.left)}</div>`).join('')}</div><div class="space-y-2">${ord.map((idx,ri)=>`<div class="p-3 border rounded-xl ${s.mode==='guru'?'bg-emerald-50/80 border-emerald-300 font-semibold text-emerald-950':'bg-slate-50/70 border-slate-200'}" ${ce}>${LT[ri]}. ${esc(ps[idx]?.right)}</div>`).join('')}</div></div>`}
+  else ans=`<div class="mt-4 p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 text-xs sm:text-sm text-slate-500 min-h-[60px]">${s.mode==='guru'?`<b class="text-emerald-800" ${ce}>Jawaban: ${esc(it.ans)}</b>`:'Ruang jawaban...'}</div>`;
+
+  const steps=s.mode==='guru'?`<div class="mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed"><p class="font-bold text-amber-950">Pembahasan Langkah-demi-Langkah:</p>${(it.steps||[]).map(st=>`<p ${ce}>• ${esc(st)}</p>`).join('')}</div>`:'';
+  return`<div class="py-6 border-b border-slate-200 last:border-b-0 brk"><div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i+1}</span><div class="flex-1"><div class="flex items-center gap-2 mb-2 text-[11px] font-semibold"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${BENTUK[it.kind]||'Soal'}</span><span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${esc(it.tag||'Konsep')}</span></div><p class="text-sm sm:text-base text-slate-900 leading-relaxed" ${ce}>${esc(it.q)}</p>${gr}${ans}${steps}</div></div></div>`;
+ }).join('');
+
+ pv.innerHTML=head+`<div class="mt-2 divide-y divide-slate-200">${body}</div>`;
+ applyLayout(pv,s.layout);
+}
+
+function renderGraphControls(){
+ const b=state.bahan,k=match(b.topicText),box=$('gBox');
+ if(!b.hasGenerated||!b.showGraph||!k){box.classList.add('hidden');box.innerHTML='';return}
+ box.classList.remove('hidden');
+ const sl=(id,lbl,min,max,st,val)=>`<div><div class="flex justify-between text-[11px] text-emerald-800"><span>${lbl}</span><b>${val}</b></div><input data-gp="${id}" type="range" min="${min}" max="${max}" step="${st}" value="${val}" class="w-full accent-emerald-600"></div>`;
+ if(k==='kuadrat')box.innerHTML=`<p class="text-xs font-bold text-emerald-900">Simulasi Parabola</p>${sl('a','Koefisien a',-2,2,.5,b.gp.a)}${sl('b','Koefisien b',-4,4,1,b.gp.b)}${sl('c','Konstanta c',-4,4,1,b.gp.c)}`;
+ else if(k==='spldv')box.innerHTML=`<p class="text-xs font-bold text-emerald-900">Simulasi SPLDV</p>${sl('m1','m₁',-2,2,.5,b.gp.m1)}${sl('c1','c₁',-3,3,1,b.gp.c1)}${sl('m2','m₂',-2,2,.5,b.gp.m2)}${sl('c2','c₂',-3,3,1,b.gp.c2)}`;
+ else box.innerHTML=`<p class="text-xs font-bold text-emerald-900">Simulasi Garis Singgung</p>${sl('x0','Titik x₀',-3,3,.5,b.gp.x0)}`;
+ box.querySelectorAll('[data-gp]').forEach(i=>i.addEventListener('input',e=>{b.gp[i.dataset.gp]=parseFloat(e.target.value);renderBahan()}));
+}
+
+function renderBahan(){
+ const b=state.bahan,pv=$('bPrev'),ce=b.editMode?'contenteditable="true"':'';
+ $('bEdit').textContent=b.editMode?'Selesai Edit':'Edit Teks';pv.classList.toggle('ed',b.editMode);
+ renderGraphControls();
+ if(!b.hasGenerated){pv.innerHTML=`<div class="py-16 text-center space-y-2"><p class="font-bold text-slate-700">Belum Ada Bahan Ajar</p><p class="text-xs text-slate-500">Isi <b>Topik Bahan Ajar</b> dan <b>Tujuan Pembelajaran</b> di kiri, lalu klik <b>Susun Bahan Ajar</b>.</p></div>`;applyLayout(pv,b.layout);return}
+ const d=b.data,k=match(b.topicText);
+
+ let secNo=1;
+ const guru=b.audience==='guru'?`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
+  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Catatan Guru</h3>
+  <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2 text-sm text-slate-800 leading-relaxed">
+   <p class="font-bold text-slate-900">Catatan penting</p>
+   <p ${ce}>${esc(d.guruNote)}</p>
+  </div>
+ </section>`:'';
+
+ const tujuanLines=String(d.tujuan||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean);
+ const tujuan=`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
+  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Tujuan Pembelajaran</h3>
+  <div class="space-y-2.5 text-sm text-slate-800 leading-relaxed">
+   ${tujuanLines.map((tp,idx)=>`<div class="flex items-start gap-2.5"><span class="mt-1 w-4 h-4 rounded border-2 border-slate-400 shrink-0 inline-block"></span><p ${ce}><b>Tujuan ${idx+1}</b> — ${esc(tp)}</p></div>`).join('')}
+  </div>
+ </section>`;
+
+ const definisi=`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
+  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Definisi &amp; Konsep Utama</h3>
+  <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed" ${ce}>
+   ${esc(d.definisi)}
+  </div>
+ </section>`;
+
+ const app=b.showApp?`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
+  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Kegunaan atau Penerapan</h3>
+  <p class="text-sm text-slate-600 leading-relaxed" ${ce}>${esc(d.kegunaan)}</p>
+  <div class="overflow-hidden rounded-xl border border-slate-200">
+   <table class="w-full text-xs sm:text-sm border-collapse">
+    <thead class="bg-sky-50 text-slate-800"><tr><th class="border-b border-r border-slate-200 px-4 py-3 text-left w-1/3">Konteks</th><th class="border-b border-slate-200 px-4 py-3 text-left">Manfaat atau Penerapan</th></tr></thead>
+    <tbody>
+     ${(d.penerapan||[]).map(p=>`<tr class="border-b last:border-b-0 border-slate-200"><td class="border-r border-slate-200 px-4 py-3 font-semibold text-slate-800" ${ce}>${esc(p.bidang)}</td><td class="px-4 py-3 text-slate-700 leading-relaxed" ${ce}>${esc(p.contoh)}</td></tr>`).join('')}
+    </tbody>
+   </table>
+  </div>
+ </section>`:'';
+
+ const gr=(b.showGraph&&k)?`<div class="mt-4">${graphSVG(k,b.gp)}</div>`:'';
+ const rumus=`<section class="pt-6 border-t border-slate-200 space-y-3 brk">
+  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Rumus atau Konsep Inti</h3>
+  <div class="space-y-3">
+   ${(d.rumus||[]).map(r=>`<div class="p-5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <span class="text-xs font-bold uppercase tracking-wider text-emerald-900" ${ce}>${esc(r.nama)}</span>
+     <span class="px-3.5 py-1.5 rounded-lg bg-white border border-emerald-200 mf text-sm sm:text-base font-bold text-slate-900" ${ce}>${esc(r.ekspresi)}</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" ${ce}><b>Keterangan:</b> ${esc(r.ket)}</p>
+   </div>`).join('')}
+  </div>
+  ${gr}
+ </section>`;
+
+ const ex=`<section class="pt-6 border-t border-slate-200 space-y-4">
+  <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${secNo++}. Contoh Soal dan Pembahasan</h3>
+  <div class="space-y-5">
+   ${(d.examples||[]).map((e,i)=>`<div class="p-5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-3.5 brk">
+    <p class="text-sm sm:text-base font-bold text-slate-900">Contoh ${i+1}</p>
+    <p class="text-sm sm:text-base text-slate-800 leading-relaxed" ${ce}><b>Soal:</b> ${esc(e.soal)}</p>
+    <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed pl-3.5 border-l-2 border-sky-400">
+     ${(e.langkah||[]).map((l,j)=>`<p ${ce}><b>Langkah ${j+1}:</b> ${esc(l)}</p>`).join('')}
+    </div>
+    ${e.jebakan?`<div class="px-4 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-emerald-950" ${ce}><b>Catatan / Jebakan Umum:</b> ${esc(e.jebakan)}</div>`:''}
+   </div>`).join('')}
+  </div>
+ </section>`;
+
+ pv.innerHTML=kopHTML(b,`Bahan Ajar (${b.audience==='guru'?'Mode Guru':'Mode Siswa'})`,ce)+`<div class="space-y-6 mt-4">${guru}${tujuan}${definisi}${app}${rumus}${ex}</div>`;
+ applyLayout(pv,b.layout);
+}
+
+function renderSaved(){
+ document.querySelectorAll('.sf').forEach(b=>{const a=b.dataset.sf===state.savedFilter;b.className=a?'sf px-3 py-1.5 rounded-lg text-xs font-semibold bg-white shadow-sm':'sf px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600'});
+ const list=state.savedFilter==='all'?state.drafts:state.drafts.filter(d=>d.kind===state.savedFilter);
+ const el=$('dList');
+ if(!list.length){el.innerHTML=`<div class="col-span-full text-center py-12 text-sm text-slate-400 bg-white rounded-2xl border border-dashed">Belum ada file tersimpan.</div>`;return}
+ el.innerHTML=list.map(d=>`<div class="bg-white border rounded-xl p-4 shadow-sm flex items-center justify-between gap-3"><button data-open="${d.id}" class="text-left flex-1"><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${d.kind==='soal'?'bg-indigo-50 text-indigo-700':'bg-emerald-50 text-emerald-700'}">${d.kind==='soal'?'Soal':'Bahan Ajar'}</span> <span class="text-[11px] text-slate-400">${esc(d.at)}</span><p class="mt-1 font-bold text-sm">${esc(d.title)}</p><p class="text-xs text-slate-500">${esc(d.meta)}</p></button><button data-del="${d.id}" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg text-xs font-semibold">Hapus</button></div>`).join('');
+ el.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=state.drafts.find(x=>x.id===b.dataset.open);if(!d)return;
+  if(d.kind==='soal'){Object.assign(state.soal,d.payload);fill(state.soal,SM);fill(state.soal.layout,LM('s'));showView('soal')}
+  else{Object.assign(state.bahan,d.payload);fill(state.bahan,BM);fill(state.bahan.layout,LM('b'));$('bApp').checked=state.bahan.showApp;$('bGraph').checked=state.bahan.showGraph;showView('bahan')}}));
+ el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{state.drafts=state.drafts.filter(x=>x.id!==b.dataset.del);saveDrafts();renderHeader();renderSaved();toast('Draf dihapus')}));
+}
+
+function renderSettings(){
+ const st=state.settings,ai=st.engine==='ai';
+ document.querySelectorAll('input[name="eng"]').forEach(r=>r.checked=r.value===st.engine);
+ $('cLokal').className=!ai?'p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50/40 cursor-pointer flex gap-3':'p-4 rounded-xl border cursor-pointer flex gap-3';
+ $('cAI').className=ai?'p-4 rounded-xl border-2 border-indigo-500 bg-indigo-50/40 cursor-pointer flex gap-3':'p-4 rounded-xl border cursor-pointer flex gap-3';
+ $('aiBox').classList.toggle('opacity-50',!ai);
+ $('key').value=st.apiKey||'';
+ const sel=$('model'),opts=[...new Set([...DEFAULT_MODELS,st.model].filter(Boolean))];
+ sel.innerHTML=opts.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');sel.value=st.model;
+ $('dLevel').value=st.defLevel;$('dTone').value=st.defTone;
+ $('dName').value=state.dev.name||'';$('dRole').value=state.dev.role||'';
+ $('pSchool').value=state.profile.school||'';$('pTeacher').value=state.profile.teacher||'';$('pYear').value=state.profile.year||'';$('pSubj').value=state.profile.subject||'';
+ if(state.profile.logo){$('pLogoImg').src=state.profile.logo;$('pLogoImg').classList.remove('hidden')}else $('pLogoImg').classList.add('hidden');
+}
+
+// ---------- actions ----------
+async function genSoal(){
+ const s=state.soal,t=(s.topicText||'').trim();if(!t){toast('Isi Topik Materi terlebih dahulu');$('sTopic').focus();return}
+ stamp(s);
+ if(!aiOn()){genLocal();renderSoal();toast(`Soal "${t}" dibuat (Mode Lokal)`);return}
+ const btn=$('sGen');btn.textContent='AI menyusun...';btn.disabled=true;
+ const lets=LT.slice(0,s.paketCount);
+ try{
+  const prompt=`Buat ${s.count} soal matematika bahasa Indonesia tentang "${t}" kelas ${s.kelas} (${s.level}), kesulitan ${s.difficulty}, jenis "${s.type}".
+Tujuan Pembelajaran: "${s.learningObjectives||'Sesuai kompetensi dasar'}". Deskripsi/Kisi-kisi: "${s.description||'Standar kurikulum'}".
+Untuk pg/pg_kompleks beri ${s.optionCount} opsi. Buat ${s.paketCount} paket (${lets.join(', ')}) dengan angka berbeda.
+Kembalikan JSON: {"pakets":{"A":[{"kind":"pg|pg_kompleks|benar_salah|menjodohkan|isian|uraian","tag":"Konsep|Penalaran|HOTS","q":"...","options":["..."],"ans":"...","ansList":["..."],"statement":"...","pairs":[{"left":"...","right":"..."}],"steps":["..."]}]}}`;
+  const d=await gemini(prompt);
+  if(d?.pakets?.A?.length){lets.forEach(l=>{s.pakets[l]=Array.isArray(d.pakets[l])?d.pakets[l]:d.pakets.A});buildKisi();toast(`Soal AI "${t}" berhasil dibuat!`)}
+  else throw new Error('Format AI tidak sesuai.');
+ }catch(e){toast(e.message+' Beralih ke Mode Lokal.');genLocal()}
+ finally{btn.textContent='Generate Soal';btn.disabled=false;renderSoal()}
+}
+
+function buildLocalBahan(){
+ const b=state.bahan,t=b.topicText.trim(),ex=[];
+ for(let i=0;i<b.exampleCount;i++)ex.push({soal:`Contoh ${i+1} (${t}): Selesaikan permasalahan ${t}${b.exampleDesc?` (${b.exampleDesc})`:''}.`,langkah:[`Identifikasi data yang diketahui pada ${t}.`,`Terapkan konsep/rumus utama ${t}.`,`Periksa kembali hasil akhir.`],jebakan:'Perhatikan tanda operasi dan satuan.'});
+ b.data={definisi:`${t} adalah konsep matematika${b.description?` yang berfokus pada ${b.description}`:''}. (Aktifkan Mode AI di Pengaturan untuk uraian otomatis penuh sesuai topik.)`,
+  tujuan:b.learningObjectives||`Peserta didik memahami konsep, kegunaan, rumus, dan penyelesaian soal ${t}.`,
+  kegunaan:`Mempelajari ${t} melatih penalaran logis dan pemodelan masalah nyata.`,
+  penerapan:[{bidang:'Kehidupan Sehari-hari',contoh:`Penerapan ${t} dalam perhitungan praktis.`},{bidang:'Sains & Teknologi',contoh:`Pemodelan dan analisis teknis.`},{bidang:'Ekonomi',contoh:`Perhitungan optimasi dan perencanaan.`}],
+  rumus:[{nama:'Rumus Inti',ekspresi:'Klik Edit Teks untuk mengisi rumus',ket:'Sesuaikan dengan sub-materi.'}],examples:ex,guruNote:`Berikan pengantar visual atau analogi nyata sebelum menuliskan rumus ${t}.`};
+}
+
+async function genBahan(){
+ const b=state.bahan,t=(b.topicText||'').trim();if(!t){toast('Isi Topik Bahan Ajar terlebih dahulu');$('bTopic').focus();return}
+ stamp(b);b.hasGenerated=true;
+ if(!aiOn()){buildLocalBahan();renderBahan();toast(`Bahan ajar "${t}" disusun (Mode Lokal)`);return}
+ const btn=$('bGen');btn.textContent='AI menyusun...';btn.disabled=true;
+ try{
+  const prompt=`Susun bahan ajar matematika bahasa Indonesia tentang "${t}" kelas ${b.kelas}, gaya bahasa ${b.tone==='santai'?'komunikatif':'formal sekolah'}.
+Cakupan: "${b.description||'Konsep inti'}". Tujuan Pembelajaran: "${b.learningObjectives||'Memahami konsep dan penerapan'}".
+Sertakan ${b.exampleCount} contoh soal & pembahasan dengan kriteria: "${b.exampleDesc||'Dari dasar ke penerapan'}".
+Kembalikan JSON: {"definisi":"...","tujuan":"...","kegunaan":"...","penerapan":[{"bidang":"...","contoh":"..."}],"rumus":[{"nama":"...","ekspresi":"...","ket":"..."}],"examples":[{"soal":"...","langkah":["..."],"jebakan":"..."}],"guruNote":"..."}`;
+  const d=await gemini(prompt);
+  if(d?.definisi&&Array.isArray(d.examples)){b.data=d;toast(`Bahan ajar AI "${t}" siap!`)}
+  else throw new Error('Format AI tidak sesuai.');
+ }catch(e){toast(e.message+' Beralih ke Mode Lokal.');buildLocalBahan()}
+ finally{btn.textContent='Susun Bahan Ajar';btn.disabled=false;renderBahan()}
+}
+
 function buildSidebars(){
  $('sSide').innerHTML=F('Topik Materi <span class="text-rose-500">*</span>',TI('sTopic','Misal: Fungsi Kuadrat, Turunan, SPLDV...'))
  +F('Deskripsi / Kisi-Kisi (acuan AI)',TA('sDesc','Fokus soal cerita, hindari desimal...'))+F('Tujuan Pembelajaran',TA('sObj','Siswa mampu menentukan titik puncak...'))
@@ -270,205 +534,63 @@ function buildSidebars(){
  <label class="flex items-center gap-2 text-xs"><input id="bApp" type="checkbox" checked> Sertakan Kegunaan &amp; Penerapan</label>
  <label class="flex items-center gap-2 text-xs"><input id="bGraph" type="checkbox" checked> Sertakan Grafik Interaktif</label>`;
  $('defBox').innerHTML=F('Jenjang Bawaan',SE('dLevel',[['SD','SD'],['SMP','SMP'],['SMA','SMA']]))+F('Gaya Bahasa Bawaan',SE('dTone',[['santai','Komunikatif'],['formal','Formal Sekolah']]));
+
  bind(state.soal,SM,k=>{if(k==='kelas')state.soal.level=levelOf(state.soal.kelas);if(k==='paketCount')ensurePakets();if(k==='type'||k==='optionCount')return;renderSoal()});
  ['sType','sOpt'].forEach(id=>$(id).addEventListener('change',renderSoal));
  bind(state.soal.layout,LM('s'),renderSoal);
- bind(state.bahan,BM,k=>{if(k==='audience')renderBahan()});bind(state.bahan.layout,LM('b'),renderBahan);
- $('bApp').onchange=e=>{state.bahan.showApp=e.target.checked;renderBahan()};$('bGraph').onchange=e=>{state.bahan.showGraph=e.target.checked;renderBahan()};
- syncInputs()}
-function syncInputs(){fill(state.soal,SM);fill(state.soal.layout,LM('s'));fill(state.bahan,BM);fill(state.bahan.layout,LM('b'));
- $('bApp').checked=state.bahan.showApp;$('bGraph').checked=state.bahan.showGraph}
-function ensurePakets(){const s=state.soal;if(s.pakets.A.length)LT.slice(0,s.paketCount).forEach((l,i)=>{if(!s.pakets[l].length)s.pakets[l]=buildSet(i,Math.floor(Math.random()*1e6))});renderSoal()}
-function applyLayout(el,L){const ff={inter:"'Inter',sans-serif",times:"'Times New Roman',serif",arial:"Calibri,Arial,sans-serif"},z={small:.875,normal:1,large:1.125},pp={A4:'A4',F4:'215mm 330mm',Letter:'letter'};
- el.style.fontFamily=ff[L.fontFamily];el.style.zoom=z[L.fontSize];el.style.padding=`${L.mt*.5}mm ${L.mr*.5}mm ${L.mb*.5}mm ${L.ml*.5}mm`;
- $('ps').textContent=`@page{size:${pp[L.paper]};margin:${L.mt}mm ${L.mr}mm ${L.mb}mm ${L.ml}mm}`}
-const edBtn=(btn,on)=>{btn.textContent=on?'Selesai Edit':'Edit Teks';btn.classList.toggle('bg-indigo-50',on);btn.classList.toggle('text-indigo-700',on)};
+ bind(state.bahan,BM,k=>{if(k==='audience')renderBahan()});
+ bind(state.bahan.layout,LM('b'),renderBahan);
+ fill(state.soal,SM);fill(state.soal.layout,LM('s'));fill(state.bahan,BM);fill(state.bahan.layout,LM('b'));
+}
 
-// ---------- Soal ----------
-async function genSoal(){const s=state.soal,t=s.topicText.trim();if(!t){toast('Isi Topik Materi terlebih dahulu');$('sTopic').focus();return}stamp(s);
- if(!aiOn()){genLocal();buildKisi();renderSoal();toast(`Soal "${t}" dibuat (Mode Lokal)`);return}
- const b=$('sGen');b.disabled=true;b.textContent='AI sedang menyusun...';const L=LT.slice(0,s.paketCount);
- try{const d=await gemini(`Buat ${s.count} soal matematika bahasa Indonesia tentang "${t}" untuk mata pelajaran ${s.subject||'Matematika'}, Kelas ${s.kelas} (Fase ${faseOf(s.kelas)}, ${s.level}), semester ${s.semester}, jenis asesmen ${s.assess}. Sesuaikan bahasa, rentang angka, dan konteks dengan kelas tersebut. Kesulitan ${s.difficulty}.
-Tujuan Pembelajaran: "${s.learningObjectives||'sesuai kompetensi dasar'}". Kisi-kisi: "${s.description||'kurikulum standar'}".
-Jenis soal: "${s.type}" (pg, pg_kompleks, benar_salah, menjodohkan, isian, uraian, campuran). Untuk pg/pg_kompleks sediakan tepat ${s.optionCount} opsi.
-Buat ${s.paketCount} paket (${L.join(', ')}) dengan angka berbeda namun bobot setara. Jawaban "ans" HARUS sama persis dengan salah satu teks opsi (bukan huruf).
-Kembalikan JSON: {"pakets":{"A":[{"kind":"pg|pg_kompleks|benar_salah|menjodohkan|isian|uraian","tag":"Konsep|Penalaran|HOTS","q":"","options":[],"ans":"","ansList":[],"statement":"","pairs":[{"left":"","right":""}],"steps":[""]}]}}`);
-  if(!d?.pakets||!Array.isArray(d.pakets.A))throw new Error('Format soal AI tidak sesuai.');
-  LT.forEach((l,i)=>{s.pakets[l]=i<L.length&&Array.isArray(d.pakets[l])?d.pakets[l]:[]});
-  LT.slice(0,L.length).forEach(l=>{if(!s.pakets[l].length)throw new Error(`Paket ${l} tidak dikembalikan AI.`);
-   s.pakets[l].forEach(q=>{if(q.kind==='pg'&&q.options&&typeof q.ans==='string'){const m=/^\(?([A-E])[.)]?(\s|$)/i.exec(q.ans.trim());if(m&&q.options[m[1].toUpperCase().charCodeAt(0)-65])q.ans=q.options[m[1].toUpperCase().charCodeAt(0)-65]}
-    if(q.kind==='menjodohkan'&&q.pairs&&!q.order)q.order=sh(Math.random,q.pairs.map((_,i)=>i))})});
-  LT.slice(0,L.length).forEach(l=>balanceKeys(s.pakets[l]));toast('Soal AI berhasil dibuat!')}
- catch(e){toast(e.message+' Beralih ke Mode Lokal.');genLocal()}
- finally{b.disabled=false;b.textContent='Generate Soal';buildKisi();renderSoal()}}
-
-function renderSoal(){const s=state.soal,E=(p,t)=>`<span data-p="${p}" ${s.editMode?'contenteditable="true"':''}>${esc(t)}</span>`;
- document.querySelectorAll('.sm').forEach(b=>{const a=b.dataset.sm===s.mode;b.className='sm px-3 py-1.5 rounded-lg text-xs font-semibold '+(a?'bg-white shadow-sm':'text-slate-600')});
- $('sOptBox').classList.toggle('hidden',!['pg','pg_kompleks','campuran'].includes(s.type));
- const act=LT.slice(0,s.paketCount);if(!act.includes(s.paket))s.paket='A';
- $('pTabs').classList.toggle('hidden',s.paketCount<=1||s.mode==='kisi');
- $('pTabs').innerHTML=act.map(l=>`<button data-pk="${l}" class="pk px-3 py-1 rounded-lg text-xs font-semibold ${s.paket===l?'bg-indigo-600 text-white':'text-indigo-700 bg-indigo-50'}">Paket ${l}</button>`).join('');
- edBtn($('sEdit'),s.editMode);$('sHint').textContent=aiOn()?`Terhubung ke ${state.settings.model}.`:'Mode Lokal aktif. Aktifkan AI di Pengaturan untuk topik bebas.';
- const pv=$('sPrev');pv.classList.toggle('ed',s.editMode);const items=s.pakets[s.paket]||[];
- if(!items.length){pv.innerHTML='<div class="py-16 text-center text-sm text-slate-500">Isi <b>Topik Materi</b> di panel kiri lalu klik <b>Generate Soal</b>.</div>';applyLayout(pv,s.layout);return}
- const guru=s.mode==='guru',tn={pg:'Pilihan Ganda',pg_kompleks:'PG Kompleks',benar_salah:'Benar / Salah',menjodohkan:'Menjodohkan',isian:'Isian Singkat',uraian:'Uraian'};
- const base=`pakets.${s.paket}`;
- const lg=s.logo?`<img src="${s.logo}" class="w-14 h-14 object-contain" alt="">`:'';
- const head=`<div class="border-b-4 border-double border-slate-800 pb-3"><div class="flex items-center gap-3">${lg}<div class="flex-1 text-center"><p class="text-lg font-extrabold uppercase">${E('school',s.school||'Nama Sekolah')}</p><p class="text-sm font-bold">${E('assess',s.assess)} ${E('subject',s.subject)} • TA ${E('year',s.year||'-')}</p></div>${s.paketCount>1&&s.mode!=='kisi'?`<span class="px-3 py-1 border-2 border-slate-800 rounded-lg text-sm font-extrabold">PAKET ${s.paket}</span>`:''}</div>
-  <div class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-xs"><p>Mata Pelajaran: <b>${E('subject',s.subject)}</b></p><p>Nama: ........................................</p><p>Kelas / Fase: <b>${E('kelas',s.kelas)} / ${faseOf(s.kelas)}</b> • Semester ${esc(s.semester)}</p><p>No. Absen: ..........  Nilai: ..........</p><p>Materi: <b>${E('topicText',s.topicText||'Asesmen Matematika')}</b></p><p>Waktu: <b>${E('duration',s.duration)}</b>${s.date?` • ${E('date',s.date)}`:''}</p></div>
-  <p class="text-[11px] text-slate-500 mt-1">${items.length} Soal • Kesulitan ${s.difficulty} • ${s.mode==='kisi'?'Kisi-Kisi Soal':guru?'Kunci & Pembahasan':'Lembar Siswa'}${s.teacher?` • Guru: ${E('teacher',s.teacher)}`:''}</p>
-  ${s.learningObjectives?`<p class="text-[11px] text-indigo-700 mt-1">Tujuan: ${E('learningObjectives',s.learningObjectives)}</p>`:''}</div>`;
- if(s.mode==='kisi'){if(!s.kisi||s.kisi.length!==items.length)buildKisi();const K=s.kisi,tot=K.reduce((a,r)=>a+(parseFloat(r.bobot)||0),0),th='px-2 py-1.5 border border-slate-400 bg-slate-100 text-left';
-  pv.innerHTML=head+`<div class="flex items-center justify-between"><h3 class="font-bold text-sm">KISI-KISI PENULISAN SOAL</h3><button id="kisiRegen" class="np px-3 py-1.5 rounded-lg border text-xs font-semibold bg-white">Buat Ulang Kisi-Kisi</button></div>
-  <div class="overflow-x-auto"><table class="w-full text-xs border-collapse min-w-[720px]"><thead><tr><th class="${th}">No</th><th class="${th}">Tujuan Pembelajaran</th><th class="${th}">Materi</th><th class="${th}">Indikator Soal</th><th class="${th}">Level</th><th class="${th}">Bentuk</th><th class="${th}">No. Soal</th><th class="${th}">Bobot</th></tr></thead><tbody>
-  ${K.map((r,i)=>`<tr class="brk align-top"><td class="px-2 py-1.5 border border-slate-300">${i+1}</td>${['tp','materi','indikator','level','bentuk','nomor','bobot'].map(f=>`<td class="px-2 py-1.5 border border-slate-300">${E(`kisi.${i}.${f}`,r[f])}</td>`).join('')}</tr>`).join('')}
-  <tr class="font-bold bg-slate-50"><td colspan="7" class="px-2 py-1.5 border border-slate-300 text-right">Total Bobot</td><td class="px-2 py-1.5 border border-slate-300">${+tot.toFixed(1)}</td></tr></tbody></table></div>
-  <p class="text-[11px] text-slate-500">Kisi-kisi dibuat otomatis dari soal Paket A dan berlaku untuk semua paket. Aktifkan Edit Teks untuk menyesuaikan.</p>`;applyLayout(pv,s.layout);return}
- const list=items.map((it,i)=>{const P=`${base}.${i}`;let body='';
-  const gr=it.graph?`<div class="mt-3">${graphSVG(it.graph.kind,it.graph)}</div>`:'';
-  if(it.kind==='pg')body=`<div class="mt-3 grid ${(it.options||[]).some(o=>String(o).length>22)?"":"sm:grid-cols-2"} gap-2">${(it.options||[]).map((o,j)=>`<div class="px-3 py-2 rounded-lg border text-sm whitespace-nowrap overflow-x-auto ${guru&&o===it.ans?'bg-emerald-50 border-emerald-300 font-semibold text-emerald-900':'bg-slate-50'}"><b class="mr-1">${LT[j]}.</b><span class="mf">${E(`${P}.options.${j}`,o)}</span></div>`).join('')}</div>`;
-  else if(it.kind==='pg_kompleks')body=`<div class="mt-3 space-y-2">${(it.options||[]).map((o,j)=>{const ok=guru&&(it.ansList||[]).includes(o);return`<div class="px-3 py-2 rounded-lg border text-sm flex gap-2 ${ok?'bg-emerald-50 border-emerald-300 font-semibold':'bg-slate-50'}"><span class="w-4 h-4 border rounded inline-flex items-center justify-center text-[10px] ${ok?'bg-emerald-600 text-white':'bg-white'}">${ok?'✓':''}</span>${E(`${P}.options.${j}`,o)}</div>`}).join('')}</div>`;
-  else if(it.kind==='benar_salah')body=`<div class="mt-3 p-3 rounded-xl border bg-slate-50 space-y-2"><p class="text-sm font-medium">"${E(`${P}.statement`,it.statement)}"</p><div class="flex gap-2">${['Benar','Salah'].map(x=>`<span class="px-3 py-1 rounded-lg border text-xs font-semibold ${guru&&it.ans===x?'bg-emerald-100 border-emerald-400':'bg-white'}">${x}</span>`).join('')}</div></div>`;
-  else if(it.kind==='menjodohkan'){const pr=it.pairs||[],ord=it.order||pr.map((_,j)=>j),key=pr.map((_,j)=>`${j+1}-${LT[ord.indexOf(j)]}`).join(', ');
-   body=`<div class="mt-3 grid grid-cols-2 gap-3 text-sm"><div class="space-y-1.5"><p class="text-[11px] font-bold text-slate-500">KOLOM A</p>${pr.map((p,j)=>`<div class="p-2 rounded-lg bg-slate-50 border">${j+1}. ${E(`${P}.pairs.${j}.left`,p.left)}</div>`).join('')}</div>
-   <div class="space-y-1.5"><p class="text-[11px] font-bold text-slate-500">KOLOM B</p>${ord.map((o,j)=>`<div class="p-2 rounded-lg bg-slate-50 border">${LT[j]}. ${E(`${P}.pairs.${o}.right`,pr[o].right)}</div>`).join('')}</div></div>${guru?`<p class="mt-2 text-xs font-bold text-emerald-700">Kunci: ${key}</p>`:''}`}
-  else body=`<div class="mt-3 p-3 rounded-lg border border-dashed bg-slate-50 text-xs text-slate-500 ${it.kind==='uraian'?'min-h-[72px]':''}">${guru?`<b class="text-emerald-700">${it.kind==='uraian'?'Panduan Jawaban':'Jawaban'}: ${E(`${P}.ans`,it.ans)}</b>`:'Ruang jawaban...'}</div>`;
-  const pb=guru?`<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1"><b class="text-amber-900">Pembahasan:</b>${(it.steps||[]).map((t,j)=>`<p>• ${E(`${P}.steps.${j}`,t)}</p>`).join('')}</div>`:'';
-  return`<div class="brk pb-5 border-b last:border-0"><div class="flex gap-3"><span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">${i+1}</span><div class="flex-1">
-   <div class="flex gap-2 mb-1"><span class="text-[10px] px-2 rounded bg-slate-100">${tn[it.kind]||'Soal'}</span><span class="text-[10px] px-2 rounded bg-indigo-50 text-indigo-700">${esc(it.tag||'Konsep')}</span></div>
-   <p class="text-base leading-relaxed">${E(`${P}.q`,it.q)}</p>${gr}${body}${pb}</div></div></div>`}).join('');
- pv.innerHTML=head+`<div class="space-y-5">${list}</div>`;applyLayout(pv,s.layout)}
-
-// ---------- Bahan Ajar ----------
-const BA={
-kuadrat:{d:['Bayangkan lintasan bola basket saat dilempar ke ring—melengkung seperti huruf U terbalik. Lengkungan simetris itu disebut parabola, dan persamaannya adalah Fungsi Kuadrat.','Fungsi kuadrat adalah fungsi polinomial berderajat dua f(x) = ax² + bx + c dengan a ≠ 0.'],
- k:'Memodelkan fenomena yang punya titik puncak (maksimum) atau titik terendah (minimum) sehingga kita bisa mencari nilai paling optimal.',
- p:[['Bisnis & Ekonomi','Menentukan harga jual agar keuntungan maksimum.'],['Teknik & Arsitektur','Merancang lengkung jembatan dan antena parabola.'],['Olahraga & Fisika','Menghitung tinggi maksimum dan jarak jatuh benda.']],
- r:[['Bentuk Umum','f(x) = ax² + bx + c','a > 0 membuka ke atas, a < 0 ke bawah.'],['Sumbu Simetri','xp = -b / (2a)','Garis tengah yang membelah parabola.'],['Nilai Ekstrem','yp = -(b² - 4ac) / (4a)','Nilai maksimum/minimum di titik puncak.']],
- e:[{soal:'Tentukan titik puncak f(x) = x² - 4x + 3.',langkah:['a = 1, b = -4, c = 3.','xp = -(-4) / (2·1) = 2.','yp = 2² - 4(2) + 3 = -1.','Titik puncak (2, -1), minimum karena a > 0.'],jebakan:'Siswa sering lupa tanda pada xp = -b/(2a): jika b = -4 maka -b = +4.'}],
- g:'Mulailah dengan meminta siswa menyebut benda melengkung di sekitar mereka sebelum menulis rumus.'},
-turunan:{d:['Saat naik motor dan jarum speedometer bergerak dari 40 ke 60 km/jam, kecepatan sesaat itulah ide dasar Turunan: seberapa cepat sesuatu berubah di satu titik.','Turunan f\'(x) atau dy/dx adalah laju perubahan sesaat fungsi terhadap x sekaligus gradien garis singgung kurva di titik itu.'],
- k:'Mengetahui kapan grafik naik, turun, atau berhenti sesaat untuk mencapai kondisi optimal.',
- p:[['Manufaktur','Menentukan ukuran kemasan agar volume maksimal dengan bahan minimal.'],['Transportasi','Menghitung percepatan sesaat dan konsumsi bahan bakar efisien.'],['Kecerdasan Buatan','Gradient Descent memakai turunan untuk meminimalkan error model.']],
- r:[['Aturan Pangkat',"f(x) = axⁿ → f'(x) = a·n·xⁿ⁻¹",'Pangkat turun sebagai pengali, lalu berkurang 1.'],['Turunan Konstanta',"f(x) = k → f'(x) = 0",'Konstanta tidak berubah.'],['Syarat Stasioner',"f'(x) = 0",'Mencari titik puncak atau lembah.']],
- e:[{soal:"Diketahui f(x) = 2x³ - 6x + 5. Tentukan f'(2).",langkah:["f'(x) = 6x² - 6.","f'(2) = 6(4) - 6 = 18."],jebakan:'Jangan substitusi x = 2 sebelum fungsi diturunkan.'}],
- g:'Gunakan simulasi garis singgung untuk menunjukkan bahwa f\'(x) adalah kemiringan garis.'},
-spldv:{d:['Beli 2 kopi + 1 roti Rp35.000, temanmu 1 kopi + 2 roti Rp40.000. Dari dua petunjuk itu kita bisa menebak harga satuan. Itulah SPLDV.','SPLDV adalah dua persamaan linear dengan dua variabel (x dan y) yang dicari satu pasangan penyelesaiannya.'],
- k:'Mencari dua besaran yang tidak diketahui bila kita punya dua informasi yang saling berhubungan.',
- p:[['Perdagangan','Menghitung harga satuan paket promo atau titik impas.'],['Gizi','Mengombinasikan dua makanan untuk target kalori dan protein.'],['Logistik','Mengatur jumlah truk kecil dan besar untuk muatan tertentu.']],
- r:[['Bentuk Umum','a₁x + b₁y = c₁ dan a₂x + b₂y = c₂','x dan y berpangkat satu.'],['Eliminasi','Samakan koefisien salah satu variabel','Jumlah/kurangkan untuk menghilangkan satu variabel.'],['Substitusi','Nyatakan x = ... atau y = ...','Masukkan ke persamaan lainnya.']],
- e:[{soal:'Tentukan x dan y dari x + y = 7 dan 2x - y = 5.',langkah:['Koefisien y berlawanan tanda; jumlahkan: 3x = 12 → x = 4.','Substitusi: 4 + y = 7 → y = 3.','Himpunan penyelesaian {(4, 3)}.'],jebakan:'Saat mengurangkan, tanda minus harus dikalikan ke semua suku.'}],
- g:'Gunakan grafik dua garis untuk menunjukkan bahwa penyelesaian adalah titik temu.'}};
-
-async function genBahan(){const b=state.bahan,t=b.topicText.trim();if(!t){toast('Isi Topik Bahan Ajar terlebih dahulu');$('bTopic').focus();return}stamp(b);
- const local=()=>{const k=match(t),L=BA[k],ex=L?L.e.slice(0,b.exampleCount).map(x=>JSON.parse(JSON.stringify(x))):[];
-  for(let i=ex.length;i<b.exampleCount;i++){const g=pgSet(rng(Date.now()+i*17),t,state.soal.level,'Sedang');ex.push({soal:g.q,langkah:g.steps,jebakan:'Periksa tanda dan satuan di setiap langkah.'})}
-  b.data=L?{definisi:L.d[b.tone==='santai'?0:1],tujuan:b.learningObjectives||`Peserta didik mampu memahami definisi, kegunaan, rumus, dan menyelesaikan soal ${t}.`,kegunaan:L.k,penerapan:L.p.map(x=>({bidang:x[0],contoh:x[1]})),rumus:L.r.map(x=>({nama:x[0],ekspresi:x[1],ket:x[2]})),examples:ex,guruNote:L.g}
-  :{definisi:`${t} adalah salah satu konsep penting dalam matematika${b.description?` yang berfokus pada ${b.description}`:''}. (Aktifkan Mode AI di Pengaturan untuk materi lengkap otomatis.)`,tujuan:b.learningObjectives||`Peserta didik mampu memahami konsep dan menyelesaikan soal ${t}.`,kegunaan:`Memahami ${t} melatih penalaran logis dan pemecahan masalah.`,penerapan:[{bidang:'Kehidupan Sehari-hari',contoh:`Perhitungan praktis dengan konsep ${t}.`},{bidang:'Sains & Teknologi',contoh:'Pemodelan masalah dan analisis data.'},{bidang:'Ekonomi',contoh:'Optimasi dan perencanaan.'}],rumus:[{nama:'Rumus Inti',ekspresi:'(aktifkan Edit Teks untuk mengisi)',ket:'Sesuaikan variabel dan syarat berlaku.'}],examples:ex,guruNote:`Berikan analogi nyata sebelum memperkenalkan rumus ${t}.`};
-  b.hasGenerated=true};
- if(!aiOn()){local();renderBahan();toast(`Bahan ajar "${t}" disusun (Mode Lokal)`);return}
- const btn=$('bGen');btn.disabled=true;btn.textContent='AI sedang menyusun...';
- try{const d=await gemini(`Susun bahan ajar matematika bahasa Indonesia tentang "${t}" untuk mata pelajaran ${b.subject||'Matematika'} Kelas ${b.kelas} (Fase ${faseOf(b.kelas)}, ${levelOf(b.kelas)}), bergaya ${b.tone==='santai'?'komunikatif':'formal akademis sekolah'}.
-Cakupan: "${b.description||'konsep inti'}". Tujuan: "${b.learningObjectives||'memahami konsep, rumus, dan menyelesaikan soal'}". Buat ${b.exampleCount} contoh soal. Kriteria contoh: "${b.exampleDesc||'berurutan dari dasar ke penerapan'}".
-Kembalikan JSON: {"definisi":"","tujuan":"","kegunaan":"","penerapan":[{"bidang":"","contoh":""},{"bidang":"","contoh":""},{"bidang":"","contoh":""}],"rumus":[{"nama":"","ekspresi":"","ket":""}],"examples":[{"soal":"","langkah":[""],"jebakan":""}],"guruNote":""}`);
-  if(!d?.definisi||!Array.isArray(d.examples))throw new Error('Format bahan ajar AI tidak lengkap.');b.data=d;b.hasGenerated=true;toast('Bahan ajar AI siap!')}
- catch(e){toast(e.message+' Beralih ke Mode Lokal.');local()}
- finally{btn.disabled=false;btn.textContent='Susun Bahan Ajar';renderBahan()}}
-
-const GD={kuadrat:[['a','Koefisien a',-2,2,.5],['b','Koefisien b',-4,4,1],['c','Konstanta c',-4,4,1]],spldv:[['m1','Gradien m₁',-2,2,.5],['c1','Konstanta c₁',-3,3,1],['m2','Gradien m₂',-2,2,.5],['c2','Konstanta c₂',-3,3,1]],turunan:[['x0','Titik singgung x₀',-3,3,.5]]};
-let gSig='';
-function renderGraphControls(){const b=state.bahan,k=match(b.topicText),box=$('gBox'),ok=b.hasGenerated&&b.showGraph&&GD[k];
- if(!ok){box.classList.add('hidden');box.innerHTML='';gSig='';return}
- box.classList.remove('hidden');if(gSig===k)return;gSig=k;
- box.innerHTML=`<div class="flex justify-between"><b class="text-xs text-emerald-900">Simulasi Grafik</b><button id="gReset" class="text-[11px] text-emerald-700 font-semibold">Reset</button></div>`+GD[k].map(([p,l,mn,mx,st])=>`<div><div class="flex justify-between text-[11px] text-emerald-800"><span>${l}</span><b id="gv-${p}">${b.gp[p]}</b></div><input data-gp="${p}" type="range" min="${mn}" max="${mx}" step="${st}" value="${b.gp[p]}" class="w-full accent-emerald-600"></div>`).join('');
- box.querySelectorAll('input').forEach(i=>i.oninput=()=>{const p=i.dataset.gp;b.gp[p]=parseFloat(i.value);$('gv-'+p).textContent=i.value;const h=$('gHold');if(h)h.innerHTML=graphSVG(k,b.gp)});
- $('gReset').onclick=()=>{Object.assign(b.gp,{a:1,b:-2,c:-3,m1:1,c1:1,m2:-1,c2:3,x0:1.5});gSig='';renderGraphControls();const h=$('gHold');if(h)h.innerHTML=graphSVG(k,b.gp)}}
-
-function renderBahan(){const b=state.bahan,E=(p,t)=>`<span data-p="${p}" ${b.editMode?'contenteditable="true"':''}>${esc(t)}</span>`;edBtn($('bEdit'),b.editMode);
- const pv=$('bPrev');pv.classList.toggle('ed',b.editMode);renderGraphControls();
- if(!b.hasGenerated||!b.data){pv.innerHTML='<div class="py-16 text-center text-sm text-slate-500">Isi <b>Topik Bahan Ajar</b> di panel kiri lalu klik <b>Susun Bahan Ajar</b>.</div>';applyLayout(pv,b.layout);return}
- const d=b.data,k=match(b.topicText),H=(n,t)=>`<h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>${n}. ${t}</h3>`;let n=1;
- const app=b.showApp?`<div class="space-y-3 brk">${H(++n,'Kegunaan &amp; Penerapan Nyata')}<p class="text-sm leading-relaxed">${E('data.kegunaan',d.kegunaan)}</p><div class="grid sm:grid-cols-3 gap-3">${(d.penerapan||[]).map((p,i)=>`<div class="p-3 rounded-xl bg-slate-50 border"><p class="text-xs font-bold">${E(`data.penerapan.${i}.bidang`,p.bidang)}</p><p class="mt-1 text-xs text-slate-600">${E(`data.penerapan.${i}.contoh`,p.contoh)}</p></div>`).join('')}</div></div>`:'';
- const gr=b.showGraph&&GD[k]?`<div id="gHold">${graphSVG(k,b.gp)}</div>`:'';
- const rn=++n;const rum=`<div class="space-y-3">${H(rn,'Rumus &amp; Sifat Penting')}${(d.rumus||[]).map((r,i)=>`<div class="brk p-3 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2"><div><b class="text-sm text-emerald-900">${E(`data.rumus.${i}.nama`,r.nama)}</b><p class="text-xs text-slate-600">${E(`data.rumus.${i}.ket`,r.ket)}</p></div><div class="w-full overflow-x-auto"><div class="w-full min-w-max px-4 py-3 rounded-lg bg-white border border-emerald-200 mf text-lg sm:text-xl font-bold text-center whitespace-nowrap">${E(`data.rumus.${i}.ekspresi`,r.ekspresi)}</div></div></div>`).join('')}${gr}</div>`;
- const exs=`<div class="space-y-3">${H(++n,`Contoh Soal &amp; Pembahasan (${(d.examples||[]).length})`)}${(d.examples||[]).map((x,i)=>`<div class="brk p-4 rounded-xl border bg-slate-50 space-y-2"><div class="flex gap-2"><span class="px-2 rounded bg-emerald-600 text-white text-[11px] font-bold h-fit">Contoh ${i+1}</span><p class="text-sm font-semibold">${E(`data.examples.${i}.soal`,x.soal)}</p></div>
-  <div class="space-y-1 text-sm pl-2 border-l-2 border-emerald-400">${(x.langkah||[]).map((l,j)=>`<p><b class="text-emerald-800">Langkah ${j+1}:</b> ${E(`data.examples.${i}.langkah.${j}`,l)}</p>`).join('')}</div>
-  ${x.jebakan?`<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs"><b>Jebakan Umum:</b> ${E(`data.examples.${i}.jebakan`,x.jebakan)}</div>`:''}</div>`).join('')}</div>`;
- pv.innerHTML=`<div class="border-b-2 border-emerald-600 pb-3"><div class="flex items-center gap-3">${b.logo?`<img src="${b.logo}" class="w-12 h-12 object-contain" alt="">`:''}<div><p class="text-sm font-extrabold uppercase">${E('school',b.school||'Nama Sekolah')}</p><p class="text-[11px] font-bold uppercase text-emerald-600">Bahan Ajar (${b.audience==='guru'?'Pegangan Guru':'Panduan Siswa'})</p></div></div><h2 class="text-2xl font-extrabold mt-2">${E('topicText',b.topicText)}</h2><p class="text-xs text-slate-500">${E('subject',b.subject)} • Kelas ${E('kelas',b.kelas)} (Fase ${faseOf(b.kelas)}) • Alokasi: ${E('duration',b.duration)}${b.teacher?` • Guru: ${E('teacher',b.teacher)}`:''}</p></div>
- ${b.audience==='guru'?`<div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 flex gap-3"><span class="px-2 rounded bg-indigo-600 text-white text-[10px] font-bold h-fit">Catatan Guru</span><p class="text-sm">${E('data.guruNote',d.guruNote)}</p></div>`:''}
- <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200"><p class="text-xs font-bold uppercase text-blue-800">Tujuan Pembelajaran</p><p class="text-sm">${E('data.tujuan',d.tujuan)}</p></div>
- <div class="space-y-2 brk">${H(1,'Definisi &amp; Konsep Inti')}<p class="text-sm leading-relaxed bg-slate-50 p-4 rounded-xl border">${E('data.definisi',d.definisi)}</p></div>${app}${rum}${exs}`;
- applyLayout(pv,b.layout)}
-
-// ---------- Tersimpan ----------
-function renderDrafts(){$('badge').textContent=state.drafts.length;
- document.querySelectorAll('.sf').forEach(b=>b.className='sf px-3 py-1.5 rounded-lg text-xs font-semibold '+(b.dataset.sf===state.savedFilter?'bg-white shadow-sm':'text-slate-600'));
- const L=state.savedFilter==='all'?state.drafts:state.drafts.filter(d=>d.kind===state.savedFilter);
- $('dList').innerHTML=L.length?L.map(d=>`<div class="bg-white border rounded-xl p-4 shadow-sm flex justify-between gap-3"><button data-open="${d.id}" class="text-left flex-1"><span class="text-[10px] font-bold uppercase px-2 rounded-full ${d.kind==='soal'?'bg-indigo-50 text-indigo-700':'bg-emerald-50 text-emerald-700'}">${d.kind==='soal'?'Soal':'Bahan Ajar'}</span> <span class="text-[11px] text-slate-400">${esc(d.updatedAt)}</span><p class="mt-1.5 text-sm font-bold">${esc(d.title)}</p><p class="text-xs text-slate-500">${esc(d.meta)}</p></button><button data-del="${d.id}" class="text-slate-400 hover:text-rose-600 px-2" title="Hapus">✕</button></div>`).join(''):'<div class="col-span-full text-center py-12 text-sm text-slate-400 bg-white rounded-2xl border border-dashed">Belum ada file tersimpan.</div>'}
-$('dList').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
- if(x){state.drafts=state.drafts.filter(d=>d.id!==x.dataset.del);saveDrafts();renderDrafts();toast('Draf dihapus');return}
- if(!o)return;const d=state.drafts.find(v=>v.id===o.dataset.open);if(!d)return;const p=JSON.parse(JSON.stringify(d.payload));
- if(d.kind==='soal'){Object.assign(state.soal,p,{editMode:false});state.soal.level=levelOf(state.soal.kelas);syncInputs();go('soal')}else{Object.assign(state.bahan,p,{editMode:false,hasGenerated:true});gSig='';syncInputs();go('bahan')}});
-function saveDraft(kind){const s=state.soal,b=state.bahan;let title,meta,payload;
- if(kind==='soal'){if(!s.pakets.A.length){toast('Generate soal terlebih dahulu');return}title='Asesmen: '+(s.topicText||'Tanpa Judul');meta=`${s.level} • ${s.count} Soal • ${s.paketCount} Paket`;payload={...s}}
- else{if(!b.hasGenerated){toast('Susun bahan ajar terlebih dahulu');return}title='Bahan Ajar: '+(b.topicText||'Tanpa Judul');meta=`Mode ${b.audience==='guru'?'Guru':'Siswa'} • ${b.exampleCount} Contoh`;payload={...b}}
- state.drafts.unshift({id:'d_'+Date.now(),kind,title,meta,updatedAt:nowS(),payload:JSON.parse(JSON.stringify(payload))});saveDrafts();$('badge').textContent=state.drafts.length;toast('Disimpan ke menu Tersimpan')}
-
-// ---------- Pengaturan / profil ----------
-function renderSettings(){const S=state.settings,ai=S.engine==='ai';
- document.querySelectorAll('[name=eng]').forEach(r=>r.checked=r.value===S.engine);
- $('cLokal').className='p-4 rounded-xl cursor-pointer flex gap-3 '+(!ai?'border-2 border-indigo-500 bg-indigo-50/40':'border');$('cAI').className='p-4 rounded-xl cursor-pointer flex gap-3 '+(ai?'border-2 border-indigo-500 bg-indigo-50/40':'border');
- $('aiBox').classList.toggle('opacity-50',!ai);
- const sel=$('model');if(!sel.options.length)['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.7-flash','gemini-2.5-flash-lite'].forEach(m=>sel.add(new Option(m,m)));
- if(![...sel.options].some(o=>o.value===S.model))sel.add(new Option(S.model,S.model));sel.value=S.model;
- if(document.activeElement!==$('key'))$('key').value=$('key').dataset.t||S.apiKey;
- $('dLevel').value=S.defLevel;$('dTone').value=S.defTone;$('dName').value=state.dev.name||'';$('dRole').value=state.dev.role||'';const P=state.profile;$('pSchool').value=P.school;$('pTeacher').value=P.teacher;$('pYear').value=P.year;$('pSubj').value=P.subject;$('pLogoImg').classList.toggle('hidden',!P.logo);if(P.logo)$('pLogoImg').src=P.logo}
-function renderDev(){const{name,photo}=state.dev,ini=(name||'OP').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
- $('hName').textContent=name;$('fCred').textContent=`Dikembangkan oleh ${name} • OPTIMATIKA Product Series`;
- [['hImg','hFb'],['sImg','sFb']].forEach(([i,f])=>{$(i).classList.toggle('hidden',!photo);$(f).classList.toggle('hidden',!!photo);if(photo)$(i).src=photo;$(f).textContent=ini});
- $('badge').textContent=state.drafts.length;
- const ai=aiOn();$('hBadge').textContent=ai?'AI Unlimited':'Mode Lokal'}
-
-// ---------- navigasi ----------
-function go(v){state.view=v;['home','soal','bahan','saved','settings'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
- document.querySelectorAll('.nb').forEach(b=>b.className='nb px-3 py-1.5 rounded-lg text-sm '+(b.dataset.nav===v?'bg-indigo-50 text-indigo-700 font-semibold':'text-slate-600 hover:bg-slate-100'));
- renderDev();if(v==='saved')renderDrafts();if(v==='soal')renderSoal();if(v==='bahan')renderBahan();if(v==='settings')renderSettings();scrollTo({top:0})}
-
-// ---------- event ----------
+// ---------- wire events ----------
 load();buildSidebars();
-document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.nav)));$('logo').onclick=()=>go('home');
-document.querySelectorAll('.sm').forEach(b=>b.onclick=()=>{state.soal.mode=b.dataset.sm;renderSoal()});
-$('sPrev').addEventListener('click',e=>{if(e.target.closest('#kisiRegen')){buildKisi();renderSoal();toast('Kisi-kisi dibuat ulang')}});
-$('pTabs').addEventListener('click',e=>{const b=e.target.closest('.pk');if(b){state.soal.paket=b.dataset.pk;renderSoal()}});
-$('sGen').onclick=genSoal;$('bGen').onclick=genBahan;
-$('sEdit').onclick=()=>{state.soal.editMode=!state.soal.editMode;renderSoal()};$('bEdit').onclick=()=>{state.bahan.editMode=!state.bahan.editMode;renderBahan()};
-$('sSave').onclick=()=>saveDraft('soal');$('bSave').onclick=()=>saveDraft('bahan');
-$('sCopy').onclick=()=>copyText($('sPrev').innerText,'Teks soal disalin!');$('bCopy').onclick=()=>copyText($('bPrev').innerText,'Materi disalin!');
-$('sPrint').onclick=()=>{applyLayout($('sPrev'),state.soal.layout);print()};$('bPrint').onclick=()=>{applyLayout($('bPrev'),state.bahan.layout);print()};
-// simpan hasil edit teks ke state (tanpa render ulang, jadi tidak hilang)
-function persistEdit(root,e){const el=e.target.closest('[data-p]');if(!el)return;const p=el.dataset.p,v=el.innerText,old=getPath(root,p);
- const m=/^(.*\.options)\.(\d+)$/.exec(p);if(m){const it=getPath(root,m[1].replace(/\.options$/,''));if(it.ans===old)it.ans=v;if(it.ansList)it.ansList=it.ansList.map(a=>a===old?v:a)}
- setPath(root,p,v)}
-$('sPrev').addEventListener('input',e=>persistEdit(state.soal,e));$('bPrev').addEventListener('input',e=>persistEdit(state.bahan,e));
-$('bridge').onclick=()=>{const t=state.bahan.topicText.trim();if(!t){toast('Isi Topik Bahan Ajar terlebih dahulu');return}
- Object.assign(state.soal,{topicText:t,description:state.bahan.description,learningObjectives:state.bahan.learningObjectives});syncInputs();go('soal');genSoal()};
-document.querySelectorAll('.sf').forEach(b=>b.onclick=()=>{state.savedFilter=b.dataset.sf;renderDrafts()});
-document.querySelectorAll('[name=eng]').forEach(r=>r.onchange=e=>{$('key').dataset.t=$('key').value;state.settings.engine=e.target.value;renderSettings()});
-$('keyVis').onclick=()=>{const i=$('key');i.type=i.type==='password'?'text':'password';$('keyVis').textContent=i.type==='password'?'Lihat':'Sembunyi'};
-$('detect').onclick=async()=>{const key=$('key').value.trim();if(!key){toast('Masukkan API Key terlebih dahulu');return}const b=$('detect');b.disabled=true;b.textContent='Mengecek...';
- try{cacheModels=null;const l=await listModels(key);if(!l.length)throw new Error('Tidak ada model aktif atau API Key tidak valid.');const sel=$('model');sel.innerHTML=l.map(m=>`<option>${m}</option>`).join('');
-  const best=l.find(m=>m.includes('3.8-flash'))||l.find(m=>m.includes('flash'))||l[0];sel.value=best;state.settings.apiKey=key;state.settings.model=best;store.set('optimas_settings_v3',state.settings);renderDev();toast(`${l.length} model ditemukan (${best} dipilih).`)}
- catch(e){toast(e.message)}finally{b.disabled=false;b.textContent='Tes & Muat Model'}};
-$('saveSet').onclick=()=>{const S=state.settings;S.apiKey=$('key').value.trim();$('key').dataset.t='';S.model=$('model').value||S.model;S.defLevel=$('dLevel').value;S.defTone=$('dTone').value;
- Object.assign(state.profile,{school:$('pSchool').value.trim(),teacher:$('pTeacher').value.trim(),year:$('pYear').value.trim(),subject:$('pSubj').value.trim()||'Matematika'});store.set('optimas_profile_v3',state.profile);setDefKelas();state.bahan.tone=S.defTone;syncInputs();
- if($('dName').value.trim())state.dev.name=$('dName').value.trim();state.dev.role=$('dRole').value.trim();
- const ok=store.set('optimas_settings_v3',S)&store.set('optimas_dev_v3',state.dev);renderDev();toast(ok?'Pengaturan disimpan!':'Gagal menyimpan: penyimpanan penuh')};
-$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const sc=Math.min(1,256/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
- c.getContext('2d').drawImage(img,0,0,c.width,c.height);state.dev.photo=c.toDataURL('image/jpeg',.85);toast(store.set('optimas_dev_v3',state.dev)?'Foto tersimpan permanen!':'Foto tampil tetapi GAGAL disimpan (penyimpanan penuh)');renderDev()};img.onerror=()=>toast('File gambar tidak dapat dibaca');img.src=ev.target.result};r.readAsDataURL(f)};
-function resizeImg(f,max,cb){const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};img.onerror=()=>toast('File gambar tidak dapat dibaca');img.src=ev.target.result};r.readAsDataURL(f)}
-$('pLogo').onchange=e=>{const f=e.target.files[0];if(f)resizeImg(f,200,u=>{state.profile.logo=u;toast(store.set('optimas_profile_v3',state.profile)?'Logo tersimpan!':'Logo GAGAL disimpan (penyimpanan penuh)');renderSettings()})};
-$('pLogoDel').onclick=()=>{state.profile.logo='';store.set('optimas_profile_v3',state.profile);renderSettings()};
-go('home');
+$('logo').addEventListener('click',()=>showView('home'));
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.nav)));
+document.querySelectorAll('.sm').forEach(b=>b.addEventListener('click',()=>{state.soal.mode=b.dataset.sm;renderSoal()}));
+document.querySelectorAll('.sf').forEach(b=>b.addEventListener('click',()=>{state.savedFilter=b.dataset.sf;renderSaved()}));
+$('sGen').addEventListener('click',genSoal);$('bGen').addEventListener('click',genBahan);
+$('sEdit').addEventListener('click',()=>{state.soal.editMode=!state.soal.editMode;renderSoal()});
+$('bEdit').addEventListener('click',()=>{state.bahan.editMode=!state.bahan.editMode;renderBahan()});
+$('bApp').addEventListener('change',e=>{state.bahan.showApp=e.target.checked;if(state.bahan.hasGenerated)renderBahan()});
+$('bGraph').addEventListener('change',e=>{state.bahan.showGraph=e.target.checked;if(state.bahan.hasGenerated)renderBahan()});
+$('sCopy').addEventListener('click',()=>copyText($('sPrev').innerText,'Teks soal disalin!'));
+$('bCopy').addEventListener('click',()=>copyText($('bPrev').innerText,'Materi disalin!'));
+$('sPrint').addEventListener('click',()=>{applyLayout($('sPrev'),state.soal.layout);window.print()});
+$('bPrint').addEventListener('click',()=>{applyLayout($('bPrev'),state.bahan.layout);window.print()});
+$('bridge').addEventListener('click',()=>{const t=state.bahan.topicText.trim();if(!t){toast('Isi Topik Bahan Ajar terlebih dahulu');return}
+ state.soal.topicText=t;state.soal.description=state.bahan.description;state.soal.learningObjectives=state.bahan.learningObjectives;state.soal.kelas=state.bahan.kelas;state.soal.level=levelOf(state.soal.kelas);
+ fill(state.soal,SM);showView('soal');genSoal()});
+$('sSave').addEventListener('click',()=>{if(!(state.soal.pakets.A||[]).length){toast('Generate soal terlebih dahulu');return}
+ const s=state.soal,t=s.topicText.trim()||'Asesmen';state.drafts.unshift({id:'s_'+Date.now(),kind:'soal',title:`Asesmen: ${t}`,meta:`Kelas ${s.kelas} • ${s.count} Soal • ${s.paketCount} Paket`,at:nowS(),payload:JSON.parse(JSON.stringify(s))});
+ saveDrafts();renderHeader();toast('Disimpan ke Tersimpan')});
+$('bSave').addEventListener('click',()=>{if(!state.bahan.hasGenerated){toast('Susun bahan ajar terlebih dahulu');return}
+ const b=state.bahan,t=b.topicText.trim()||'Materi';state.drafts.unshift({id:'b_'+Date.now(),kind:'bahan',title:`Bahan Ajar: ${t}`,meta:`Kelas ${b.kelas} • ${b.exampleCount} Contoh Soal`,at:nowS(),payload:JSON.parse(JSON.stringify(b))});
+ saveDrafts();renderHeader();toast('Disimpan ke Tersimpan')});
+
+document.querySelectorAll('input[name="eng"]').forEach(r=>r.addEventListener('change',e=>{state.settings.engine=e.target.value;renderSettings()}));
+$('keyVis').addEventListener('click',()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('keyVis').textContent=k.type==='password'?'Lihat':'Sembunyi'});
+$('detect').addEventListener('click',async()=>{const key=$('key').value.trim();if(!key){toast('Masukkan API Key dulu');return}
+ $('detect').textContent='Mengecek...';$('detect').disabled=true;cacheModels=null;
+ try{const ms=await listModels(key);if(!ms.length)throw new Error('Tidak ada model aktif atau API Key salah.');
+  const sel=$('model');sel.innerHTML=ms.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  const best=ms.find(m=>m.includes('3.8-flash'))||ms.find(m=>m.includes('flash'))||ms[0];sel.value=best;
+  state.settings.apiKey=key;state.settings.model=best;store.set('optimas_settings_v3',state.settings);renderHeader();toast(`${ms.length} model ditemukan (${best})`)}
+ catch(e){toast(e.message||'Gagal mengecek API Key')}finally{$('detect').textContent='Tes & Muat Model';$('detect').disabled=false}});
+const readImg=(el,cb)=>el.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=ev=>cb(ev.target.result);r.readAsDataURL(f)});
+readImg($('photo'),u=>{state.dev.photo=u;store.set('optimas_dev_v3',state.dev);renderHeader();toast('Foto pengembang disimpan!')});
+readImg($('pLogo'),u=>{state.profile.logo=u;store.set('optimas_profile_v3',state.profile);renderSettings();toast('Logo sekolah disimpan!')});
+$('pLogoDel').addEventListener('click',()=>{state.profile.logo='';store.set('optimas_profile_v3',state.profile);renderSettings();toast('Logo dihapus')});
+$('saveSet').addEventListener('click',()=>{
+ state.settings.apiKey=$('key').value.trim();state.settings.model=$('model').value||'gemini-3.8-flash';
+ state.settings.defLevel=$('dLevel').value;state.settings.defTone=$('dTone').value;
+ if($('dName').value.trim())state.dev.name=$('dName').value.trim();
+ state.dev.role=$('dRole').value.trim();
+ state.profile.school=$('pSchool').value.trim();state.profile.teacher=$('pTeacher').value.trim();
+ state.profile.year=$('pYear').value.trim()||'2026/2027';state.profile.subject=$('pSubj').value.trim()||'Matematika';
+ store.set('optimas_settings_v3',state.settings);store.set('optimas_dev_v3',state.dev);store.set('optimas_profile_v3',state.profile);
+ setDefKelas();fill(state.soal,SM);fill(state.bahan,BM);renderHeader();toast('Pengaturan disimpan permanen!')});
+showView('home');
 </script>
 </body>
 </html>
