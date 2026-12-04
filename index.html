@@ -37,18 +37,24 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation -->
-  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <button type="button" id="navLogoBtn" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
-          O
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" id="navLogoBtn" class="flex items-center gap-3.5 text-left group focus:outline-none">
+        <div class="shrink-0">
+          <img id="headerDevPhoto" src="" alt="Foto Pengembang" class="hidden w-12 h-12 rounded-2xl object-cover border-2 border-indigo-200 shadow-sm group-hover:scale-105 transition-transform" />
+          <div id="headerDevAvatarFallback" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
+            OP
+          </div>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight text-slate-900">OPTIMAS</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-xl tracking-tight text-slate-900">OPTIMAS</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">OPTIMATIKA Product Series</span>
             <span id="headerEngineBadge" class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Mode Lokal</span>
           </div>
-          <p class="hidden md:block text-[11px] text-slate-500 -mt-0.5">Optimalisasi Materi Ajar dan Asesmen</p>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Optimalisasi Materi Ajar dan Asesmen • <span id="headerDevName" class="font-semibold text-slate-700">Daud Akbar, M.Pd</span>
+          </p>
         </div>
       </button>
 
@@ -82,7 +88,7 @@
       <div class="text-center max-w-2xl mx-auto pt-2 sm:pt-4">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 mb-4">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-          OPTIMATIKA Education Series
+          OPTIMATIKA Product Series
         </span>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
           Siapkan Materi &amp; Asesmen Matematika Lebih Cepat
@@ -154,7 +160,7 @@
           </div>
           <div>
             <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 mb-1">Pengembang Permanen</span>
-            <h3 id="homeDevName" class="text-base sm:text-lg font-extrabold text-slate-900">Pengembang OPTIMATIKA Series</h3>
+            <h3 id="homeDevName" class="text-base sm:text-lg font-extrabold text-slate-900">Daud Akbar, M.Pd</h3>
             <p id="homeDevRole" class="text-xs text-slate-500">Kreator Ekosistem Edukasi Matematika OPTIMAS</p>
           </div>
         </div>
@@ -202,7 +208,12 @@
 
           <div>
             <label for="soalDescription" class="block text-xs font-semibold text-slate-700 mb-1.5">Deskripsi / Kisi-Kisi (Acuan AI)</label>
-            <textarea id="soalDescription" rows="3" placeholder="Contoh: Fokus soal cerita kontekstual, sertakan grafik titik puncak, hindari angka desimal..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <textarea id="soalDescription" rows="2" placeholder="Contoh: Fokus soal cerita kontekstual, sertakan grafik titik puncak, hindari angka desimal..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="soalLearningObjectives" class="block text-xs font-semibold text-slate-700 mb-1.5">Tujuan Pembelajaran</label>
+            <textarea id="soalLearningObjectives" rows="2" placeholder="Contoh: Siswa mampu menentukan titik puncak dan menyelesaikan masalah kontekstual..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -317,21 +328,18 @@
         <!-- Sidebar Config -->
         <aside class="no-print lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div>
-            <label for="bahanTopic" class="block text-xs font-semibold text-slate-700 mb-1.5">Topik Bahan Ajar</label>
-            <select id="bahanTopic" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <option value="pecahan_sd">Pecahan &amp; Operasi Hitung (SD)</option>
-              <option value="bangun_datar_sd">Bangun Datar &amp; Keliling (SD)</option>
-              <option value="fungsi_kuadrat" selected>Fungsi Kuadrat</option>
-              <option value="turunan">Turunan Fungsi Aljabar</option>
-              <option value="spldv">Sistem Persamaan Linear (SPLDV)</option>
-              <option value="peluang">Peluang &amp; Kombinatorika</option>
-              <option value="kustom">Topik Kustom (Ketik Bebas...)</option>
-            </select>
+            <label for="bahanTopicInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Topik Bahan Ajar <span class="text-rose-500">*</span></label>
+            <input id="bahanTopicInput" type="text" value="" placeholder="Ketik topik, misal: Fungsi Kuadrat, Turunan..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
-          <div id="bahanCustomTopicBox" class="hidden">
-            <label for="bahanCustomTopicInput" class="block text-xs font-semibold text-emerald-700 mb-1.5">Ketik Topik Bahan Ajar Bebas</label>
-            <input id="bahanCustomTopicInput" type="text" placeholder="Contoh: Teorema Pythagoras, Logaritma..." class="w-full rounded-xl border border-emerald-200 bg-emerald-50/40 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <div>
+            <label for="bahanDescription" class="block text-xs font-semibold text-slate-700 mb-1.5">Deskripsi / Cakupan Materi</label>
+            <textarea id="bahanDescription" rows="2" placeholder="Jelaskan fokus materi yang ingin dibahas..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <div>
+            <label for="bahanLearningObjectives" class="block text-xs font-semibold text-slate-700 mb-1.5">Tujuan Pembelajaran</label>
+            <textarea id="bahanLearningObjectives" rows="2" placeholder="Contoh: Siswa mampu memahami konsep dan menentukan titik puncak..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -351,12 +359,24 @@
             </div>
           </div>
 
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <p class="text-xs font-bold text-slate-800">Pengaturan Contoh Soal &amp; Pembahasan</p>
+            <div>
+              <label for="bahanExampleCount" class="block text-[11px] font-semibold text-slate-600 mb-1">Jumlah Contoh Soal</label>
+              <input id="bahanExampleCount" type="number" min="1" value="2" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="bahanExampleDesc" class="block text-[11px] font-semibold text-slate-600 mb-1">Deskripsi Contoh Soal yang Diinginkan</label>
+              <textarea id="bahanExampleDesc" rows="2" placeholder="Contoh: 1 soal dasar hitung langsung dan 1 soal cerita sehari-hari..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+          </div>
+
           <button type="button" id="generateBahanBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm">
             Susun Bahan Ajar
           </button>
 
           <div class="pt-2 border-t border-slate-100 space-y-2">
-            <p class="text-xs font-semibold text-slate-700">Komponen Bahan Ajar</p>
+            <p class="text-xs font-semibold text-slate-700">Komponen Tambahan</p>
             <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
               <input id="showAppSection" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
               Sertakan Kegunaan &amp; Penerapan Nyata
@@ -364,10 +384,6 @@
             <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
               <input id="showGraphSection" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
               Sertakan Eksplorasi Grafik Interaktif
-            </label>
-            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-              <input id="showExampleSection" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
-              Sertakan Contoh Soal &amp; Jebakan Umum
             </label>
           </div>
 
@@ -480,7 +496,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <img id="settingsDevPhoto" src="" alt="Preview Foto Pengembang" class="hidden w-16 h-16 rounded-2xl object-cover border border-slate-200" />
-            <div id="settingsDevAvatarFallback" class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg">OP</div>
+            <div id="settingsDevAvatarFallback" class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg">DA</div>
             <div class="space-y-1.5">
               <label for="settingsDevPhotoInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700">
                 Upload Foto Pengembang
@@ -515,7 +531,7 @@
   <footer class="no-print border-t border-slate-200 bg-white py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
       <span><strong>OPTIMAS</strong> — Optimalisasi Materi Ajar dan Asesmen</span>
-      <span id="footerDevCredit">Dikembangkan secara permanen oleh Pengembang OPTIMATIKA Series</span>
+      <span id="footerDevCredit">Dikembangkan secara permanen oleh Daud Akbar, M.Pd</span>
     </div>
   </footer>
 
@@ -718,6 +734,7 @@
       soal: {
         topicText: '',
         description: '',
+        learningObjectives: '',
         level: 'SMA',
         difficulty: 'Sedang',
         type: 'pg',
@@ -732,17 +749,19 @@
         pakets: { A: [], B: [], C: [], D: [], E: [] }
       },
       bahan: {
-        topic: 'fungsi_kuadrat',
-        customTopic: '',
+        topicText: '',
+        description: '',
+        learningObjectives: '',
+        exampleCount: 2,
+        exampleDesc: '',
         audience: 'guru',
         tone: 'santai',
         editMode: false,
         loading: false,
+        hasGenerated: false,
         showApp: true,
         showGraph: true,
-        showExample: true,
         customContent: null,
-        // Graph params
         paramA: 1,
         paramB: -2,
         paramC: -3,
@@ -754,7 +773,7 @@
       },
       savedFilter: 'all',
       devProfile: {
-        name: 'Pengembang OPTIMATIKA Series',
+        name: 'Daud Akbar, M.Pd',
         role: 'Kreator Ekosistem Edukasi Matematika OPTIMAS',
         photoDataUrl: ''
       },
@@ -1128,16 +1147,22 @@
       const { name, role, photoDataUrl } = state.devProfile;
       const initials = (name || 'OP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'OP';
 
+      document.getElementById('headerDevName').textContent = name;
       document.getElementById('homeDevName').textContent = name;
       document.getElementById('homeDevRole').textContent = role;
-      document.getElementById('footerDevCredit').textContent = `Dikembangkan secara permanen oleh ${name} • OPTIMATIKA Series`;
+      document.getElementById('footerDevCredit').textContent = `Dikembangkan secara permanen oleh ${name} • OPTIMATIKA Product Series`;
 
+      const headerImg = document.getElementById('headerDevPhoto');
+      const headerFallback = document.getElementById('headerDevAvatarFallback');
       const homeImg = document.getElementById('homeDevPhoto');
       const homeFallback = document.getElementById('homeDevAvatarFallback');
       const setImg = document.getElementById('settingsDevPhoto');
       const setFallback = document.getElementById('settingsDevAvatarFallback');
 
       if (photoDataUrl) {
+        headerImg.src = photoDataUrl;
+        headerImg.classList.remove('hidden');
+        headerFallback.classList.add('hidden');
         homeImg.src = photoDataUrl;
         homeImg.classList.remove('hidden');
         homeFallback.classList.add('hidden');
@@ -1145,6 +1170,9 @@
         setImg.classList.remove('hidden');
         setFallback.classList.add('hidden');
       } else {
+        headerImg.classList.add('hidden');
+        headerFallback.classList.remove('hidden');
+        headerFallback.textContent = initials;
         homeImg.classList.add('hidden');
         homeFallback.classList.remove('hidden');
         homeFallback.textContent = initials;
@@ -1221,17 +1249,25 @@
           if (d.kind === 'soal') {
             state.soal.topicText = d.topicText || d.title.replace('Asesmen: ', '');
             state.soal.description = d.description || '';
+            state.soal.learningObjectives = d.learningObjectives || '';
             document.getElementById('soalTopicInput').value = state.soal.topicText;
             document.getElementById('soalDescription').value = state.soal.description;
+            document.getElementById('soalLearningObjectives').value = state.soal.learningObjectives;
             regenerateSoalLocal();
             showView('soal');
           } else {
-            state.bahan.topic = d.topic;
-            state.bahan.customTopic = d.customTopic || '';
-            state.bahan.customContent = null;
-            document.getElementById('bahanTopic').value = d.topic;
-            document.getElementById('bahanCustomTopicInput').value = state.bahan.customTopic;
-            document.getElementById('bahanCustomTopicBox').classList.toggle('hidden', d.topic !== 'kustom');
+            state.bahan.topicText = d.topicText || d.title.replace('Bahan Ajar: ', '');
+            state.bahan.description = d.description || '';
+            state.bahan.learningObjectives = d.learningObjectives || '';
+            state.bahan.exampleCount = d.exampleCount || 2;
+            state.bahan.exampleDesc = d.exampleDesc || '';
+            state.bahan.customContent = d.customContent || null;
+            state.bahan.hasGenerated = true;
+            document.getElementById('bahanTopicInput').value = state.bahan.topicText;
+            document.getElementById('bahanDescription').value = state.bahan.description;
+            document.getElementById('bahanLearningObjectives').value = state.bahan.learningObjectives;
+            document.getElementById('bahanExampleCount').value = state.bahan.exampleCount;
+            document.getElementById('bahanExampleDesc').value = state.bahan.exampleDesc;
             showView('bahan');
           }
         });
@@ -1283,7 +1319,8 @@
 
       const letters = ['A', 'B', 'C', 'D', 'E'].slice(0, state.soal.paketCount);
       try {
-        const prompt = `Buat ${state.soal.count} soal matematika bahasa Indonesia tentang "${topicTitle}" untuk jenjang ${state.soal.level}, tingkat kesulitan ${state.soal.difficulty}.
+        const prompt = `Buat ${state.soal.count} soal matematika bahasa Indonesia tentang "${topicTitle}"
+Tujuan Pembelajaran yang Diukur: "${state.soal.learningObjectives || 'Sesuai kompetensi dasar'}". untuk jenjang ${state.soal.level}, tingkat kesulitan ${state.soal.difficulty}.
 Deskripsi / Kisi-kisi Acuan: "${state.soal.description || 'Sesuai kurikulum standar'}".
 Jenis soal: "${state.soal.type}" (pilihan jenis: pg, pg_kompleks, benar_salah, menjodohkan, isian, uraian, campuran).
 Jika jenis soal melibatkan pg atau pg_kompleks, sediakan tepat ${state.soal.optionCount} pilihan jawaban.
@@ -1397,6 +1434,7 @@ Kembalikan JSON dengan format persis:
             <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">OPTIMAS • Asesmen Matematika</p>
             <h2 class="text-xl font-extrabold text-slate-900" ${ce}>${topicTitle}</h2>
             <p class="text-xs text-slate-500" ${ce}>Jenjang ${state.soal.level} • Kesulitan: ${state.soal.difficulty} • ${state.soal.count} Soal • ${state.soal.mode === 'siswa' ? 'Lembar Soal Siswa' : 'Kunci Jawaban & Pembahasan'}</p>
+            ${state.soal.learningObjectives ? `<p class="text-[11px] text-indigo-700 mt-1 font-medium" ${ce}>Tujuan Pembelajaran: ${state.soal.learningObjectives}</p>` : ''}
             ${state.soal.description ? `<p class="text-[11px] text-slate-400 mt-0.5 italic" ${ce}>Acuan: ${state.soal.description}</p>` : ''}
           </div>
           ${state.soal.paketCount > 1 ? `<span class="px-3 py-1 rounded-lg border-2 border-slate-800 text-sm font-extrabold text-slate-900">PAKET ${state.soal.paket}</span>` : ''}
@@ -1493,34 +1531,58 @@ Kembalikan JSON dengan format persis:
       previewEl.innerHTML = headerHtml + `<div class="space-y-5">${listHtml}</div>`;
     }
 
+    function matchLocalBahanKey(topicText) {
+      const lower = (topicText || '').toLowerCase();
+      if (lower.includes('kuadrat')) return 'fungsi_kuadrat';
+      if (lower.includes('turunan') || lower.includes('diferensial')) return 'turunan';
+      if (lower.includes('spldv') || lower.includes('linear')) return 'spldv';
+      if (lower.includes('peluang') || lower.includes('kombinatorika')) return 'peluang';
+      if (lower.includes('pecahan')) return 'pecahan_sd';
+      if (lower.includes('bangun datar') || lower.includes('keliling')) return 'bangun_datar_sd';
+      return null;
+    }
+
     async function handleGenerateBahan() {
-      const useAI = state.settings.engineMode === 'ai' && (state.settings.apiKey || '').trim().length > 0;
-      if (!useAI) {
-        state.bahan.customContent = null;
-        renderBahan();
-        showToast('Bahan ajar diperbarui (Mode Lokal)');
+      const topicTitle = (state.bahan.topicText || '').trim();
+      if (!topicTitle) {
+        showToast('Silakan isi Topik Bahan Ajar terlebih dahulu');
+        document.getElementById('bahanTopicInput').focus();
         return;
       }
 
-      const topicTitle = getActiveTopicTitle(state.bahan.topic, state.bahan.customTopic);
+      const useAI = state.settings.engineMode === 'ai' && (state.settings.apiKey || '').trim().length > 0;
+      if (!useAI) {
+        state.bahan.customContent = null;
+        state.bahan.hasGenerated = true;
+        renderBahan();
+        showToast(`Bahan ajar "${topicTitle}" disusun (Mode Lokal)`);
+        return;
+      }
+
       const btn = document.getElementById('generateBahanBtn');
       btn.textContent = 'AI sedang menyusun...';
       btn.disabled = true;
 
       try {
         const prompt = `Susun bahan ajar matematika bahasa Indonesia tentang "${topicTitle}" dengan gaya bahasa "${state.bahan.tone === 'santai' ? 'komunikatif dan mudah dipahami' : 'formal akademis sekolah'}".
+Deskripsi/Cakupan Materi: "${state.bahan.description || 'Cakupan konsep inti dan pemahaman menyeluruh'}".
+Tujuan Pembelajaran: "${state.bahan.learningObjectives || 'Siswa memahami konsep, kegunaan, rumus, dan mampu menyelesaikan soal'}".
+Jumlah Contoh Soal & Pembahasan: ${state.bahan.exampleCount} contoh soal.
+Deskripsi Contoh Soal yang Diinginkan: "${state.bahan.exampleDesc || 'Berurutan dari tingkat dasar hingga soal penerapan'}".
 Kembalikan JSON dengan format persis:
 {
   "definisi": "penjelasan definisi dan intuisi konsep",
+  "tujuan": "rumusan tujuan pembelajaran yang jelas",
   "kegunaan": "penjelasan mengapa materi ini berguna",
   "penerapan": [{"bidang": "nama bidang", "contoh": "contoh penerapan nyata"}, {"bidang": "...", "contoh": "..."}, {"bidang": "...", "contoh": "..."}],
   "rumus": [{"nama": "nama rumus", "ekspresi": "rumus matematika", "ket": "keterangan variabel/syarat"}],
-  "contoh": {"soal": "contoh soal", "langkah": ["langkah 1", "langkah 2"], "jebakan": "kesalahan umum siswa"},
+  "examples": [{"soal": "contoh soal 1", "langkah": ["langkah 1", "langkah 2"], "jebakan": "kesalahan umum siswa"}],
   "guruNote": "tips mengajar singkat untuk guru"
 }`;
         const aiData = await callGeminiJSON(prompt);
-        if (aiData && aiData.definisi && Array.isArray(aiData.rumus)) {
+        if (aiData && aiData.definisi && Array.isArray(aiData.examples)) {
           state.bahan.customContent = aiData;
+          state.bahan.hasGenerated = true;
           showToast(`Bahan ajar AI "${topicTitle}" siap!`);
         } else {
           throw new Error('Format bahan ajar AI tidak lengkap.');
@@ -1528,6 +1590,7 @@ Kembalikan JSON dengan format persis:
       } catch (err) {
         showToast(err.message + ' Beralih ke Mode Lokal.');
         state.bahan.customContent = null;
+        state.bahan.hasGenerated = true;
       } finally {
         btn.textContent = 'Susun Bahan Ajar';
         btn.disabled = false;
@@ -1536,17 +1599,18 @@ Kembalikan JSON dengan format persis:
     }
 
     function renderGraphControls() {
-      const { topic, showGraph, paramA, paramB, paramC, spldvM1, spldvC1, spldvM2, spldvC2, turunanX0 } = state.bahan;
+      const { topicText, hasGenerated, showGraph, paramA, paramB, paramC, spldvM1, spldvC1, spldvM2, spldvC2, turunanX0 } = state.bahan;
       const box = document.getElementById('graphControlsBox');
+      const matched = matchLocalBahanKey(topicText);
 
-      if (!showGraph || (topic !== 'fungsi_kuadrat' && topic !== 'spldv' && topic !== 'turunan')) {
+      if (!hasGenerated || !showGraph || (matched !== 'fungsi_kuadrat' && matched !== 'spldv' && matched !== 'turunan')) {
         box.classList.add('hidden');
         box.innerHTML = '';
         return;
       }
 
       box.classList.remove('hidden');
-      if (topic === 'fungsi_kuadrat') {
+      if (matched === 'fungsi_kuadrat') {
         box.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-900">Simulasi Parabola</span>
@@ -1565,7 +1629,7 @@ Kembalikan JSON dengan format persis:
             <input data-graph-param="paramC" type="range" min="-4" max="4" step="1" value="${paramC}" class="graph-slider w-full accent-emerald-600" />
           </div>
         `;
-      } else if (topic === 'spldv') {
+      } else if (matched === 'spldv') {
         box.innerHTML = `
           <span class="block text-xs font-bold text-emerald-900">Simulasi 2 Garis SPLDV</span>
           <div>
@@ -1585,7 +1649,7 @@ Kembalikan JSON dengan format persis:
             <input data-graph-param="spldvC2" type="range" min="-3" max="3" step="1" value="${spldvC2}" class="graph-slider w-full accent-emerald-600" />
           </div>
         `;
-      } else if (topic === 'turunan') {
+      } else if (matched === 'turunan') {
         box.innerHTML = `
           <span class="block text-xs font-bold text-emerald-900">Simulasi Garis Singgung</span>
           <div>
@@ -1611,9 +1675,7 @@ Kembalikan JSON dengan format persis:
     }
 
     function renderBahan() {
-      const { topic, customTopic, audience, tone, editMode, showApp, showGraph, showExample, customContent } = state.bahan;
-      const topicTitle = getActiveTopicTitle(topic, customTopic);
-      const babLabel = TOPIC_META[topic]?.bab || 'Materi Kustom';
+      const { topicText, description, learningObjectives, exampleCount, exampleDesc, audience, tone, editMode, hasGenerated, showApp, showGraph, customContent } = state.bahan;
 
       const editBtn = document.getElementById('toggleEditBahanBtn');
       document.getElementById('toggleEditBahanLabel').textContent = editMode ? 'Selesai Edit' : 'Edit Teks';
@@ -1627,29 +1689,67 @@ Kembalikan JSON dengan format persis:
 
       renderGraphControls();
 
+      if (!hasGenerated) {
+        previewEl.innerHTML = `
+          <div class="py-16 px-4 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">Belum Ada Bahan Ajar</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Isi <strong>Topik Bahan Ajar</strong>, <strong>Tujuan Pembelajaran</strong>, dan deskripsi contoh soal di panel kiri, lalu klik <strong>Susun Bahan Ajar</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const topicTitle = (topicText || '').trim() || 'Materi Matematika';
+      const matchedKey = matchLocalBahanKey(topicTitle);
+
       let data = customContent;
       if (!data) {
-        if (BAHAN_AJAR_DATA[topic]) {
-          const base = BAHAN_AJAR_DATA[topic];
+        if (matchedKey && BAHAN_AJAR_DATA[matchedKey]) {
+          const base = BAHAN_AJAR_DATA[matchedKey];
+          const examplesArr = [];
+          for (let i = 0; i < exampleCount; i++) {
+            examplesArr.push({
+              soal: i === 0 ? base.contoh.soal : `Contoh Variasi ${i + 1} (${topicTitle}): Terapkan konsep ${topicTitle} untuk menyelesaikan kasus dengan parameter berbeda${exampleDesc ? ` (${exampleDesc})` : ''}.`,
+              langkah: base.contoh.langkah,
+              jebakan: base.contoh.jebakan
+            });
+          }
           data = {
             definisi: base.definisi[tone],
+            tujuan: learningObjectives || `Peserta didik mampu memahami definisi, kegunaan, rumus, serta menyelesaikan soal terkait ${topicTitle}.`,
             kegunaan: base.kegunaan,
             penerapan: base.penerapan,
             rumus: base.rumus,
-            contoh: base.contoh,
+            examples: examplesArr,
             guruNote: base.guruNote
           };
         } else {
+          const examplesArr = [];
+          for (let i = 0; i < exampleCount; i++) {
+            examplesArr.push({
+              soal: `Contoh Soal ${i + 1} (${topicTitle}): Selesaikan permasalahan ${topicTitle}${exampleDesc ? ` sesuai kriteria "${exampleDesc}"` : ''}.`,
+              langkah: [
+                `Identifikasi unsur-unsur yang diketahui pada soal ${topicTitle}.`,
+                `Gunakan konsep atau rumus utama ${topicTitle} secara bertahap.`,
+                `Periksa kembali satuan dan hasil akhir.`
+              ],
+              jebakan: `Perhatikan ketelitian tanda operasi dan syarat berlaku pada konsep ${topicTitle}.`
+            });
+          }
           data = {
-            definisi: `${topicTitle} adalah salah satu konsep penting dalam matematika. (Aktifkan AI Unlimited di Pengaturan untuk mengisi penjelasan lengkap materi kustom ini secara otomatis, atau klik "Edit Teks" untuk menulis manual.)`,
+            definisi: `${topicTitle} adalah salah satu konsep penting dalam matematika${description ? ` yang berfokus pada ${description}` : ''}. (Aktifkan AI Unlimited di Pengaturan untuk penyusunan materi otomatis penuh sesuai deskripsi Anda.)`,
+            tujuan: learningObjectives || `Peserta didik mampu memahami konsep dasar, penerapan nyata, dan langkah penyelesaian soal ${topicTitle}.`,
             kegunaan: `Memahami ${topicTitle} melatih penalaran logis dan pemecahan masalah terstruktur.`,
             penerapan: [
               { bidang: 'Kehidupan Sehari-hari', contoh: `Penerapan konsep ${topicTitle} dalam perhitungan praktis.` },
               { bidang: 'Sains & Teknologi', contoh: `Pemodelan masalah teknik dan analisis data.` },
               { bidang: 'Ekonomi', contoh: `Perhitungan optimasi dan perencanaan.` }
             ],
-            rumus: [{ nama: 'Rumus Inti', ekspresi: 'Klik Edit Teks untuk mengisi rumus', ket: 'Sesuaikan dengan sub-materi yang diajarkan.' }],
-            contoh: { soal: `Contoh soal dasar mengenai ${topicTitle}.`, langkah: ['Identifikasi data yang diketahui.', 'Terapkan konsep/rumus utama.'], jebakan: 'Perhatikan ketelitian tanda dan satuan.' },
+            rumus: [{ nama: 'Rumus Inti', ekspresi: 'Klik Edit Teks untuk menyesuaikan rumus', ket: 'Sesuaikan variabel dan syarat berlaku.' }],
+            examples: examplesArr,
             guruNote: `Berikan pengantar visual atau analogi nyata sebelum memperkenalkan rumus ${topicTitle}.`
           };
         }
@@ -1661,6 +1761,13 @@ Kembalikan JSON dengan format persis:
             <p class="text-xs sm:text-sm text-indigo-950 leading-relaxed" ${ce}>${data.guruNote}</p>
           </div>`
         : '';
+
+      const tujuanSection = `
+        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-800">Tujuan Pembelajaran</p>
+          <p class="text-sm text-slate-800 leading-relaxed" ${ce}>${data.tujuan || learningObjectives || `Memahami konsep dan penerapan ${topicTitle}.`}</p>
+        </div>
+      `;
 
       const appSection = showApp
         ? `<div class="space-y-3">
@@ -1681,9 +1788,9 @@ Kembalikan JSON dengan format persis:
 
       let graphHtml = '';
       if (showGraph) {
-        if (topic === 'fungsi_kuadrat') graphHtml = renderQuadraticSVG(state.bahan.paramA, state.bahan.paramB, state.bahan.paramC);
-        else if (topic === 'spldv') graphHtml = renderSpldvSVG(state.bahan.spldvM1, state.bahan.spldvC1, state.bahan.spldvM2, state.bahan.spldvC2);
-        else if (topic === 'turunan') graphHtml = renderTurunanSVG(state.bahan.turunanX0);
+        if (matchedKey === 'fungsi_kuadrat') graphHtml = renderQuadraticSVG(state.bahan.paramA, state.bahan.paramB, state.bahan.paramC);
+        else if (matchedKey === 'spldv') graphHtml = renderSpldvSVG(state.bahan.spldvM1, state.bahan.spldvC1, state.bahan.spldvM2, state.bahan.spldvC2);
+        else if (matchedKey === 'turunan') graphHtml = renderTurunanSVG(state.bahan.turunanX0);
       }
 
       const rumusSection = `
@@ -1709,33 +1816,40 @@ Kembalikan JSON dengan format persis:
       `;
 
       const exampleNum = showApp ? 4 : 3;
-      const exampleSection = showExample && data.contoh
-        ? `<div class="space-y-3">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>${exampleNum}. Contoh Soal &amp; Pembahasan
-            </h3>
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
-              <p class="text-sm font-semibold text-slate-900" ${ce}>${data.contoh.soal}</p>
-              <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 pl-2 border-l-2 border-emerald-400">
-                ${(data.contoh.langkah || []).map((l, i) => `<p ${ce}><span class="font-semibold text-emerald-800">Langkah ${i + 1}:</span> ${l}</p>`).join('')}
+      const examplesList = data.examples || [];
+      const exampleSection = `
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>${exampleNum}. Contoh Soal &amp; Pembahasan (${examplesList.length} Soal)
+          </h3>
+          <div class="space-y-4">
+            ${examplesList.map((ex, idx) => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold shrink-0 mt-0.5">Contoh ${idx + 1}</span>
+                  <p class="text-sm font-semibold text-slate-900" ${ce}>${ex.soal}</p>
+                </div>
+                <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 pl-2 border-l-2 border-emerald-400">
+                  ${(ex.langkah || []).map((l, i) => `<p ${ce}><span class="font-semibold text-emerald-800">Langkah ${i + 1}:</span> ${l}</p>`).join('')}
+                </div>
+                ${ex.jebakan ? `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900" ${ce}><span class="font-bold">Jebakan Umum:</span> ${ex.jebakan}</div>` : ''}
               </div>
-              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900" ${ce}>
-                <span class="font-bold">Jebakan Umum:</span> ${data.contoh.jebakan}
-              </div>
-            </div>
-          </div>`
-        : '';
+            `).join('')}
+          </div>
+        </div>
+      `;
 
       previewEl.innerHTML = `
         <div class="border-b-2 border-emerald-600 pb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">OPTIMAS • Bahan Ajar (${audience === 'guru' ? 'Pegangan Guru' : 'Panduan Siswa'})</p>
             <h2 class="text-2xl font-extrabold text-slate-900" ${ce}>${topicTitle}</h2>
-            <p class="text-xs text-slate-500">Bab: ${babLabel} • Gaya Bahasa: ${tone === 'santai' ? 'Komunikatif' : 'Formal Sekolah'}</p>
+            <p class="text-xs text-slate-500">Gaya Bahasa: ${tone === 'santai' ? 'Komunikatif' : 'Formal Sekolah'}${description ? ` • Fokus: ${description}` : ''}</p>
           </div>
         </div>
 
         ${guruCallout}
+        ${tujuanSection}
 
         <div class="space-y-2">
           <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
@@ -1838,6 +1952,9 @@ Kembalikan JSON dengan format persis:
     document.getElementById('soalDescription').addEventListener('input', e => {
       state.soal.description = e.target.value;
     });
+    document.getElementById('soalLearningObjectives').addEventListener('input', e => {
+      state.soal.learningObjectives = e.target.value;
+    });
     document.getElementById('soalLevel').addEventListener('change', e => {
       state.soal.level = e.target.value;
       if (state.soal.level === 'SMA' && state.soal.optionCount < 5) {
@@ -1893,6 +2010,7 @@ Kembalikan JSON dengan format persis:
         kind: 'soal',
         topicText: title,
         description: state.soal.description,
+        learningObjectives: state.soal.learningObjectives,
         title: `Asesmen: ${title}`,
         meta: `${state.soal.level} • ${state.soal.count} Soal • ${state.soal.paketCount} Paket`,
         updatedAt: 'Baru saja'
@@ -1907,36 +2025,38 @@ Kembalikan JSON dengan format persis:
     document.getElementById('printSoalBtn').addEventListener('click', () => window.print());
 
     // Bahan Ajar Listeners
-    document.getElementById('bahanTopic').addEventListener('change', e => {
-      state.bahan.topic = e.target.value;
-      state.bahan.customContent = null;
-      document.getElementById('bahanCustomTopicBox').classList.toggle('hidden', state.bahan.topic !== 'kustom');
-      renderBahan();
+    document.getElementById('bahanTopicInput').addEventListener('input', e => {
+      state.bahan.topicText = e.target.value;
     });
-    document.getElementById('bahanCustomTopicInput').addEventListener('input', e => {
-      state.bahan.customTopic = e.target.value;
-      renderBahan();
+    document.getElementById('bahanDescription').addEventListener('input', e => {
+      state.bahan.description = e.target.value;
+    });
+    document.getElementById('bahanLearningObjectives').addEventListener('input', e => {
+      state.bahan.learningObjectives = e.target.value;
+    });
+    document.getElementById('bahanExampleCount').addEventListener('input', e => {
+      const val = parseInt(e.target.value, 10);
+      state.bahan.exampleCount = (!isNaN(val) && val >= 1) ? val : 1;
+    });
+    document.getElementById('bahanExampleDesc').addEventListener('input', e => {
+      state.bahan.exampleDesc = e.target.value;
     });
     document.getElementById('bahanAudience').addEventListener('change', e => {
       state.bahan.audience = e.target.value;
-      renderBahan();
+      if (state.bahan.hasGenerated) renderBahan();
     });
     document.getElementById('bahanTone').addEventListener('change', e => {
       state.bahan.tone = e.target.value;
-      renderBahan();
+      if (state.bahan.hasGenerated) renderBahan();
     });
     document.getElementById('generateBahanBtn').addEventListener('click', handleGenerateBahan);
     document.getElementById('showAppSection').addEventListener('change', e => {
       state.bahan.showApp = e.target.checked;
-      renderBahan();
+      if (state.bahan.hasGenerated) renderBahan();
     });
     document.getElementById('showGraphSection').addEventListener('change', e => {
       state.bahan.showGraph = e.target.checked;
-      renderBahan();
-    });
-    document.getElementById('showExampleSection').addEventListener('change', e => {
-      state.bahan.showExample = e.target.checked;
-      renderBahan();
+      if (state.bahan.hasGenerated) renderBahan();
     });
 
     document.getElementById('toggleEditBahanBtn').addEventListener('click', () => {
@@ -1946,22 +2066,38 @@ Kembalikan JSON dengan format persis:
     });
 
     document.getElementById('bridgeToSoalBtn').addEventListener('click', () => {
-      const title = getActiveTopicTitle(state.bahan.topic, state.bahan.customTopic);
+      const title = (state.bahan.topicText || '').trim();
+      if (!title) {
+        showToast('Isi Topik Bahan Ajar terlebih dahulu');
+        return;
+      }
       state.soal.topicText = title;
+      state.soal.description = state.bahan.description || '';
+      state.soal.learningObjectives = state.bahan.learningObjectives || '';
       document.getElementById('soalTopicInput').value = title;
+      document.getElementById('soalDescription').value = state.soal.description;
+      document.getElementById('soalLearningObjectives').value = state.soal.learningObjectives;
       showView('soal');
       handleGenerateSoal();
     });
 
     document.getElementById('saveBahanDraftBtn').addEventListener('click', () => {
-      const title = getActiveTopicTitle(state.bahan.topic, state.bahan.customTopic);
+      if (!state.bahan.hasGenerated) {
+        showToast('Susun bahan ajar terlebih dahulu sebelum menyimpan');
+        return;
+      }
+      const title = (state.bahan.topicText || '').trim() || 'Materi Tanpa Judul';
       state.drafts.unshift({
         id: 'd_' + Date.now(),
         kind: 'bahan',
-        topic: state.bahan.topic,
-        customTopic: state.bahan.customTopic,
+        topicText: title,
+        description: state.bahan.description,
+        learningObjectives: state.bahan.learningObjectives,
+        exampleCount: state.bahan.exampleCount,
+        exampleDesc: state.bahan.exampleDesc,
+        customContent: state.bahan.customContent,
         title: `Bahan Ajar: ${title}`,
-        meta: `Mode ${state.bahan.audience === 'guru' ? 'Guru' : 'Siswa'} • ${state.bahan.tone === 'santai' ? 'Komunikatif' : 'Formal'}`,
+        meta: `Mode ${state.bahan.audience === 'guru' ? 'Guru' : 'Siswa'} • ${state.bahan.exampleCount} Contoh Soal`,
         updatedAt: 'Baru saja'
       });
       saveDraftsToStorage();
