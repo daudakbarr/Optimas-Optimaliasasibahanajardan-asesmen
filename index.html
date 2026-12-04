@@ -923,15 +923,23 @@
     }
 
     // ==========================================
-    // GEMINI AI CLIENT (AUTO-DISCOVERY & 404 FALLBACK)
+    // GEMINI AI CLIENT (AUTO-DISCOVERY & 404/503/429 MULTI-MODEL FALLBACK)
     // ==========================================
+    let cachedAvailableModels = null;
+
     async function fetchAvailableGeminiModels(key) {
+      if (Array.isArray(cachedAvailableModels) && cachedAvailableModels.length > 0) {
+        return cachedAvailableModels;
+      }
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
       if (!res.ok) return [];
       const data = await res.json();
-      return (data.models || [])
+      const list = (data.models || [])
         .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-        .map(m => m.name.replace(/^models\//, ''));
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(name => name.includes('gemini') && !name.includes('embedding') && !name.includes('imagen') && !name.includes('tts') && !name.includes('image'));
+      cachedAvailableModels = list;
+      return list;
     }
 
     async function requestGeminiWithModel(key, modelId, prompt) {
@@ -953,21 +961,31 @@
       const key = (state.settings.apiKey || '').trim();
       if (!key) throw new Error('API Key Gemini belum diisi di Pengaturan.');
 
-      let modelId = state.settings.model || 'gemini-3.8-flash';
-      let res = await requestGeminiWithModel(key, modelId, prompt);
+      const primaryModel = state.settings.model || 'gemini-3.8-flash';
+      let res = await requestGeminiWithModel(key, primaryModel, prompt);
 
-      // Auto-fallback if 404 (deprecated or unavailable model)
-      if (res.status === 404) {
+      // Auto-retry on 404 (not found), 503 (high demand), 429 (rate limit), or 500
+      if (!res.ok && [404, 429, 500, 503].includes(res.status)) {
         const available = await fetchAvailableGeminiModels(key);
-        const preferred = available.find(m => m.includes('flash') && !m.includes('image') && !m.includes('tts'))
-          || available.find(m => m.includes('gemini'))
-          || available[0];
-        if (preferred && preferred !== modelId) {
-          modelId = preferred;
-          state.settings.model = preferred;
-          saveSettingsToStorage();
-          updateEngineBadges();
-          res = await requestGeminiWithModel(key, modelId, prompt);
+        const backups = [
+          ...available.filter(m => m !== primaryModel && m.includes('flash')),
+          ...available.filter(m => m !== primaryModel && !m.includes('flash'))
+        ].slice(0, 4);
+
+        for (const altModel of backups) {
+          const altRes = await requestGeminiWithModel(key, altModel, prompt);
+          if (altRes.ok) {
+            res = altRes;
+            if (res.status === 200 && state.settings.model !== altModel) {
+              // Keep primary if 503, only permanently switch if primary was 404
+              if (res.status === 404) {
+                state.settings.model = altModel;
+                saveSettingsToStorage();
+              }
+            }
+            break;
+          }
+          res = altRes;
         }
       }
 
@@ -2315,6 +2333,7 @@ Kembalikan JSON dengan format persis:
       btn.textContent = 'Mengecek...';
       btn.disabled = true;
       try {
+        cachedAvailableModels = null;
         const models = await fetchAvailableGeminiModels(key);
         if (models.length === 0) throw new Error('Tidak ada model aktif atau API Key tidak valid.');
         const sel = document.getElementById('geminiModelSelect');
